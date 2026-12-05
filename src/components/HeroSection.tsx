@@ -61,7 +61,7 @@ export default function HeroSection() {
           </div>
 
           {/* Top Center Curved Cutout Notch (tablet & desktop) */}
-          <div className="hidden md:flex justify-center absolute top-[-1px] left-1/2 -translate-x-1/2 z-20 w-[clamp(360px,35vw,560px)] h-[clamp(50px,6.6vh,68px)]">
+          <div className="hidden md:flex justify-center absolute top-[-1px] left-1/2 -translate-x-1/2 z-20 w-[clamp(420px,41vw,640px)] h-[clamp(50px,6.6vh,68px)]">
             <svg
               viewBox="0 0 510 62"
               preserveAspectRatio="none"
@@ -75,7 +75,7 @@ export default function HeroSection() {
             </svg>
             <nav
               aria-label="Main navigation"
-              className="absolute inset-0 flex items-center justify-center gap-6 lg:gap-11 pb-1"
+              className="absolute inset-0 flex items-center justify-center gap-4 lg:gap-7 pb-1"
             >
               {NAV_LINKS.map(({ id, label }) => (
                 <a

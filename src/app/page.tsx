@@ -3,6 +3,7 @@ import BotanicalTeamSection from "@/components/BotanicalTeamSection";
 import FloatingNavbar from "@/components/FloatingNavbar";
 import FooterSection from "@/components/FooterSection";
 import HeroSection from "@/components/HeroSection";
+import TeamSection from "@/components/TeamSection";
 import PricingPlansSection from "@/components/PricingPlansSection";
 import ScrollReveals from "@/components/ScrollReveals";
 import ServicesSection from "@/components/ServicesSection";
@@ -17,6 +18,7 @@ export default function Home() {
       <ServicesSection />
       <PricingPlansSection />
       <BotanicalTeamSection />
+      <TeamSection />
       <FooterSection />
     </main>
   );
