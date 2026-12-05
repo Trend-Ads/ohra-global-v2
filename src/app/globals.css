@@ -75,3 +75,14 @@ body {
     }
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .property-photo-track {
+    animation: hero-ticker 40s linear infinite;
+  }
+
+  .property-photo-track[data-paused="true"],
+  .property-photo-track:hover {
+    animation-play-state: paused;
+  }
+}

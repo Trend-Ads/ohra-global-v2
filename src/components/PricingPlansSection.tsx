@@ -142,7 +142,6 @@ export default function PricingPlansSection() {
 
   return (
     <section
-      id="our-properties"
       className="w-full bg-[#F6F6F2] px-3 sm:px-5 lg:px-6 pb-12 sm:pb-16 lg:pb-24"
     >
       <div id="pricing" className="relative rounded-[24px] sm:rounded-[30px] lg:rounded-[34px] overflow-hidden bg-[#2C3E24] shadow-[0_24px_60px_rgba(20,30,15,0.12)]">

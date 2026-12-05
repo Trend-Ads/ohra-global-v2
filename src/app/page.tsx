@@ -5,6 +5,7 @@ import FooterSection from "@/components/FooterSection";
 import HeroSection from "@/components/HeroSection";
 import TeamSection from "@/components/TeamSection";
 import PricingPlansSection from "@/components/PricingPlansSection";
+import PropertiesStrip from "@/components/PropertiesStrip";
 import ScrollReveals from "@/components/ScrollReveals";
 import ServicesSection from "@/components/ServicesSection";
 
@@ -19,6 +20,7 @@ export default function Home() {
       <PricingPlansSection />
       <BotanicalTeamSection />
       <TeamSection />
+      <PropertiesStrip />
       <FooterSection />
     </main>
   );

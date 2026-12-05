@@ -21,9 +21,13 @@ export default function FloatingNavbar() {
       // Highlight active section based on viewport midpoint
       const probe = Math.max(84, window.innerHeight * 0.35);
       let current = "";
+      let closestTop = -Infinity;
       for (const item of NAV_LINKS) {
         const el = document.getElementById(item.id);
-        if (el && el.getBoundingClientRect().top <= probe) {
+        if (!el) continue;
+        const top = el.getBoundingClientRect().top;
+        if (top <= probe && top > closestTop) {
+          closestTop = top;
           current = item.id;
         }
       }
