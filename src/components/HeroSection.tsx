@@ -1,0 +1,408 @@
+"use client";
+
+import Image from "next/image";
+import { useEffect, useState } from "react";
+import {
+  ChevronRightIcon,
+  ContractIcon,
+  PhoneIcon,
+  TelegramIcon,
+  WhatsAppIcon,
+} from "./Icons";
+import { NAV_LINKS } from "./navigation";
+
+const tickerLabels = ["OHRA Global", "Property Care", "NRI Services", "Boutique Hospitality", "Commercial Management"];
+
+export default function HeroSection() {
+  const [modalOpen, setModalOpen] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+  const [tickerPaused, setTickerPaused] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [mobileMenuOpen]);
+
+  return (
+    <section className="w-full min-h-dvh md:h-dvh overflow-hidden bg-[#F6F6F2] p-3 sm:p-5 lg:p-6 flex flex-col gap-2.5 sm:gap-3.5 lg:gap-4">
+      {/* Upper Hero Card + Overlapping 3D Island Wrapper */}
+      <div className="relative flex-auto md:flex-1 md:min-h-0 flex flex-col [--mobile-villa-height:min(64vw,30svh,260px)]">
+        {/* Main Hero Card (clipped background + content) */}
+        <div className="relative flex-auto md:flex-1 md:min-h-0 flex flex-col justify-between rounded-[22px] sm:rounded-[28px] lg:rounded-[34px] overflow-hidden bg-[#1D2418] shadow-[0_24px_60px_rgba(20,30,15,0.12)]">
+          {/* Blurred backwaters background */}
+          <div className="absolute inset-0 pointer-events-none select-none">
+            <Image
+              src="/images/ohra-backwaters.webp"
+              alt=""
+              fill
+              preload={true}
+              sizes="100vw"
+              className="object-cover object-center scale-[1.06] blur-[4.5px] brightness-[0.68] contrast-[1.04]"
+            />
+            <div
+              className="absolute inset-0"
+              style={{
+                background:
+                  "linear-gradient(95deg, rgba(16, 22, 12, 0.72) 0%, rgba(20, 27, 14, 0.42) 48%, rgba(22, 30, 14, 0.35) 100%)",
+              }}
+            />
+            <div
+              className="absolute inset-0"
+              style={{
+                background:
+                  "linear-gradient(180deg, rgba(12, 18, 10, 0.35) 0%, rgba(12, 18, 10, 0.05) 35%, rgba(18, 28, 10, 0.42) 100%)",
+              }}
+            />
+          </div>
+
+          {/* Top Center Curved Cutout Notch (tablet & desktop) */}
+          <div className="hidden md:flex justify-center absolute top-[-1px] left-1/2 -translate-x-1/2 z-20 w-[clamp(360px,35vw,560px)] h-[clamp(50px,6.6vh,68px)]">
+            <svg
+              viewBox="0 0 510 62"
+              preserveAspectRatio="none"
+              className="w-full h-full block"
+              aria-hidden="true"
+            >
+              <path
+                d="M 0 0 C 44 0, 52 62, 98 62 L 412 62 C 458 62, 466 0, 510 0 Z"
+                fill="#F6F6F2"
+              />
+            </svg>
+            <nav
+              aria-label="Main navigation"
+              className="absolute inset-0 flex items-center justify-center gap-6 lg:gap-11 pb-1"
+            >
+              {NAV_LINKS.map(({ id, label }) => (
+                <a
+                  key={id}
+                  href={`#${id}`}
+                  className="font-display text-[clamp(11px,0.9vw,14px)] font-bold tracking-[0.04em] uppercase whitespace-nowrap text-[#1A612B] hover:text-[#2EB448] transition-colors"
+                >
+                  {label}
+                </a>
+              ))}
+            </nav>
+          </div>
+
+          {/* Top Bar Controls */}
+          <header className="relative z-20 pointer-events-none shrink-0 flex items-center justify-between px-4 sm:px-7 lg:px-10 pt-3.5 sm:pt-5 lg:pt-6">
+            {/* Left Social Icons */}
+            <div className="pointer-events-auto flex items-center gap-2 sm:gap-3">
+              <a
+                href="https://wa.me/918590128185"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Contact us on WhatsApp"
+                className="w-9 h-9 sm:w-10 sm:h-10 lg:w-11 lg:h-11 rounded-full bg-white text-[#18682C] flex items-center justify-center shadow-[0_6px_18px_rgba(0,0,0,0.16)] hover:scale-105 transition-transform"
+              >
+                <WhatsAppIcon />
+              </a>
+              <a
+                href="mailto:admin@ohraglobal.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Email OHRA"
+                className="w-9 h-9 sm:w-10 sm:h-10 lg:w-11 lg:h-11 rounded-full bg-white text-[#18682C] flex items-center justify-center shadow-[0_6px_18px_rgba(0,0,0,0.16)] hover:scale-105 transition-transform"
+              >
+                <TelegramIcon />
+              </a>
+            </div>
+
+            {/* Right Phone Pill + Mobile Hamburger */}
+            <div className="pointer-events-auto flex items-center gap-2">
+              <a
+                href="tel:+918590128185"
+                className="inline-flex items-center gap-2 sm:gap-3 rounded-full bg-white p-1 sm:p-1.5 pr-3 sm:pr-5 shadow-[0_6px_18px_rgba(0,0,0,0.16)] hover:brightness-95 transition"
+              >
+                <span className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#18682C] text-white flex items-center justify-center shrink-0">
+                  <PhoneIcon />
+                </span>
+                <span className="font-display text-[11px] sm:text-[13px] lg:text-[14px] font-bold tracking-[-0.01em] text-[#1D241E] tabular-nums whitespace-nowrap">
+                  +91 8590128185
+                </span>
+              </a>
+
+              <button
+                type="button"
+                aria-expanded={mobileMenuOpen}
+                aria-controls="mobile-static-nav"
+                aria-label={
+                  mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"
+                }
+                onClick={() => setMobileMenuOpen((open) => !open)}
+                className="md:hidden w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white text-[#18682C] flex items-center justify-center shadow-[0_6px_18px_rgba(0,0,0,0.16)] hover:brightness-95 transition cursor-pointer shrink-0"
+              >
+                {mobileMenuOpen ? (
+                  <svg
+                    viewBox="0 0 24 24"
+                    className="w-[18px] h-[18px]"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.3"
+                    strokeLinecap="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M6 6l12 12" />
+                    <path d="M18 6 6 18" />
+                  </svg>
+                ) : (
+                  <svg
+                    viewBox="0 0 24 24"
+                    className="w-[18px] h-[18px]"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.3"
+                    strokeLinecap="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M4 7h16" />
+                    <path d="M4 12h16" />
+                    <path d="M4 17h16" />
+                  </svg>
+                )}
+              </button>
+            </div>
+          </header>
+
+          {/* Mobile Hamburger Dropdown Menu (static hero navbar) */}
+          {mobileMenuOpen && (
+            <div
+              className="md:hidden fixed inset-0 z-[25]"
+              aria-hidden="true"
+              onClick={() => setMobileMenuOpen(false)}
+            />
+          )}
+          <nav
+            id="mobile-static-nav"
+            aria-label="Mobile navigation"
+            aria-hidden={!mobileMenuOpen}
+            className={`md:hidden absolute top-[62px] sm:top-[72px] inset-x-4 sm:inset-x-7 z-30 rounded-[22px] bg-white/95 backdrop-blur-md p-2 shadow-[0_20px_50px_rgba(12,24,12,0.28)] border border-[#E2E7DF] origin-top transition-all duration-200 ${
+              mobileMenuOpen
+                ? "opacity-100 scale-100 translate-y-0"
+                : "opacity-0 scale-95 -translate-y-2 pointer-events-none"
+            }`}
+          >
+            <div className="flex flex-col gap-1">
+              {NAV_LINKS.map((item) => (
+                <a
+                  key={item.id}
+                  href={`#${item.id}`}
+                  tabIndex={mobileMenuOpen ? 0 : -1}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex items-center justify-between rounded-[16px] px-4 py-3 font-display text-[13px] font-bold tracking-[0.04em] uppercase text-[#1A612B] hover:bg-[#EDF7E7] active:bg-[#E1F1D6] transition-colors"
+                >
+                  <span>{item.label}</span>
+                  <span className="text-[#2EB448]">
+                    <ChevronRightIcon />
+                  </span>
+                </a>
+              ))}
+            </div>
+          </nav>
+
+          {/* Main Hero Content Area */}
+          <div className="relative z-10 flex-auto md:flex-1 md:min-h-0 px-4 sm:px-8 lg:px-12 pb-[calc(var(--mobile-villa-height)+1rem)] md:pb-7 lg:pb-10 pt-2 sm:pt-4 flex flex-col md:flex-row md:items-start md:justify-between gap-3 md:gap-6">
+            {/* Left Copy + CTA */}
+            <div data-scroll-reveal className="my-auto max-w-full md:max-w-[52%] lg:max-w-[50%]">
+              <h1 className="font-display font-bold uppercase text-[clamp(21px,min(5.6vw,3.5vh),32px)] md:text-[clamp(26px,min(3.3vw,5.1vh),58px)] leading-[1.06] tracking-[-0.015em]">
+                <span className="block text-[#35C24F]">OHRA</span>
+                <span className="block text-white">GLOBAL VENTURES</span>
+                <span className="block text-white">CURATING PLACES,</span>
+                <span className="block text-white">CREATING STORIES.</span>
+              </h1>
+
+              <p className="mt-[clamp(8px,1.8vh,24px)] max-w-[460px] text-[clamp(12px,min(3.1vw,1.9vh),14px)] md:text-[clamp(13px,min(1.15vw,2vh),18px)] leading-[1.42] text-white/92 font-normal">
+                Property Management | Hospitality | Real Estate | Experiences
+              </p>
+
+              <div className="mt-[clamp(12px,2.8vh,34px)]">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSubmitted(false);
+                    setModalOpen(true);
+                  }}
+                  className="group inline-flex items-center gap-3 sm:gap-5 rounded-full bg-[#156C2E] hover:bg-[#125B26] transition-colors pl-5 sm:pl-7 pr-1.5 sm:pr-2 py-1.5 sm:py-2 text-white shadow-[0_12px_28px_rgba(12,50,20,0.38)] cursor-pointer"
+                >
+                  <span className="text-[clamp(12.5px,min(3.2vw,1.9vh),15px)] md:text-[clamp(13.5px,min(1.05vw,1.9vh),16px)] font-medium tracking-[-0.01em] whitespace-nowrap">
+                    Get in Touch
+                  </span>
+                  <span className="w-8 h-8 sm:w-9 sm:h-9 lg:w-10 lg:h-10 rounded-full bg-white text-[#156C2E] flex items-center justify-center transition-transform group-hover:translate-x-0.5 shrink-0">
+                    <ChevronRightIcon />
+                  </span>
+                </button>
+              </div>
+            </div>
+
+            {/* Right Column: Floating Guarantee Card "01" */}
+            <div className="self-start md:mt-[clamp(8px,2.2vh,32px)] w-[58%] sm:w-[52%] md:w-[clamp(270px,31vw,440px)] rounded-[16px] sm:rounded-[22px] lg:rounded-[26px] bg-white px-4 sm:px-6 lg:px-7 pt-3.5 sm:pt-5 lg:pt-6 pb-4 sm:pb-7 lg:pb-10 shadow-[0_18px_45px_rgba(0,0,0,0.22)]">
+              <div className="flex items-center justify-between">
+                <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-[8px] sm:rounded-[10px] bg-[#186A2E] text-white flex items-center justify-center shadow-sm">
+                  <ContractIcon />
+                </div>
+                <span className="font-display text-[12px] sm:text-[14px] font-medium text-[#9EA69E] tabular-nums">
+                  01
+                </span>
+              </div>
+
+              <p className="mt-2.5 sm:mt-4 text-[clamp(11px,min(2.6vw,1.65vh),13px)] md:text-[clamp(12.5px,min(1.1vw,1.95vh),17px)] leading-[1.36] font-medium text-[#2A2F2B]">
+                <span className="text-[#2FB248] font-bold">
+                  One Accountable Management Partner
+                </span>{" "}
+                Integrated property operations and transparent communication.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Floating villa */}
+        <div className="absolute z-20 pointer-events-none inset-x-4 bottom-2 h-[var(--mobile-villa-height)] md:left-auto md:right-[1.2%] lg:right-[2%] md:bottom-[calc(-1*clamp(48px,8.6vh,98px))] md:h-[clamp(280px,62vh,680px)] md:max-w-[43vw] flex items-end justify-center md:justify-end">
+          <Image
+            src="/images/ohra-floating-villa.png"
+            alt="Floating Kerala villa with terracotta roofs and an infinity pool"
+            width={1312}
+            height={1199}
+            preload={true}
+            className="h-full w-auto object-contain select-none drop-shadow-[0_12px_16px_rgba(16,24,12,0.42)] md:drop-shadow-[0_22px_28px_rgba(16,24,12,0.42)]"
+          />
+        </div>
+      </div>
+
+      {/* Bottom Promo Banner Pill */}
+      <div className="relative shrink-0 rounded-[20px] sm:rounded-full overflow-hidden min-h-[54px] sm:min-h-[68px] lg:min-h-[clamp(68px,9vh,94px)] px-4 sm:px-8 lg:px-12 py-2.5 sm:py-3.5 flex items-center shadow-[0_12px_32px_rgba(25,38,16,0.12)]">
+        <div className="absolute inset-0 pointer-events-none select-none">
+          <Image
+            src="/images/ohra-backwaters.webp"
+            alt=""
+            fill
+            sizes="100vw"
+            className="object-cover object-bottom scale-110 blur-[9px] brightness-[0.62]"
+          />
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(90deg, rgba(35, 52, 18, 0.86) 0%, rgba(46, 66, 22, 0.78) 65%, rgba(36, 54, 18, 0.88) 100%)",
+            }}
+          />
+        </div>
+
+        <div className="relative z-10 flex w-full min-w-0 items-center gap-2 sm:gap-4">
+          <button
+            type="button"
+            aria-label={tickerPaused ? "Play ticker" : "Pause ticker"}
+            onClick={() => setTickerPaused((paused) => !paused)}
+            className="grid size-6 shrink-0 place-items-center rounded-full bg-white/10 text-[10px] text-white hover:bg-white/20 motion-reduce:hidden"
+          >
+            <span aria-hidden="true">{tickerPaused ? "▶" : "Ⅱ"}</span>
+          </button>
+          <div className="min-w-0 flex-1 overflow-hidden [container-type:inline-size] [mask-image:linear-gradient(to_right,transparent,black_4%,black_96%,transparent)] motion-reduce:overflow-x-auto motion-reduce:[mask-image:none]">
+            <div className="hero-ticker-track flex w-max" data-paused={tickerPaused}>
+              {[false, true].map((duplicate) => (
+                <ul
+                  key={String(duplicate)}
+                  aria-hidden={duplicate || undefined}
+                  className={`flex min-w-[100cqw] shrink-0 items-center justify-around gap-6 px-3 sm:gap-10 ${duplicate ? "motion-reduce:hidden" : ""}`}
+                >
+                  {tickerLabels.map((label) => (
+                    <li key={label} className="flex shrink-0 items-center gap-6 whitespace-nowrap text-xs font-bold uppercase tracking-[0.13em] text-[#D8F2D2] sm:gap-10 sm:text-base">
+                      <span aria-hidden="true" className="size-1.5 rounded-full bg-[#70D778]" />
+                      {label}
+                    </li>
+                  ))}
+                </ul>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Cost Calculation Modal (triggered only when CTA is clicked) */}
+      {modalOpen && (
+        <div
+          className="fixed inset-0 z-50 bg-black/55 backdrop-blur-xs flex items-center justify-center p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="calc-modal-title"
+          onClick={() => setModalOpen(false)}
+        >
+          <div
+            className="w-full max-w-[440px] rounded-[24px] bg-white p-6 sm:p-7 shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <h2
+                  id="calc-modal-title"
+                  className="font-display text-[20px] font-bold text-[#1D241E]"
+                >
+                  Contact OHRA
+                </h2>
+                <p className="mt-1 text-[14px] text-[#5B635C]">
+                  Kochi, Kerala, India · admin@ohraglobal.com
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setModalOpen(false)}
+                aria-label="Close dialog"
+                className="w-8 h-8 rounded-full bg-[#F2F4F1] text-[#3B423C] flex items-center justify-center hover:bg-[#E5E9E3] cursor-pointer"
+              >
+                ×
+              </button>
+            </div>
+
+            {submitted ? (
+              <div className="mt-6 rounded-2xl bg-[#EEF8F0] p-4 text-[14px] text-[#156C2E] font-medium">
+                Call +91 8590128185 or email admin@ohraglobal.com to discuss your property.
+              </div>
+            ) : (
+              <form
+                className="mt-5 space-y-3.5"
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  setSubmitted(true);
+                }}
+              >
+                <div>
+                  <label className="block text-[13px] font-medium text-[#3B423C] mb-1">
+                    Property Size (sq ft)
+                  </label>
+                  <input
+                    type="number"
+                    min="100"
+                    required
+                    placeholder="e.g. 5000"
+                    className="w-full rounded-xl border border-[#DCE1DB] px-3.5 py-2.5 text-[14px] outline-none focus:border-[#156C2E]"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[13px] font-medium text-[#3B423C] mb-1">
+                    Phone Number
+                  </label>
+                  <input
+                    type="tel"
+                    required
+                    placeholder="+91 8590128185"
+                    className="w-full rounded-xl border border-[#DCE1DB] px-3.5 py-2.5 text-[14px] outline-none focus:border-[#156C2E]"
+                  />
+                </div>
+                <button
+                  type="submit"
+                  className="w-full rounded-full bg-[#156C2E] hover:bg-[#125B26] py-3 text-[14.5px] font-medium text-white transition-colors cursor-pointer"
+                >
+                  Continue
+                </button>
+              </form>
+            )}
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}

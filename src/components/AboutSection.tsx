@@ -1,0 +1,149 @@
+"use client";
+
+import Image from "next/image";
+import { useState } from "react";
+import { ChevronRightIcon } from "./Icons";
+
+export default function AboutSection() {
+  const [detailsOpen, setDetailsOpen] = useState(false);
+
+  return (
+    <section
+      id="about"
+      className="w-full bg-[#F6F6F2] px-3 sm:px-5 lg:px-6 pt-8 sm:pt-12 lg:pt-14 pb-12 sm:pb-16 lg:pb-24"
+    >
+      <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 xl:gap-16 items-center">
+        {/* Left Photo Collage (1 tall left + 2 stacked right) */}
+        <div data-scroll-reveal="photo" className="lg:col-span-6 grid grid-cols-2 gap-3 sm:gap-4 items-stretch">
+          <div className="relative min-h-[260px] sm:min-h-[380px] lg:min-h-[450px] xl:min-h-[510px] rounded-[20px] sm:rounded-[26px] overflow-hidden bg-[#E5E8E2]">
+            <Image
+              src="/images/ohra-residential.webp"
+              alt="Modern Kerala residence framed by tropical plants"
+              fill
+              sizes="(max-width: 1024px) 50vw, 25vw"
+              className="object-cover object-center"
+            />
+          </div>
+
+          <div className="flex flex-col gap-3 sm:gap-4">
+            <div className="relative flex-1 min-h-[124px] sm:min-h-[182px] rounded-[20px] sm:rounded-[26px] overflow-hidden bg-[#E5E8E2]">
+              <Image
+                src="/images/ohra-heritage-veranda.webp"
+                alt="Poolside veranda with arched openings and lounge seating"
+                fill
+                sizes="(max-width: 1024px) 50vw, 25vw"
+                className="object-cover object-center"
+              />
+            </div>
+
+            <div className="relative flex-1 min-h-[124px] sm:min-h-[182px] rounded-[20px] sm:rounded-[26px] overflow-hidden bg-[#E5E8E2]">
+              <Image
+                src="/images/ohra-courtyard.webp"
+                alt="Tiled-roof Kerala courtyard home beside a pool"
+                fill
+                sizes="(max-width: 1024px) 50vw, 25vw"
+                className="object-cover object-center"
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* Right Text & CTA Column */}
+        <div data-scroll-reveal className="lg:col-span-6 lg:pl-2 xl:pl-6 flex flex-col items-start">
+          <span className="inline-flex items-center rounded-full bg-white border border-[#E4E7E1] px-5 py-2 text-[13px] sm:text-[13.5px] font-medium text-[#2A302B] shadow-[0_2px_10px_rgba(0,0,0,0.03)]">
+            About OHRA
+          </span>
+
+          <h2 className="mt-5 sm:mt-6 font-display font-bold text-[clamp(26px,3.1vw,48px)] leading-[1.08] tracking-[-0.02em] text-[#1B211C]">
+            Beautiful Places.
+            <br />
+            Thoughtfully
+            <br />
+            Managed.
+          </h2>
+
+          <p className="mt-4 sm:mt-5 max-w-[540px] text-[14.5px] sm:text-[16px] leading-[1.48] text-[#404741]">
+            <span className="text-[#269E3E] font-medium">
+              OHRA is an integrated property and hospitality management company bringing together real estate expertise, personalised hospitality, technology and operational excellence.
+            </span>{" "}
+            From residential homes and commercial spaces to boutique retreats and holiday villas, we help property owners unlock the potential of their assets while creating exceptional experiences for the people who inhabit them.
+          </p>
+
+          <button
+            type="button"
+            onClick={() => setDetailsOpen(true)}
+            className="mt-7 sm:mt-8 group inline-flex items-center gap-4 sm:gap-5 rounded-full bg-[#156C2E] hover:bg-[#125B26] transition-colors pl-6 sm:pl-7 pr-1.5 sm:pr-2 py-1.5 sm:py-2 text-white shadow-[0_12px_28px_rgba(12,50,20,0.22)] cursor-pointer"
+          >
+            <span className="text-[14px] sm:text-[15px] font-medium tracking-[-0.01em] whitespace-nowrap">
+              More About OHRA
+            </span>
+            <span className="w-8 h-8 sm:w-9 sm:h-9 lg:w-10 lg:h-10 rounded-full bg-white text-[#156C2E] flex items-center justify-center transition-transform group-hover:translate-x-0.5 shrink-0">
+              <ChevronRightIcon />
+            </span>
+          </button>
+        </div>
+      </div>
+
+      {/* Company Details Modal (opens on click) */}
+      {detailsOpen && (
+        <div
+          className="fixed inset-0 z-50 bg-black/55 backdrop-blur-xs flex items-center justify-center p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="about-modal-title"
+          onClick={() => setDetailsOpen(false)}
+        >
+          <div
+            className="w-full max-w-[480px] max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-[24px] bg-white p-6 sm:p-7 shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <span className="text-[12px] font-bold uppercase tracking-[0.06em] text-[#269E3E]">
+                  Creating Value. Cultivating Belonging.
+                </span>
+                <h3
+                  id="about-modal-title"
+                  className="mt-1 font-display text-[20px] font-bold text-[#1D241E]"
+                >
+                  Every Place Has a Story. Every Space Has Potential.
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setDetailsOpen(false)}
+                aria-label="Close dialog"
+                className="w-8 h-8 rounded-full bg-[#F2F4F1] text-[#3B423C] flex items-center justify-center hover:bg-[#E5E9E3] cursor-pointer"
+              >
+                ×
+              </button>
+            </div>
+
+            <ul className="mt-4 space-y-2.5 text-[14px] leading-[1.45] text-[#404741]">
+              <li>
+                <strong className="text-[#1D241E]">Our Philosophy</strong>{" "}
+                We believe properties are more than physical assets. They are places of belonging, opportunities for growth and settings for unforgettable experiences.
+              </li>
+              <li>
+                <strong className="text-[#1D241E]">Our Vision</strong>{" "}
+                To build a trusted property and hospitality ecosystem where ownership becomes effortless, assets realise their potential and every experience becomes meaningful.
+              </li>
+              <li>
+                <strong className="text-[#1D241E]">Our Mission</strong>{" "}
+                To simplify property ownership through intelligent management, thoughtful hospitality, personalised services and operational excellence, creating lasting value for owners and memorable experiences for guests.
+              </li>
+              <li>
+                <strong className="text-[#1D241E]">Intelligent by Design</strong>{" "}
+                Technology brings greater visibility, efficiency and accountability to property ownership and hospitality operations.
+              </li>
+              <li>
+                <strong className="text-[#1D241E]">More Than Management. A Meaningful Partnership.</strong>{" "}
+                One partner across multiple property needs, with strategies designed around individual properties, clear responsibilities and honest reporting.
+              </li>
+            </ul>
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}

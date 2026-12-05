@@ -1,0 +1,281 @@
+"use client";
+
+import Image from "next/image";
+import { useState } from "react";
+import { ArrowUpRightIcon } from "./Icons";
+
+interface ServiceItem {
+  included: string[];
+  title: string;
+  highlight: string;
+  rest: string;
+  details: string;
+}
+
+const SERVICES: Record<string, ServiceItem> = {
+  residential: {
+    title: "Residential Property Management",
+    highlight: "Your Property.",
+    rest: "Our Responsibility.",
+    details:
+      "Professional management solutions designed to protect residential properties, simplify ownership and support sustainable rental income.",
+    included: [
+      "Property listing and marketing",
+      "Tenant sourcing and coordination",
+      "Rental administration and collection",
+      "Periodic property inspections",
+      "Maintenance coordination",
+      "Property readiness management",
+      "Owner communication and reporting",
+    ],
+  },
+  nri: {
+    title: "NRI Property Care",
+    highlight: "Miles Away.",
+    rest: "Never Out of Reach.",
+    details:
+      "Distance should never come between you and the peace of mind of knowing your property is being cared for. OHRA provides reliable local management for property owners living overseas or away from home.",
+    included: [
+      "Regular property inspections",
+      "Photographic and video updates",
+      "Maintenance and repair coordination",
+      "Tenant and rental management",
+      "Vacant property care",
+      "Property preparation before owner arrival",
+      "Dedicated local point of contact",
+    ],
+  },
+  hospitality: {
+    title: "Boutique Hospitality Management",
+    highlight: "Extraordinary Places.",
+    rest: "Exceptional Hospitality.",
+    details:
+      "We help independent hospitality properties realise their potential through professional management, strategic positioning and thoughtfully designed guest experiences.",
+    included: [
+      "Hospitality property management",
+      "Brand positioning and marketing",
+      "Booking and distribution management",
+      "Guest communication and assistance",
+      "Housekeeping coordination",
+      "Pricing and revenue optimisation",
+      "Hospitality quality management",
+    ],
+  },
+  commercial: {
+    title: "Commercial Property Management",
+    highlight: "Well-Managed Spaces.",
+    rest: "Better Business.",
+    details:
+      "We support commercial property owners with structured management services that help maintain operational efficiency, asset quality and tenant relationships.",
+    included: [
+      "Commercial leasing coordination",
+      "Tenant relationship management",
+      "Rental administration",
+      "Facility maintenance coordination",
+      "Vendor management",
+      "Property inspections",
+      "Operational and financial reporting",
+    ],
+  },
+  potential: {
+    title: "Unlocking Potential",
+    highlight: "See Beyond What a Property Is.",
+    rest: "Imagine What It Could Become.",
+    details:
+      "Every property has untapped potential. Through strategic assessment, thoughtful improvements, professional positioning and the right management approach, OHRA helps owners explore new possibilities for their assets.",
+    included: [
+      "Property potential assessment",
+      "Rental and hospitality feasibility",
+      "Styling and experience enhancement",
+      "Property readiness coordination",
+      "Market positioning",
+      "Asset monetisation strategies",
+    ],
+  },
+};
+
+function ServiceCard({
+  item,
+  onSelect,
+}: {
+  item: ServiceItem;
+  onSelect: (item: ServiceItem) => void;
+}) {
+  return (
+    <button
+      data-scroll-reveal
+      type="button"
+      onClick={() => onSelect(item)}
+      className="group text-left rounded-[22px] sm:rounded-[26px] bg-white p-5 sm:p-6 flex flex-col justify-between shadow-[0_12px_32px_rgba(0,0,0,0.12)] hover:-translate-y-0.5 transition-transform cursor-pointer"
+    >
+      <h3 className="font-display font-bold text-[19px] sm:text-[21px] leading-[1.15] tracking-[-0.015em] text-[#1D241E]">
+        {item.title}
+      </h3>
+
+      <div className="mt-7 sm:mt-8 flex items-end justify-between gap-3">
+        <p className="text-[12.5px] sm:text-[13.5px] leading-[1.36] text-[#353C36]">
+          <span className="text-[#269E3E] font-medium">{item.highlight}</span>{" "}
+          {item.rest}
+        </p>
+
+        <span className="w-10 h-10 rounded-full bg-[#156C2E] group-hover:bg-[#125B26] text-white flex items-center justify-center shrink-0 transition-transform group-hover:scale-105">
+          <ArrowUpRightIcon />
+        </span>
+      </div>
+    </button>
+  );
+}
+
+export default function ServicesSection() {
+  const [selectedService, setSelectedService] = useState<ServiceItem | null>(
+    null
+  );
+
+  return (
+    <section
+      id="services"
+      className="w-full bg-[#F6F6F2] px-3 sm:px-5 lg:px-6 pb-12 sm:pb-16 lg:pb-24"
+    >
+      <div className="relative rounded-[24px] sm:rounded-[30px] lg:rounded-[34px] overflow-hidden bg-[#1D2418] p-5 sm:p-8 lg:p-10 xl:p-12 shadow-[0_24px_60px_rgba(20,30,15,0.12)]">
+        {/* Blurred forest house background */}
+        <div className="absolute inset-0 pointer-events-none select-none">
+          <Image
+            src="/images/ohra-backwaters.webp"
+            alt=""
+            fill
+            sizes="100vw"
+            className="object-cover object-center scale-[1.06] blur-[6px] brightness-[0.62] contrast-[1.04]"
+          />
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(180deg, rgba(16, 22, 12, 0.56) 0%, rgba(18, 25, 13, 0.42) 50%, rgba(16, 22, 12, 0.58) 100%)",
+            }}
+          />
+        </div>
+
+        {/* Top Header Row */}
+        <div data-scroll-reveal className="relative z-10 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 mb-6 sm:mb-8 lg:mb-10">
+          <span className="inline-flex items-center justify-center rounded-full bg-white/14 backdrop-blur-md border border-white/20 px-6 py-2.5 text-[12.5px] sm:text-[13.5px] font-medium text-white/95">
+            One Ecosystem.
+          </span>
+
+          <h2 className="font-display font-bold text-[clamp(26px,3vw,42px)] leading-tight tracking-[-0.02em] text-white text-center">
+            Our Services
+          </h2>
+
+          <span className="inline-flex items-center justify-center rounded-full bg-white/14 backdrop-blur-md border border-white/20 px-6 py-2.5 text-[12.5px] sm:text-[13.5px] font-medium text-white/95">
+            Multiple Possibilities.
+          </span>
+        </div>
+
+        {/* Asymmetric Bento Grid */}
+        <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1fr_1.04fr_0.74fr_1fr] gap-3.5 sm:gap-4 lg:auto-rows-[minmax(195px,1fr)]">
+          {/* Residential property management */}
+          <ServiceCard item={SERVICES.residential} onSelect={setSelectedService} />
+
+          {/* Row 1 Center (spans 2 middle tracks): Heritage Veranda Photo */}
+          <div data-scroll-reveal="photo" className="md:col-span-2 lg:col-span-2 relative min-h-[200px] rounded-[22px] sm:rounded-[26px] overflow-hidden border border-white/55 shadow-[0_12px_32px_rgba(0,0,0,0.2)]">
+            <Image
+              src="/images/ohra-heritage-veranda.webp"
+              alt="Heritage-style veranda opening onto a tropical courtyard pool"
+              fill
+              sizes="(max-width: 1024px) 100vw, 45vw"
+              className="object-cover object-center"
+            />
+          </div>
+
+          {/* NRI property care */}
+          <ServiceCard
+            item={SERVICES.nri}
+            onSelect={setSelectedService}
+          />
+
+          {/* Boutique hospitality management */}
+          <ServiceCard item={SERVICES.hospitality} onSelect={setSelectedService} />
+
+          {/* Commercial property management */}
+          <ServiceCard item={SERVICES.commercial} onSelect={setSelectedService} />
+
+          {/* Row 2 Center-Right: Commercial Property Photo */}
+          <div data-scroll-reveal="photo" className="relative min-h-[200px] rounded-[22px] sm:rounded-[26px] overflow-hidden border border-white/55 shadow-[0_12px_32px_rgba(0,0,0,0.2)]">
+            <Image
+              src="/images/ohra-commercial.webp"
+              alt="Glass-fronted commercial property with a landscaped entrance"
+              fill
+              sizes="(max-width: 1024px) 50vw, 20vw"
+              className="object-cover object-top"
+            />
+          </div>
+
+          {/* Unlocking potential */}
+          <ServiceCard
+            item={SERVICES.potential}
+            onSelect={setSelectedService}
+          />
+        </div>
+      </div>
+
+      {/* Service Detail Modal */}
+      {selectedService && (
+        <div
+          className="fixed inset-0 z-50 bg-black/55 backdrop-blur-xs flex items-center justify-center p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="service-modal-title"
+          onClick={() => setSelectedService(null)}
+        >
+          <div
+            className="w-full max-w-[460px] max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-[24px] bg-white p-6 sm:p-7 shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <span className="text-[12px] font-bold uppercase tracking-[0.06em] text-[#269E3E]">
+                  Service Overview
+                </span>
+                <h3
+                  id="service-modal-title"
+                  className="mt-1 font-display text-[20px] font-bold text-[#1D241E]"
+                >
+                  {selectedService.title}
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSelectedService(null)}
+                aria-label="Close dialog"
+                className="w-8 h-8 rounded-full bg-[#F2F4F1] text-[#3B423C] flex items-center justify-center hover:bg-[#E5E9E3] cursor-pointer"
+              >
+                ×
+              </button>
+            </div>
+
+            <p className="mt-3.5 text-[14.5px] leading-[1.5] text-[#404741]">
+              {selectedService.details}
+            </p>
+
+            <ul className="mt-4 space-y-2.5 text-[14px] leading-[1.45] text-[#404741]">
+              {selectedService.included.map((point) => (
+                <li key={point} className="flex items-start gap-2.5">
+                  <span className="mt-1.5 w-2 h-2 rounded-full bg-[#269E3E] shrink-0" />
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-5 flex justify-end">
+              <a
+                href="tel:+918590128185"
+                className="inline-flex items-center justify-center rounded-full bg-[#156C2E] hover:bg-[#125B26] px-6 py-2.5 text-[14px] font-medium text-white transition-colors"
+              >
+                Call +91 8590128185
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}
