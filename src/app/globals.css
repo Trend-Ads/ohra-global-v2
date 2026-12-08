@@ -21,7 +21,8 @@ html {
 #about,
 #services,
 #our-properties,
-#pricing {
+#pricing,
+#contact {
   scroll-margin-top: 80px;
 }
 
