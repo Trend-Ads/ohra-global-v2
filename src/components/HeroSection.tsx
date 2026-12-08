@@ -91,14 +91,27 @@ export default function HeroSection() {
 
           {/* Top Bar Controls */}
           <header className="relative z-20 pointer-events-none shrink-0 flex items-center justify-between px-4 sm:px-7 lg:px-10 pt-3.5 sm:pt-5 lg:pt-6">
-            {/* Left Social Icons */}
+            {/* Left OHRA Logo (mobile only) / Social Icons (tablet & desktop) */}
             <div className="pointer-events-auto flex items-center gap-2 sm:gap-3">
+              <a
+                href="#"
+                aria-label="OHRA Global Ventures"
+                className="md:hidden block w-[96px] sm:w-[114px] shrink-0"
+              >
+                <Image
+                  src="/logos/PNG.png"
+                  alt="OHRA"
+                  width={737}
+                  height={270}
+                  className="w-full h-auto object-contain select-none drop-shadow-[0_4px_12px_rgba(0,0,0,0.45)]"
+                />
+              </a>
               <a
                 href="https://wa.me/918590128185"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Contact us on WhatsApp"
-                className="w-9 h-9 sm:w-10 sm:h-10 lg:w-11 lg:h-11 rounded-full bg-white text-[#18682C] flex items-center justify-center shadow-[0_6px_18px_rgba(0,0,0,0.16)] hover:scale-105 transition-transform"
+                className="hidden md:flex w-10 h-10 lg:w-11 lg:h-11 rounded-full bg-white text-[#18682C] items-center justify-center shadow-[0_6px_18px_rgba(0,0,0,0.16)] hover:scale-105 transition-transform"
               >
                 <WhatsAppIcon />
               </a>
@@ -107,7 +120,7 @@ export default function HeroSection() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Email OHRA"
-                className="w-9 h-9 sm:w-10 sm:h-10 lg:w-11 lg:h-11 rounded-full bg-white text-[#18682C] flex items-center justify-center shadow-[0_6px_18px_rgba(0,0,0,0.16)] hover:scale-105 transition-transform"
+                className="hidden md:flex w-10 h-10 lg:w-11 lg:h-11 rounded-full bg-white text-[#18682C] items-center justify-center shadow-[0_6px_18px_rgba(0,0,0,0.16)] hover:scale-105 transition-transform"
               >
                 <TelegramIcon />
               </a>
