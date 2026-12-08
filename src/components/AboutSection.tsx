@@ -54,7 +54,7 @@ export default function AboutSection() {
             About OHRA
           </span>
 
-          <h2 className="mt-5 sm:mt-6 font-display font-bold text-[clamp(26px,3.1vw,48px)] leading-[1.08] tracking-[-0.02em] text-[#1B211C]">
+          <h2 className="mt-5 sm:mt-6 font-serif-editorial font-normal italic text-[clamp(30px,3.4vw,52px)] leading-[1.08] tracking-[-0.01em] text-[#1B211C]">
             Beautiful Places.
             <br />
             Thoughtfully
@@ -62,8 +62,8 @@ export default function AboutSection() {
             Managed.
           </h2>
 
-          <p className="mt-4 sm:mt-5 max-w-[540px] text-[14.5px] sm:text-[16px] leading-[1.48] text-[#404741]">
-            <span className="text-[#269E3E] font-medium">
+          <p className="mt-4 sm:mt-5 max-w-[540px] font-montserrat font-normal tracking-[0.02em] text-[14px] sm:text-[15.5px] leading-[1.58] text-[#404741]">
+            <span className="text-[#269E3E]">
               OHRA is an integrated property and hospitality management company bringing together real estate expertise, personalised hospitality, technology and operational excellence.
             </span>{" "}
             From residential homes and commercial spaces to boutique retreats and holiday villas, we help property owners unlock the potential of their assets while creating exceptional experiences for the people who inhabit them.
@@ -104,7 +104,7 @@ export default function AboutSection() {
                 </span>
                 <h3
                   id="about-modal-title"
-                  className="mt-1 font-display text-[20px] font-bold text-[#1D241E]"
+                  className="mt-1 font-serif-editorial font-normal italic text-[23px] leading-[1.15] text-[#1D241E]"
                 >
                   Every Place Has a Story. Every Space Has Potential.
                 </h3>
@@ -119,7 +119,7 @@ export default function AboutSection() {
               </button>
             </div>
 
-            <ul className="mt-4 space-y-2.5 text-[14px] leading-[1.45] text-[#404741]">
+            <ul className="mt-4 space-y-2.5 font-montserrat font-normal tracking-[0.02em] text-[13.5px] leading-[1.52] text-[#404741]">
               <li>
                 <strong className="text-[#1D241E]">Our Philosophy</strong>{" "}
                 We believe properties are more than physical assets. They are places of belonging, opportunities for growth and settings for unforgettable experiences.

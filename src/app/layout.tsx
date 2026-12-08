@@ -19,6 +19,40 @@ const interLocal = localFont({
   display: "swap",
 });
 
+const timesLocal = localFont({
+  src: [
+    {
+      path: "./fonts/TimesNewRoman-Regular.ttf",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "./fonts/TimesNewRoman-Italic.ttf",
+      weight: "400",
+      style: "italic",
+    },
+  ],
+  variable: "--font-times-local",
+  display: "swap",
+});
+
+const montserratLocal = localFont({
+  src: [
+    {
+      path: "./fonts/Montserrat-Regular.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "./fonts/Montserrat-Medium.woff2",
+      weight: "500",
+      style: "normal",
+    },
+  ],
+  variable: "--font-montserrat-local",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: "OHRA Global Ventures | Curating Places, Creating Stories",
   description:
@@ -34,7 +68,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       translate="no"
-      className={`${interLocal.variable} h-full antialiased`}
+      className={`${interLocal.variable} ${timesLocal.variable} ${montserratLocal.variable} h-full antialiased`}
     >
       <body className="min-h-full bg-[#F6F6F2] text-[#1D241E] font-sans">
         {children}
