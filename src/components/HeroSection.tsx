@@ -207,20 +207,31 @@ export default function HeroSection() {
 
           {/* Main Hero Content Area */}
           <div className="relative z-10 flex-auto md:flex-1 md:min-h-0 px-4 sm:px-8 lg:px-12 pb-[calc(var(--mobile-villa-height)+1rem)] md:pb-7 lg:pb-10 pt-2 sm:pt-4 flex flex-col md:flex-row md:items-start md:justify-between gap-3 md:gap-6">
-            {/* Left Copy + CTA */}
-            <div data-scroll-reveal className="my-auto max-w-full md:max-w-[52%] lg:max-w-[50%]">
-              <h1 className="font-display font-bold uppercase text-[clamp(21px,min(5.6vw,3.5vh),32px)] md:text-[clamp(26px,min(3.3vw,5.1vh),58px)] leading-[1.06] tracking-[-0.015em]">
-                <span className="block text-[#35C24F]">OHRA</span>
-                <span className="block text-white">GLOBAL VENTURES</span>
-                <span className="block text-white">CURATING PLACES,</span>
-                <span className="block text-white">CREATING STORIES.</span>
+            {/* Left Brand Logo + Subtitle + CTA */}
+            <div
+              data-scroll-reveal
+              className="my-auto flex flex-col items-center text-center md:items-start md:text-left max-w-full md:max-w-[54%] lg:max-w-[52%]"
+            >
+              <h1 className="sr-only">
+                OHRA Global Ventures — Curating Places, Creating Stories
               </h1>
 
-              <p className="mt-[clamp(8px,1.8vh,24px)] max-w-[460px] text-[clamp(12px,min(3.1vw,1.9vh),14px)] md:text-[clamp(13px,min(1.15vw,2vh),18px)] leading-[1.42] text-white/92 font-normal">
+              <div className="w-[clamp(230px,min(76vw,26vh),340px)] md:w-[clamp(270px,min(44vw,60vh),560px)]">
+                <Image
+                  src="/logos/PNG.png"
+                  alt="OHRA — Curating Places, Creating Stories"
+                  width={737}
+                  height={270}
+                  preload={true}
+                  className="w-full h-auto object-contain select-none drop-shadow-[0_10px_28px_rgba(0,0,0,0.45)]"
+                />
+              </div>
+
+              <p className="mt-[clamp(12px,2.2vh,24px)] max-w-[480px] text-[clamp(12px,min(3.1vw,1.9vh),14px)] md:text-[clamp(13px,min(1.15vw,2vh),17px)] leading-[1.42] tracking-[0.01em] text-white/92 font-normal">
                 Property Management | Hospitality | Real Estate | Experiences
               </p>
 
-              <div className="mt-[clamp(12px,2.8vh,34px)]">
+              <div className="mt-[clamp(14px,2.8vh,30px)]">
                 <button
                   type="button"
                   onClick={() => {
@@ -239,8 +250,8 @@ export default function HeroSection() {
               </div>
             </div>
 
-            {/* Right Column: Floating Guarantee Card "01" */}
-            <div className="self-start md:mt-[clamp(8px,2.2vh,32px)] w-[58%] sm:w-[52%] md:w-[clamp(270px,31vw,440px)] rounded-[16px] sm:rounded-[22px] lg:rounded-[26px] bg-white px-4 sm:px-6 lg:px-7 pt-3.5 sm:pt-5 lg:pt-6 pb-4 sm:pb-7 lg:pb-10 shadow-[0_18px_45px_rgba(0,0,0,0.22)]">
+            {/* Right Column: Floating Guarantee Card "01" (tablet & desktop only) */}
+            <div className="hidden md:block self-start md:mt-[clamp(8px,2.2vh,32px)] md:w-[clamp(270px,31vw,440px)] rounded-[22px] lg:rounded-[26px] bg-white px-6 lg:px-7 pt-5 lg:pt-6 pb-7 lg:pb-10 shadow-[0_18px_45px_rgba(0,0,0,0.22)]">
               <div className="flex items-center justify-between">
                 <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-[8px] sm:rounded-[10px] bg-[#186A2E] text-white flex items-center justify-center shadow-sm">
                   <ContractIcon />
