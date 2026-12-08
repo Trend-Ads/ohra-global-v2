@@ -69,7 +69,7 @@ export default function FaqSection() {
 
           <h2
             id="faq-heading"
-            className="mt-5 font-serif-editorial font-normal italic text-[clamp(30px,3.2vw,48px)] leading-[1.08] tracking-[-0.01em] text-[#1B211C]"
+            className="mt-5 font-serif-editorial font-normal italic text-[clamp(30px,3.2vw,48px)] leading-[1.08] tracking-[-0.01em] text-[#133522]"
           >
             Answers to Common
             <br />
@@ -81,19 +81,19 @@ export default function FaqSection() {
             homes, commercial spaces, boutique retreats, and curated stays.
           </p>
 
-          <div className="mt-6 w-full max-w-[400px] rounded-[22px] bg-[#D1ECC2] p-5 sm:p-6 text-[#14361F]">
+          <div className="mt-6 w-full max-w-[400px] rounded-[22px] bg-[#D1ECC2] p-5 sm:p-6 text-[#133522]">
             <p className="font-display text-[15px] font-bold">
               Still have questions?
             </p>
-            <p className="mt-1 font-montserrat font-normal tracking-[0.02em] text-[13px] leading-[1.5] text-[#1D4A2B]">
+            <p className="mt-1 font-montserrat font-normal tracking-[0.02em] text-[13px] leading-[1.5] text-[#1E5436]">
               Speak directly with our Kochi team for tailored property advice.
             </p>
             <a
               href="#contact"
-              className="mt-4 group inline-flex items-center gap-3 rounded-full bg-[#156C2E] hover:bg-[#125B26] pl-5 pr-1.5 py-1.5 text-[13px] font-medium text-white transition-colors"
+              className="mt-4 group inline-flex items-center gap-3 rounded-full bg-[#133522] hover:bg-[#0D2719] pl-5 pr-1.5 py-1.5 text-[13px] font-medium text-white transition-colors"
             >
               <span>Ask Our Team</span>
-              <span className="w-7 h-7 rounded-full bg-white text-[#156C2E] flex items-center justify-center transition-transform group-hover:translate-x-0.5">
+              <span className="w-7 h-7 rounded-full bg-white text-[#133522] flex items-center justify-center transition-transform group-hover:translate-x-0.5">
                 <ChevronRightIcon />
               </span>
             </a>
@@ -125,7 +125,7 @@ export default function FaqSection() {
                     <span className="font-display text-[13px] sm:text-[14px] font-medium text-[#9EA69E] tabular-nums pt-0.5 sm:pt-0">
                       {item.number}
                     </span>
-                    <span className="font-display font-bold text-[15.5px] sm:text-[17px] leading-[1.3] text-[#1B211C]">
+                    <span className="font-display font-bold text-[15.5px] sm:text-[17px] leading-[1.3] text-[#133522]">
                       {item.question}
                     </span>
                   </div>
@@ -134,8 +134,8 @@ export default function FaqSection() {
                     aria-hidden="true"
                     className={`w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center shrink-0 transition-colors ${
                       isOpen
-                        ? "bg-[#156C2E] text-white"
-                        : "bg-[#EDF7E7] text-[#156C2E]"
+                        ? "bg-[#133522] text-white"
+                        : "bg-[#EDF7E7] text-[#133522]"
                     }`}
                   >
                     <svg

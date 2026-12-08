@@ -71,7 +71,7 @@ export default function MembersSection() {
     <section id="members" aria-labelledby="members-title" className="border-y border-[#E8DFD1] bg-[#F8F3E9] px-3 py-10 sm:px-6 sm:py-14">
       <div className="mx-auto max-w-[896px]">
         <header className="mb-5 flex flex-wrap items-baseline justify-between gap-x-5 gap-y-1 border-b border-[#DED2C0] px-1 pb-3 sm:mb-6">
-          <h2 id="members-title" className="whitespace-nowrap font-display text-[clamp(15px,4.6vw,29px)] leading-tight font-bold tracking-tight text-[#17392A]">
+          <h2 id="members-title" className="whitespace-nowrap font-display text-[clamp(15px,4.6vw,29px)] leading-tight font-bold tracking-tight text-[#133522]">
             Meet the Core Team Behind OHRA
           </h2>
           <p className="text-xs text-[#526253] sm:text-sm">
@@ -106,7 +106,7 @@ export default function MembersSection() {
                 </div>
               </div>
               <div className="px-2.5 pt-2 pb-3 sm:px-3">
-                <h3 className="font-display text-sm leading-tight font-bold tracking-tight text-[#17392A] sm:text-base">
+                <h3 className="font-display text-sm leading-tight font-bold tracking-tight text-[#133522] sm:text-base">
                   {name}
                 </h3>
                 <p className={`mt-0.5 whitespace-nowrap text-[clamp(9px,2.55vw,11px)] leading-tight font-bold tracking-tight ${accent}`}>

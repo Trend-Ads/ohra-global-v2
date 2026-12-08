@@ -18,13 +18,13 @@ export default function PropertiesStrip() {
   return (
     <section id="our-properties" aria-labelledby="properties-title" className="overflow-hidden px-3 pt-8 pb-12 sm:px-5 sm:pt-12 lg:px-6">
       <div className="mb-5 flex items-center justify-between gap-4 px-2 sm:px-3">
-        <h2 id="properties-title" className="font-display text-[clamp(27px,4vw,44px)] leading-none font-bold tracking-[-0.055em] text-[#19251D]">
+        <h2 id="properties-title" className="font-display text-[clamp(27px,4vw,44px)] leading-none font-bold tracking-[-0.055em] text-[#133522]">
           Our Properties
         </h2>
         <button
           type="button"
           onClick={() => setPaused((value) => !value)}
-          className="min-h-11 shrink-0 cursor-pointer rounded-full bg-[#D1ECC2] px-4 text-sm font-bold text-[#1A612B] hover:bg-[#C2E5AF] motion-reduce:hidden"
+          className="min-h-11 shrink-0 cursor-pointer rounded-full bg-[#D1ECC2] px-4 text-sm font-bold text-[#133522] hover:bg-[#C2E5AF] motion-reduce:hidden"
         >
           {paused ? "Resume photos" : "Pause photos"}
         </button>

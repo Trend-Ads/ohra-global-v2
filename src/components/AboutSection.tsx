@@ -54,7 +54,7 @@ export default function AboutSection() {
             About OHRA
           </span>
 
-          <h2 className="mt-5 sm:mt-6 font-serif-editorial font-normal italic text-[clamp(30px,3.4vw,52px)] leading-[1.08] tracking-[-0.01em] text-[#1B211C]">
+          <h2 className="mt-5 sm:mt-6 font-serif-editorial font-normal italic text-[clamp(30px,3.4vw,52px)] leading-[1.08] tracking-[-0.01em] text-[#133522]">
             Beautiful Places.
             <br />
             Thoughtfully
@@ -63,7 +63,7 @@ export default function AboutSection() {
           </h2>
 
           <p className="mt-4 sm:mt-5 max-w-[540px] font-montserrat font-normal tracking-[0.02em] text-[14px] sm:text-[15.5px] leading-[1.58] text-[#404741]">
-            <span className="text-[#269E3E]">
+            <span className="text-[#1E5436]">
               OHRA is an integrated property and hospitality management company bringing together real estate expertise, personalised hospitality, technology and operational excellence.
             </span>{" "}
             From residential homes and commercial spaces to boutique retreats and holiday villas, we help property owners unlock the potential of their assets while creating exceptional experiences for the people who inhabit them.
@@ -72,12 +72,12 @@ export default function AboutSection() {
           <button
             type="button"
             onClick={() => setDetailsOpen(true)}
-            className="mt-7 sm:mt-8 group inline-flex items-center gap-4 sm:gap-5 rounded-full bg-[#156C2E] hover:bg-[#125B26] transition-colors pl-6 sm:pl-7 pr-1.5 sm:pr-2 py-1.5 sm:py-2 text-white shadow-[0_12px_28px_rgba(12,50,20,0.22)] cursor-pointer"
+            className="mt-7 sm:mt-8 group inline-flex items-center gap-4 sm:gap-5 rounded-full bg-[#133522] hover:bg-[#0D2719] transition-colors pl-6 sm:pl-7 pr-1.5 sm:pr-2 py-1.5 sm:py-2 text-white shadow-[0_12px_28px_rgba(12,50,20,0.22)] cursor-pointer"
           >
             <span className="text-[14px] sm:text-[15px] font-medium tracking-[-0.01em] whitespace-nowrap">
               More About OHRA
             </span>
-            <span className="w-8 h-8 sm:w-9 sm:h-9 lg:w-10 lg:h-10 rounded-full bg-white text-[#156C2E] flex items-center justify-center transition-transform group-hover:translate-x-0.5 shrink-0">
+            <span className="w-8 h-8 sm:w-9 sm:h-9 lg:w-10 lg:h-10 rounded-full bg-white text-[#133522] flex items-center justify-center transition-transform group-hover:translate-x-0.5 shrink-0">
               <ChevronRightIcon />
             </span>
           </button>
@@ -99,12 +99,12 @@ export default function AboutSection() {
           >
             <div className="flex items-start justify-between gap-4">
               <div>
-                <span className="text-[12px] font-bold uppercase tracking-[0.06em] text-[#269E3E]">
+                <span className="text-[12px] font-bold uppercase tracking-[0.06em] text-[#1E5436]">
                   Creating Value. Cultivating Belonging.
                 </span>
                 <h3
                   id="about-modal-title"
-                  className="mt-1 font-serif-editorial font-normal italic text-[23px] leading-[1.15] text-[#1D241E]"
+                  className="mt-1 font-serif-editorial font-normal italic text-[23px] leading-[1.15] text-[#133522]"
                 >
                   Every Place Has a Story. Every Space Has Potential.
                 </h3>
@@ -121,23 +121,23 @@ export default function AboutSection() {
 
             <ul className="mt-4 space-y-2.5 font-montserrat font-normal tracking-[0.02em] text-[13.5px] leading-[1.52] text-[#404741]">
               <li>
-                <strong className="text-[#1D241E]">Our Philosophy</strong>{" "}
+                <strong className="text-[#133522]">Our Philosophy</strong>{" "}
                 We believe properties are more than physical assets. They are places of belonging, opportunities for growth and settings for unforgettable experiences.
               </li>
               <li>
-                <strong className="text-[#1D241E]">Our Vision</strong>{" "}
+                <strong className="text-[#133522]">Our Vision</strong>{" "}
                 To build a trusted property and hospitality ecosystem where ownership becomes effortless, assets realise their potential and every experience becomes meaningful.
               </li>
               <li>
-                <strong className="text-[#1D241E]">Our Mission</strong>{" "}
+                <strong className="text-[#133522]">Our Mission</strong>{" "}
                 To simplify property ownership through intelligent management, thoughtful hospitality, personalised services and operational excellence, creating lasting value for owners and memorable experiences for guests.
               </li>
               <li>
-                <strong className="text-[#1D241E]">Intelligent by Design</strong>{" "}
+                <strong className="text-[#133522]">Intelligent by Design</strong>{" "}
                 Technology brings greater visibility, efficiency and accountability to property ownership and hospitality operations.
               </li>
               <li>
-                <strong className="text-[#1D241E]">More Than Management. A Meaningful Partnership.</strong>{" "}
+                <strong className="text-[#133522]">More Than Management. A Meaningful Partnership.</strong>{" "}
                 One partner across multiple property needs, with strategies designed around individual properties, clear responsibilities and honest reporting.
               </li>
             </ul>

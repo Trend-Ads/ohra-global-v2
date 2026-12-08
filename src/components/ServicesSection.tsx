@@ -108,17 +108,17 @@ function ServiceCard({
       onClick={() => onSelect(item)}
       className="group text-left rounded-[22px] sm:rounded-[26px] bg-white p-5 sm:p-6 flex flex-col justify-between shadow-[0_12px_32px_rgba(0,0,0,0.12)] hover:-translate-y-0.5 transition-transform cursor-pointer"
     >
-      <h3 className="font-display font-bold text-[19px] sm:text-[21px] leading-[1.15] tracking-[-0.015em] text-[#1D241E]">
+      <h3 className="font-display font-bold text-[19px] sm:text-[21px] leading-[1.15] tracking-[-0.015em] text-[#133522]">
         {item.title}
       </h3>
 
       <div className="mt-7 sm:mt-8 flex items-end justify-between gap-3">
         <p className="text-[12.5px] sm:text-[13.5px] leading-[1.36] text-[#353C36]">
-          <span className="text-[#269E3E] font-medium">{item.highlight}</span>{" "}
+          <span className="text-[#1E5436] font-medium">{item.highlight}</span>{" "}
           {item.rest}
         </p>
 
-        <span className="w-10 h-10 rounded-full bg-[#156C2E] group-hover:bg-[#125B26] text-white flex items-center justify-center shrink-0 transition-transform group-hover:scale-105">
+        <span className="w-10 h-10 rounded-full bg-[#133522] group-hover:bg-[#0D2719] text-white flex items-center justify-center shrink-0 transition-transform group-hover:scale-105">
           <ArrowUpRightIcon />
         </span>
       </div>
@@ -136,7 +136,7 @@ export default function ServicesSection() {
       id="services"
       className="w-full bg-[#F6F6F2] px-3 sm:px-5 lg:px-6 pb-12 sm:pb-16 lg:pb-24"
     >
-      <div className="relative rounded-[24px] sm:rounded-[30px] lg:rounded-[34px] overflow-hidden bg-[#1D2418] p-5 sm:p-8 lg:p-10 xl:p-12 shadow-[0_24px_60px_rgba(20,30,15,0.12)]">
+      <div className="relative rounded-[24px] sm:rounded-[30px] lg:rounded-[34px] overflow-hidden bg-[#133522] p-5 sm:p-8 lg:p-10 xl:p-12 shadow-[0_24px_60px_rgba(20,30,15,0.12)]">
         {/* Blurred forest house background */}
         <div className="absolute inset-0 pointer-events-none select-none">
           <Image
@@ -150,7 +150,7 @@ export default function ServicesSection() {
             className="absolute inset-0"
             style={{
               background:
-                "linear-gradient(180deg, rgba(16, 22, 12, 0.56) 0%, rgba(18, 25, 13, 0.42) 50%, rgba(16, 22, 12, 0.58) 100%)",
+                "linear-gradient(180deg, rgba(13, 39, 25, 0.56) 0%, rgba(19, 53, 34, 0.42) 50%, rgba(13, 39, 25, 0.58) 100%)",
             }}
           />
         </div>
@@ -232,12 +232,12 @@ export default function ServicesSection() {
           >
             <div className="flex items-start justify-between gap-4">
               <div>
-                <span className="text-[12px] font-bold uppercase tracking-[0.06em] text-[#269E3E]">
+                <span className="text-[12px] font-bold uppercase tracking-[0.06em] text-[#1E5436]">
                   Service Overview
                 </span>
                 <h3
                   id="service-modal-title"
-                  className="mt-1 font-display text-[20px] font-bold text-[#1D241E]"
+                  className="mt-1 font-display text-[20px] font-bold text-[#133522]"
                 >
                   {selectedService.title}
                 </h3>
@@ -259,7 +259,7 @@ export default function ServicesSection() {
             <ul className="mt-4 space-y-2.5 text-[14px] leading-[1.45] text-[#404741]">
               {selectedService.included.map((point) => (
                 <li key={point} className="flex items-start gap-2.5">
-                  <span className="mt-1.5 w-2 h-2 rounded-full bg-[#269E3E] shrink-0" />
+                  <span className="mt-1.5 w-2 h-2 rounded-full bg-[#1E5436] shrink-0" />
                   <span>{point}</span>
                 </li>
               ))}
@@ -268,7 +268,7 @@ export default function ServicesSection() {
             <div className="mt-5 flex justify-end">
               <a
                 href="tel:+918590128185"
-                className="inline-flex items-center justify-center rounded-full bg-[#156C2E] hover:bg-[#125B26] px-6 py-2.5 text-[14px] font-medium text-white transition-colors"
+                className="inline-flex items-center justify-center rounded-full bg-[#133522] hover:bg-[#0D2719] px-6 py-2.5 text-[14px] font-medium text-white transition-colors"
               >
                 Call +91 8590128185
               </a>

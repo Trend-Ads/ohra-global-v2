@@ -33,7 +33,7 @@ export default function HeroSection() {
       {/* Upper Hero Card + Overlapping 3D Island Wrapper */}
       <div className="relative flex-auto md:flex-1 md:min-h-0 flex flex-col [--mobile-villa-height:min(64vw,30svh,260px)]">
         {/* Main Hero Card (clipped background + content) */}
-        <div className="relative flex-auto md:flex-1 md:min-h-0 flex flex-col justify-between rounded-[22px] sm:rounded-[28px] lg:rounded-[34px] overflow-hidden bg-[#1D2418] shadow-[0_24px_60px_rgba(20,30,15,0.12)]">
+        <div className="relative flex-auto md:flex-1 md:min-h-0 flex flex-col justify-between rounded-[22px] sm:rounded-[28px] lg:rounded-[34px] overflow-hidden bg-[#133522] shadow-[0_24px_60px_rgba(20,30,15,0.12)]">
           {/* Blurred backwaters background */}
           <div className="absolute inset-0 pointer-events-none select-none">
             <Image
@@ -48,14 +48,14 @@ export default function HeroSection() {
               className="absolute inset-0"
               style={{
                 background:
-                  "linear-gradient(95deg, rgba(16, 22, 12, 0.72) 0%, rgba(20, 27, 14, 0.42) 48%, rgba(22, 30, 14, 0.35) 100%)",
+                  "linear-gradient(95deg, rgba(13, 39, 25, 0.72) 0%, rgba(19, 53, 34, 0.42) 48%, rgba(19, 53, 34, 0.35) 100%)",
               }}
             />
             <div
               className="absolute inset-0"
               style={{
                 background:
-                  "linear-gradient(180deg, rgba(12, 18, 10, 0.35) 0%, rgba(12, 18, 10, 0.05) 35%, rgba(18, 28, 10, 0.42) 100%)",
+                  "linear-gradient(180deg, rgba(13, 39, 25, 0.35) 0%, rgba(13, 39, 25, 0.05) 35%, rgba(13, 39, 25, 0.42) 100%)",
               }}
             />
           </div>
@@ -81,7 +81,7 @@ export default function HeroSection() {
                 <a
                   key={id}
                   href={`#${id}`}
-                  className="font-display text-[clamp(11px,0.9vw,14px)] font-bold tracking-[0.04em] uppercase whitespace-nowrap text-[#1A612B] hover:text-[#2EB448] transition-colors"
+                  className="font-display text-[clamp(11px,0.9vw,14px)] font-bold tracking-[0.04em] uppercase whitespace-nowrap text-[#133522] hover:text-[#1E5436] transition-colors"
                 >
                   {label}
                 </a>
@@ -111,7 +111,7 @@ export default function HeroSection() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Contact us on WhatsApp"
-                className="hidden md:flex w-10 h-10 lg:w-11 lg:h-11 rounded-full bg-white text-[#18682C] items-center justify-center shadow-[0_6px_18px_rgba(0,0,0,0.16)] hover:scale-105 transition-transform"
+                className="hidden md:flex w-10 h-10 lg:w-11 lg:h-11 rounded-full bg-white text-[#133522] items-center justify-center shadow-[0_6px_18px_rgba(0,0,0,0.16)] hover:scale-105 transition-transform"
               >
                 <WhatsAppIcon />
               </a>
@@ -120,7 +120,7 @@ export default function HeroSection() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Email OHRA"
-                className="hidden md:flex w-10 h-10 lg:w-11 lg:h-11 rounded-full bg-white text-[#18682C] items-center justify-center shadow-[0_6px_18px_rgba(0,0,0,0.16)] hover:scale-105 transition-transform"
+                className="hidden md:flex w-10 h-10 lg:w-11 lg:h-11 rounded-full bg-white text-[#133522] items-center justify-center shadow-[0_6px_18px_rgba(0,0,0,0.16)] hover:scale-105 transition-transform"
               >
                 <TelegramIcon />
               </a>
@@ -132,10 +132,10 @@ export default function HeroSection() {
                 href="tel:+918590128185"
                 className="inline-flex items-center gap-2 sm:gap-3 rounded-full bg-white p-1 sm:p-1.5 pr-3 sm:pr-5 shadow-[0_6px_18px_rgba(0,0,0,0.16)] hover:brightness-95 transition"
               >
-                <span className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#18682C] text-white flex items-center justify-center shrink-0">
+                <span className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#133522] text-white flex items-center justify-center shrink-0">
                   <PhoneIcon />
                 </span>
-                <span className="font-display text-[11px] sm:text-[13px] lg:text-[14px] font-bold tracking-[-0.01em] text-[#1D241E] tabular-nums whitespace-nowrap">
+                <span className="font-display text-[11px] sm:text-[13px] lg:text-[14px] font-bold tracking-[-0.01em] text-[#133522] tabular-nums whitespace-nowrap">
                   +91 8590128185
                 </span>
               </a>
@@ -148,7 +148,7 @@ export default function HeroSection() {
                   mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"
                 }
                 onClick={() => setMobileMenuOpen((open) => !open)}
-                className="md:hidden w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white text-[#18682C] flex items-center justify-center shadow-[0_6px_18px_rgba(0,0,0,0.16)] hover:brightness-95 transition cursor-pointer shrink-0"
+                className="md:hidden w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white text-[#133522] flex items-center justify-center shadow-[0_6px_18px_rgba(0,0,0,0.16)] hover:brightness-95 transition cursor-pointer shrink-0"
               >
                 {mobileMenuOpen ? (
                   <svg
@@ -207,10 +207,10 @@ export default function HeroSection() {
                   href={`#${item.id}`}
                   tabIndex={mobileMenuOpen ? 0 : -1}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="flex items-center justify-between rounded-[16px] px-4 py-3 font-display text-[13px] font-bold tracking-[0.04em] uppercase text-[#1A612B] hover:bg-[#EDF7E7] active:bg-[#E1F1D6] transition-colors"
+                  className="flex items-center justify-between rounded-[16px] px-4 py-3 font-display text-[13px] font-bold tracking-[0.04em] uppercase text-[#133522] hover:bg-[#EDF7E7] active:bg-[#E1F1D6] transition-colors"
                 >
                   <span>{item.label}</span>
-                  <span className="text-[#2EB448]">
+                  <span className="text-[#1E5436]">
                     <ChevronRightIcon />
                   </span>
                 </a>
@@ -251,12 +251,12 @@ export default function HeroSection() {
                     setSubmitted(false);
                     setModalOpen(true);
                   }}
-                  className="group inline-flex items-center gap-3 sm:gap-5 rounded-full bg-[#156C2E] hover:bg-[#125B26] transition-colors pl-5 sm:pl-7 pr-1.5 sm:pr-2 py-1.5 sm:py-2 text-white shadow-[0_12px_28px_rgba(12,50,20,0.38)] cursor-pointer"
+                  className="group inline-flex items-center gap-3 sm:gap-5 rounded-full bg-[#133522] hover:bg-[#0D2719] transition-colors pl-5 sm:pl-7 pr-1.5 sm:pr-2 py-1.5 sm:py-2 text-white shadow-[0_12px_28px_rgba(12,50,20,0.38)] cursor-pointer"
                 >
                   <span className="text-[clamp(12.5px,min(3.2vw,1.9vh),15px)] md:text-[clamp(13.5px,min(1.05vw,1.9vh),16px)] font-medium tracking-[-0.01em] whitespace-nowrap">
                     Get in Touch
                   </span>
-                  <span className="w-8 h-8 sm:w-9 sm:h-9 lg:w-10 lg:h-10 rounded-full bg-white text-[#156C2E] flex items-center justify-center transition-transform group-hover:translate-x-0.5 shrink-0">
+                  <span className="w-8 h-8 sm:w-9 sm:h-9 lg:w-10 lg:h-10 rounded-full bg-white text-[#133522] flex items-center justify-center transition-transform group-hover:translate-x-0.5 shrink-0">
                     <ChevronRightIcon />
                   </span>
                 </button>
@@ -266,7 +266,7 @@ export default function HeroSection() {
             {/* Right Column: Floating Guarantee Card "01" (tablet & desktop only) */}
             <div className="hidden md:block self-start md:mt-[clamp(8px,2.2vh,32px)] md:w-[clamp(270px,31vw,440px)] rounded-[22px] lg:rounded-[26px] bg-white px-6 lg:px-7 pt-5 lg:pt-6 pb-7 lg:pb-10 shadow-[0_18px_45px_rgba(0,0,0,0.22)]">
               <div className="flex items-center justify-between">
-                <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-[8px] sm:rounded-[10px] bg-[#186A2E] text-white flex items-center justify-center shadow-sm">
+                <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-[8px] sm:rounded-[10px] bg-[#133522] text-white flex items-center justify-center shadow-sm">
                   <ContractIcon />
                 </div>
                 <span className="font-display text-[12px] sm:text-[14px] font-medium text-[#9EA69E] tabular-nums">
@@ -275,7 +275,7 @@ export default function HeroSection() {
               </div>
 
               <p className="mt-2.5 sm:mt-4 text-[clamp(11px,min(2.6vw,1.65vh),13px)] md:text-[clamp(12.5px,min(1.1vw,1.95vh),17px)] leading-[1.36] font-medium text-[#2A2F2B]">
-                <span className="text-[#2FB248] font-bold">
+                <span className="text-[#1E5436] font-bold">
                   One Accountable Management Partner
                 </span>{" "}
                 Integrated property operations and transparent communication.
@@ -311,7 +311,7 @@ export default function HeroSection() {
             className="absolute inset-0"
             style={{
               background:
-                "linear-gradient(90deg, rgba(35, 52, 18, 0.86) 0%, rgba(46, 66, 22, 0.78) 65%, rgba(36, 54, 18, 0.88) 100%)",
+                "linear-gradient(90deg, rgba(19, 53, 34, 0.86) 0%, rgba(26, 71, 46, 0.78) 65%, rgba(19, 53, 34, 0.88) 100%)",
             }}
           />
         </div>
@@ -363,7 +363,7 @@ export default function HeroSection() {
               <div>
                 <h2
                   id="calc-modal-title"
-                  className="font-display text-[20px] font-bold text-[#1D241E]"
+                  className="font-display text-[20px] font-bold text-[#133522]"
                 >
                   Contact OHRA
                 </h2>
@@ -382,7 +382,7 @@ export default function HeroSection() {
             </div>
 
             {submitted ? (
-              <div className="mt-6 rounded-2xl bg-[#EEF8F0] p-4 text-[14px] text-[#156C2E] font-medium">
+              <div className="mt-6 rounded-2xl bg-[#EEF8F0] p-4 text-[14px] text-[#133522] font-medium">
                 Call +91 8590128185 or email admin@ohraglobal.com to discuss your property.
               </div>
             ) : (
@@ -402,7 +402,7 @@ export default function HeroSection() {
                     min="100"
                     required
                     placeholder="e.g. 5000"
-                    className="w-full rounded-xl border border-[#DCE1DB] px-3.5 py-2.5 text-[14px] outline-none focus:border-[#156C2E]"
+                    className="w-full rounded-xl border border-[#DCE1DB] px-3.5 py-2.5 text-[14px] outline-none focus:border-[#133522]"
                   />
                 </div>
                 <div>
@@ -413,12 +413,12 @@ export default function HeroSection() {
                     type="tel"
                     required
                     placeholder="+91 8590128185"
-                    className="w-full rounded-xl border border-[#DCE1DB] px-3.5 py-2.5 text-[14px] outline-none focus:border-[#156C2E]"
+                    className="w-full rounded-xl border border-[#DCE1DB] px-3.5 py-2.5 text-[14px] outline-none focus:border-[#133522]"
                   />
                 </div>
                 <button
                   type="submit"
-                  className="w-full rounded-full bg-[#156C2E] hover:bg-[#125B26] py-3 text-[14.5px] font-medium text-white transition-colors cursor-pointer"
+                  className="w-full rounded-full bg-[#133522] hover:bg-[#0D2719] py-3 text-[14.5px] font-medium text-white transition-colors cursor-pointer"
                 >
                   Continue
                 </button>

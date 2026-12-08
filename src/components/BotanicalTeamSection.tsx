@@ -28,7 +28,7 @@ function BrandCrescentMark() {
   return (
     <svg
       viewBox="0 0 40 40"
-      className="w-9 h-9 text-[#0C3320]"
+      className="w-9 h-9 text-[#133522]"
       fill="currentColor"
       aria-hidden="true"
     >
@@ -46,7 +46,7 @@ export default function BotanicalTeamSection() {
     <section className="relative w-full bg-white py-14 sm:py-20 lg:py-24 overflow-x-clip">
       <div className="relative w-full pl-4 sm:pl-8 lg:pl-[17%] pr-4 sm:pr-8 lg:pr-[6%]">
         {/* Editorial 2-Line Headline */}
-        <h2 data-scroll-reveal className="font-display font-normal text-[clamp(28px,3.8vw,56px)] leading-[1.16] tracking-[-0.025em] text-[#141915]">
+        <h2 data-scroll-reveal className="font-display font-normal text-[clamp(28px,3.8vw,56px)] leading-[1.16] tracking-[-0.025em] text-[#133522]">
           Different Properties.
           <br />
           <span className="inline-block rounded-full bg-[#D1ECC2] px-4 sm:px-6 py-0.5 mr-2 sm:mr-3">
@@ -117,7 +117,7 @@ export default function BotanicalTeamSection() {
           <button
             type="button"
             onClick={() => setModalMode("team")}
-            className="lg:hidden inline-flex items-center gap-3 rounded-full bg-[#D1ECC2] px-4 py-2 text-[13px] font-medium text-[#153521] cursor-pointer"
+            className="lg:hidden inline-flex items-center gap-3 rounded-full bg-[#D1ECC2] px-4 py-2 text-[13px] font-medium text-[#133522] cursor-pointer"
           >
             <span className="flex -space-x-2">
               {CLIENT_GROUPS.map((m) => (
@@ -142,7 +142,7 @@ export default function BotanicalTeamSection() {
           <div className="flex items-center gap-5 sm:gap-7 ml-auto">
             <a
               href="#services"
-              className="text-[13.5px] sm:text-[14px] font-medium text-[#141915] hover:text-[#156C2E] transition-colors"
+              className="text-[13.5px] sm:text-[14px] font-medium text-[#133522] hover:text-[#133522] transition-colors"
             >
               Explore more
             </a>
@@ -153,7 +153,7 @@ export default function BotanicalTeamSection() {
                 setSent(false);
                 setModalMode("work");
               }}
-              className="rounded-full bg-[#0C3320] hover:bg-[#13472D] text-white px-6 py-2.5 text-[13.5px] font-medium transition-colors cursor-pointer"
+              className="rounded-full bg-[#133522] hover:bg-[#0D2719] text-white px-6 py-2.5 text-[13.5px] font-medium transition-colors cursor-pointer"
             >
               Work with Us
             </button>
@@ -184,7 +184,7 @@ export default function BotanicalTeamSection() {
           ))}
         </div>
 
-        <span className="text-[13px] font-medium text-[#153521] whitespace-nowrap">
+        <span className="text-[13px] font-medium text-[#133522] whitespace-nowrap">
           Our Clients
         </span>
 
@@ -205,10 +205,10 @@ export default function BotanicalTeamSection() {
           >
             <div className="flex items-start justify-between gap-4">
               <div>
-                <span className="text-[12px] font-bold uppercase tracking-[0.06em] text-[#269E3E]">
+                <span className="text-[12px] font-bold uppercase tracking-[0.06em] text-[#1E5436]">
                   {modalMode === "team" ? "Our Clients" : "Partnership & Booking"}
                 </span>
-                <h3 className="mt-1 font-display text-[20px] font-bold text-[#1D241E]">
+                <h3 className="mt-1 font-display text-[20px] font-bold text-[#133522]">
                   {modalMode === "team"
                     ? "Different Properties. Shared Possibilities."
                     : "Work With Us"}
@@ -241,7 +241,7 @@ export default function BotanicalTeamSection() {
                       />
                     </div>
                     <div>
-                      <p className="text-[14.5px] font-bold text-[#1D241E]">
+                      <p className="text-[14.5px] font-bold text-[#133522]">
                         {member.name}
                       </p>
                       <p className="text-[13px] text-[#5B635C]">{member.role}</p>
@@ -250,7 +250,7 @@ export default function BotanicalTeamSection() {
                 ))}
               </div>
             ) : sent ? (
-              <div className="mt-5 rounded-2xl bg-[#EEF8F0] p-4 text-[14px] text-[#156C2E] font-medium">
+              <div className="mt-5 rounded-2xl bg-[#EEF8F0] p-4 text-[14px] text-[#133522] font-medium">
                 Call +91 8590128185 or email admin@ohraglobal.com to discuss your property.
               </div>
             ) : (
@@ -269,7 +269,7 @@ export default function BotanicalTeamSection() {
                     type="text"
                     required
                     placeholder="Your name or organisation"
-                    className="w-full rounded-xl border border-[#DCE1DB] px-3.5 py-2.5 text-[14px] outline-none focus:border-[#0C3320]"
+                    className="w-full rounded-xl border border-[#DCE1DB] px-3.5 py-2.5 text-[14px] outline-none focus:border-[#133522]"
                   />
                 </div>
                 <div>
@@ -280,12 +280,12 @@ export default function BotanicalTeamSection() {
                     type="text"
                     required
                     placeholder="+91 8590128185"
-                    className="w-full rounded-xl border border-[#DCE1DB] px-3.5 py-2.5 text-[14px] outline-none focus:border-[#0C3320]"
+                    className="w-full rounded-xl border border-[#DCE1DB] px-3.5 py-2.5 text-[14px] outline-none focus:border-[#133522]"
                   />
                 </div>
                 <button
                   type="submit"
-                  className="w-full rounded-full bg-[#0C3320] hover:bg-[#13472D] py-3 text-[14px] font-medium text-white transition-colors cursor-pointer"
+                  className="w-full rounded-full bg-[#133522] hover:bg-[#0D2719] py-3 text-[14px] font-medium text-white transition-colors cursor-pointer"
                 >
                   Continue
                 </button>

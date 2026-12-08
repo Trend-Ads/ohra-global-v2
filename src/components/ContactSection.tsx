@@ -62,7 +62,7 @@ export default function ContactSection() {
       aria-labelledby="contact-heading"
       className="w-full bg-[#F6F6F2] px-3 sm:px-5 lg:px-6 pt-8 sm:pt-12 lg:pt-14 pb-2"
     >
-      <div className="relative rounded-[24px] sm:rounded-[30px] lg:rounded-[34px] overflow-hidden bg-[#1D2418] p-5 sm:p-8 lg:p-10 xl:p-12 shadow-[0_24px_60px_rgba(20,30,15,0.12)]">
+      <div className="relative rounded-[24px] sm:rounded-[30px] lg:rounded-[34px] overflow-hidden bg-[#133522] p-5 sm:p-8 lg:p-10 xl:p-12 shadow-[0_24px_60px_rgba(20,30,15,0.12)]">
         {/* Blurred Kerala Backwaters Backdrop */}
         <div className="absolute inset-0 pointer-events-none select-none">
           <Image
@@ -76,7 +76,7 @@ export default function ContactSection() {
             className="absolute inset-0"
             style={{
               background:
-                "linear-gradient(115deg, rgba(16, 24, 13, 0.78) 0%, rgba(20, 30, 16, 0.56) 52%, rgba(16, 24, 13, 0.72) 100%)",
+                "linear-gradient(115deg, rgba(13, 39, 25, 0.78) 0%, rgba(19, 53, 34, 0.56) 52%, rgba(13, 39, 25, 0.72) 100%)",
             }}
           />
         </div>
@@ -110,7 +110,7 @@ export default function ContactSection() {
                 href="tel:+918590128185"
                 className="flex items-center gap-3.5 rounded-[18px] bg-white/10 hover:bg-white/16 backdrop-blur-md border border-white/15 px-4 py-3 text-white transition-colors"
               >
-                <span className="w-9 h-9 rounded-full bg-white text-[#18682C] flex items-center justify-center shrink-0">
+                <span className="w-9 h-9 rounded-full bg-white text-[#133522] flex items-center justify-center shrink-0">
                   <PhoneIcon />
                 </span>
                 <div>
@@ -127,7 +127,7 @@ export default function ContactSection() {
                 href="mailto:admin@ohraglobal.com"
                 className="flex items-center gap-3.5 rounded-[18px] bg-white/10 hover:bg-white/16 backdrop-blur-md border border-white/15 px-4 py-3 text-white transition-colors"
               >
-                <span className="w-9 h-9 rounded-full bg-white text-[#18682C] flex items-center justify-center shrink-0">
+                <span className="w-9 h-9 rounded-full bg-white text-[#133522] flex items-center justify-center shrink-0">
                   <MailIcon />
                 </span>
                 <div>
@@ -141,7 +141,7 @@ export default function ContactSection() {
               </a>
 
               <div className="flex items-center gap-3.5 rounded-[18px] bg-white/10 backdrop-blur-md border border-white/15 px-4 py-3 text-white">
-                <span className="w-9 h-9 rounded-full bg-white text-[#18682C] flex items-center justify-center shrink-0">
+                <span className="w-9 h-9 rounded-full bg-white text-[#133522] flex items-center justify-center shrink-0">
                   <PinIcon />
                 </span>
                 <div>
@@ -159,7 +159,7 @@ export default function ContactSection() {
               href="https://wa.me/918590128185"
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-5 inline-flex items-center gap-2.5 rounded-full bg-[#D1ECC2] hover:bg-[#C2E5AF] px-5 py-2.5 text-[13px] font-bold text-[#14361F] transition-colors"
+              className="mt-5 inline-flex items-center gap-2.5 rounded-full bg-[#D1ECC2] hover:bg-[#C2E5AF] px-5 py-2.5 text-[13px] font-bold text-[#133522] transition-colors"
             >
               <WhatsAppIcon className="w-4 h-4" />
               <span>Chat directly on WhatsApp</span>
@@ -172,7 +172,7 @@ export default function ContactSection() {
             className="lg:col-span-7 rounded-[22px] sm:rounded-[26px] bg-white p-5 sm:p-8 lg:p-9 shadow-[0_20px_50px_rgba(0,0,0,0.22)]"
           >
             <div className="flex items-center justify-between">
-              <div className="w-9 h-9 rounded-[10px] bg-[#186A2E] text-white flex items-center justify-center shadow-sm">
+              <div className="w-9 h-9 rounded-[10px] bg-[#133522] text-white flex items-center justify-center shadow-sm">
                 <ContractIcon />
               </div>
               <span className="font-display text-[13px] font-medium text-[#9EA69E] uppercase tracking-[0.04em]">
@@ -180,7 +180,7 @@ export default function ContactSection() {
               </span>
             </div>
 
-            <h3 className="mt-4 font-display font-bold text-[20px] sm:text-[23px] leading-[1.2] tracking-[-0.015em] text-[#1B211C]">
+            <h3 className="mt-4 font-display font-bold text-[20px] sm:text-[23px] leading-[1.2] tracking-[-0.015em] text-[#133522]">
               Tell Us About Your Property
             </h3>
             <p className="mt-1.5 font-montserrat font-normal tracking-[0.02em] text-[13px] sm:text-[14px] leading-[1.5] text-[#5B635C]">
@@ -190,17 +190,17 @@ export default function ContactSection() {
 
             {submitted ? (
               <div className="mt-6 rounded-[20px] bg-[#EEF8F0] border border-[#CBE8CE] p-5 sm:p-6">
-                <p className="font-display text-[16px] font-bold text-[#156C2E]">
+                <p className="font-display text-[16px] font-bold text-[#133522]">
                   Thank you — your inquiry has been received.
                 </p>
-                <p className="mt-1.5 font-montserrat font-normal tracking-[0.02em] text-[13.5px] leading-[1.5] text-[#2B4631]">
+                <p className="mt-1.5 font-montserrat font-normal tracking-[0.02em] text-[13.5px] leading-[1.5] text-[#1E5436]">
                   You can also reach us directly at +91 8590128185 or
                   admin@ohraglobal.com.
                 </p>
                 <button
                   type="button"
                   onClick={() => setSubmitted(false)}
-                  className="mt-4 inline-flex items-center rounded-full bg-[#156C2E] hover:bg-[#125B26] px-5 py-2 text-[13px] font-medium text-white transition-colors cursor-pointer"
+                  className="mt-4 inline-flex items-center rounded-full bg-[#133522] hover:bg-[#0D2719] px-5 py-2 text-[13px] font-medium text-white transition-colors cursor-pointer"
                 >
                   Send another message
                 </button>
@@ -226,7 +226,7 @@ export default function ContactSection() {
                       type="text"
                       required
                       placeholder="Your name"
-                      className="w-full rounded-[14px] border border-[#DCE1DB] bg-[#FAFBF9] px-3.5 py-2.5 text-[14px] text-[#1D241E] outline-none focus:border-[#156C2E] focus:bg-white transition-colors"
+                      className="w-full rounded-[14px] border border-[#DCE1DB] bg-[#FAFBF9] px-3.5 py-2.5 text-[14px] text-[#133522] outline-none focus:border-[#133522] focus:bg-white transition-colors"
                     />
                   </div>
                   <div>
@@ -241,7 +241,7 @@ export default function ContactSection() {
                       type="tel"
                       required
                       placeholder="+91 8590128185"
-                      className="w-full rounded-[14px] border border-[#DCE1DB] bg-[#FAFBF9] px-3.5 py-2.5 text-[14px] text-[#1D241E] outline-none focus:border-[#156C2E] focus:bg-white transition-colors"
+                      className="w-full rounded-[14px] border border-[#DCE1DB] bg-[#FAFBF9] px-3.5 py-2.5 text-[14px] text-[#133522] outline-none focus:border-[#133522] focus:bg-white transition-colors"
                     />
                   </div>
                 </div>
@@ -259,7 +259,7 @@ export default function ContactSection() {
                       type="email"
                       required
                       placeholder="you@example.com"
-                      className="w-full rounded-[14px] border border-[#DCE1DB] bg-[#FAFBF9] px-3.5 py-2.5 text-[14px] text-[#1D241E] outline-none focus:border-[#156C2E] focus:bg-white transition-colors"
+                      className="w-full rounded-[14px] border border-[#DCE1DB] bg-[#FAFBF9] px-3.5 py-2.5 text-[14px] text-[#133522] outline-none focus:border-[#133522] focus:bg-white transition-colors"
                     />
                   </div>
                   <div>
@@ -272,7 +272,7 @@ export default function ContactSection() {
                     <select
                       id="contact-type"
                       defaultValue={PROPERTY_TYPES[0]}
-                      className="w-full rounded-[14px] border border-[#DCE1DB] bg-[#FAFBF9] px-3.5 py-2.5 text-[14px] text-[#1D241E] outline-none focus:border-[#156C2E] focus:bg-white transition-colors"
+                      className="w-full rounded-[14px] border border-[#DCE1DB] bg-[#FAFBF9] px-3.5 py-2.5 text-[14px] text-[#133522] outline-none focus:border-[#133522] focus:bg-white transition-colors"
                     >
                       {PROPERTY_TYPES.map((type) => (
                         <option key={type} value={type}>
@@ -295,7 +295,7 @@ export default function ContactSection() {
                     rows={3}
                     required
                     placeholder="Share property location, size, or how we can help..."
-                    className="w-full rounded-[14px] border border-[#DCE1DB] bg-[#FAFBF9] px-3.5 py-2.5 text-[14px] text-[#1D241E] outline-none focus:border-[#156C2E] focus:bg-white transition-colors resize-none"
+                    className="w-full rounded-[14px] border border-[#DCE1DB] bg-[#FAFBF9] px-3.5 py-2.5 text-[14px] text-[#133522] outline-none focus:border-[#133522] focus:bg-white transition-colors resize-none"
                   />
                 </div>
 
@@ -306,12 +306,12 @@ export default function ContactSection() {
 
                   <button
                     type="submit"
-                    className="group inline-flex items-center gap-4 rounded-full bg-[#156C2E] hover:bg-[#125B26] transition-colors pl-6 pr-2 py-2 text-white shadow-[0_12px_28px_rgba(12,50,20,0.24)] cursor-pointer"
+                    className="group inline-flex items-center gap-4 rounded-full bg-[#133522] hover:bg-[#0D2719] transition-colors pl-6 pr-2 py-2 text-white shadow-[0_12px_28px_rgba(12,50,20,0.24)] cursor-pointer"
                   >
                     <span className="text-[14px] sm:text-[15px] font-medium tracking-[-0.01em] whitespace-nowrap">
                       Send Message
                     </span>
-                    <span className="w-9 h-9 rounded-full bg-white text-[#156C2E] flex items-center justify-center transition-transform group-hover:translate-x-0.5 shrink-0">
+                    <span className="w-9 h-9 rounded-full bg-white text-[#133522] flex items-center justify-center transition-transform group-hover:translate-x-0.5 shrink-0">
                       <ChevronRightIcon />
                     </span>
                   </button>

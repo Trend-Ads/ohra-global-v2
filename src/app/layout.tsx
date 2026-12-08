@@ -70,7 +70,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       translate="no"
       className={`${interLocal.variable} ${timesLocal.variable} ${montserratLocal.variable} h-full antialiased`}
     >
-      <body className="min-h-full bg-[#F6F6F2] text-[#1D241E] font-sans">
+      <body className="min-h-full bg-[#F6F6F2] text-[#133522] font-sans">
         {children}
       </body>
     </html>

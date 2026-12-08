@@ -43,7 +43,7 @@ export default function TeamSection() {
 
   return (
     <section id="team" aria-labelledby="team-title" className="relative overflow-hidden border-t border-[#E4E5DC] bg-[#F6F6F2] py-12 sm:py-16">
-      <h2 id="team-title" className="px-4 text-center font-display text-[clamp(27px,4vw,44px)] leading-none font-bold tracking-[-0.055em] text-[#19251D]">
+      <h2 id="team-title" className="px-4 text-center font-display text-[clamp(27px,4vw,44px)] leading-none font-bold tracking-[-0.055em] text-[#133522]">
         Meet the team
       </h2>
 
@@ -93,7 +93,7 @@ export default function TeamSection() {
                     className={`object-contain object-bottom ${current ? "" : "grayscale"}`}
                   />
                 </div>
-                <h3 className="mt-2 text-sm leading-tight font-bold text-[#19251D] sm:text-base">{name}</h3>
+                <h3 className="mt-2 text-sm leading-tight font-bold text-[#133522] sm:text-base">{name}</h3>
                 <p className="mt-0.5 text-[11px] leading-tight text-[#4A574D] sm:text-xs">{title}</p>
               </li>
             );
@@ -103,18 +103,18 @@ export default function TeamSection() {
         <div className="mx-4 flex items-center justify-between gap-4 sm:mx-8">
           <div className="h-0.5 flex-1 bg-[#D9DED5]" aria-hidden="true">
             <div
-              className="h-full bg-[#486B55] motion-safe:transition-[width] motion-safe:duration-500"
+              className="h-full bg-[#1E5436] motion-safe:transition-[width] motion-safe:duration-500"
               style={{ width: `${((active + 1) / team.length) * 100}%` }}
             />
           </div>
           <div className="flex items-center gap-1.5">
-            <button type="button" onClick={() => setPlaying((value) => !value)} aria-label={playing ? "Pause automatic rotation" : "Play automatic rotation"} className="grid size-9 cursor-pointer place-items-center rounded-full border border-[#C7CFC4] text-sm text-[#24382B] hover:bg-[#E5ECE3]">
+            <button type="button" onClick={() => setPlaying((value) => !value)} aria-label={playing ? "Pause automatic rotation" : "Play automatic rotation"} className="grid size-9 cursor-pointer place-items-center rounded-full border border-[#C7CFC4] text-sm text-[#133522] hover:bg-[#E5ECE3]">
               <span aria-hidden="true">{playing ? "Ⅱ" : "▶"}</span>
             </button>
-            <button type="button" onClick={() => move(-1)} aria-label="Previous team member" className="grid size-9 cursor-pointer place-items-center rounded-full bg-[#1D3527] text-lg text-white hover:bg-[#315541]">
+            <button type="button" onClick={() => move(-1)} aria-label="Previous team member" className="grid size-9 cursor-pointer place-items-center rounded-full bg-[#133522] text-lg text-white hover:bg-[#1E5436]">
               <span aria-hidden="true">‹</span>
             </button>
-            <button type="button" onClick={() => move(1)} aria-label="Next team member" className="grid size-9 cursor-pointer place-items-center rounded-full bg-[#1D3527] text-lg text-white hover:bg-[#315541]">
+            <button type="button" onClick={() => move(1)} aria-label="Next team member" className="grid size-9 cursor-pointer place-items-center rounded-full bg-[#133522] text-lg text-white hover:bg-[#1E5436]">
               <span aria-hidden="true">›</span>
             </button>
           </div>

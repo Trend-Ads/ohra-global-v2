@@ -144,7 +144,7 @@ export default function PricingPlansSection() {
     <section
       className="w-full bg-[#F6F6F2] px-3 sm:px-5 lg:px-6 pb-12 sm:pb-16 lg:pb-24"
     >
-      <div id="pricing" className="relative rounded-[24px] sm:rounded-[30px] lg:rounded-[34px] overflow-hidden bg-[#2C3E24] shadow-[0_24px_60px_rgba(20,30,15,0.12)]">
+      <div id="pricing" className="relative rounded-[24px] sm:rounded-[30px] lg:rounded-[34px] overflow-hidden bg-[#133522] shadow-[0_24px_60px_rgba(20,30,15,0.12)]">
         {/* Backwater retreat at dusk */}
         <div className="absolute inset-0 pointer-events-none select-none">
           <Image
@@ -158,7 +158,7 @@ export default function PricingPlansSection() {
             className="absolute inset-0"
             style={{
               background:
-                "linear-gradient(180deg, rgba(16, 28, 14, 0.16) 0%, rgba(16, 28, 14, 0.36) 44%, rgba(16, 28, 14, 0.18) 100%)",
+                "linear-gradient(180deg, rgba(13, 39, 25, 0.16) 0%, rgba(13, 39, 25, 0.36) 44%, rgba(13, 39, 25, 0.18) 100%)",
             }}
           />
         </div>
@@ -186,11 +186,11 @@ export default function PricingPlansSection() {
                 className="min-w-0 rounded-[18px] sm:rounded-[24px] bg-white p-3 sm:p-7 flex flex-col justify-between last:col-span-2 md:last:col-span-1 shadow-[0_20px_50px_rgba(12,24,12,0.18)]"
               >
                 <div>
-                  <div className="w-11 h-11 rounded-full bg-[#C2FCA9] text-[#0D110D] flex items-center justify-center">
+                  <div className="w-11 h-11 rounded-full bg-[#C2FCA9] text-[#133522] flex items-center justify-center">
                     {plan.icon}
                   </div>
 
-                  <h3 className="mt-3 sm:mt-5 font-display font-bold text-[15px] sm:text-[21px] leading-[1.18] tracking-[-0.015em] text-[#141A14]">
+                  <h3 className="mt-3 sm:mt-5 font-display font-bold text-[15px] sm:text-[21px] leading-[1.18] tracking-[-0.015em] text-[#133522]">
                     {plan.titleLine1}
                     <br />
                     {plan.titleLine2}
@@ -204,12 +204,12 @@ export default function PricingPlansSection() {
                 <button
                   type="button"
                   onClick={() => setSelectedPlan(plan)}
-                  className="mt-4 sm:mt-6 group inline-flex items-center self-start gap-1.5 sm:gap-3 rounded-full bg-[#0D110D] hover:bg-[#1C241C] transition-colors pl-2.5 sm:pl-5 pr-1.5 py-1.5 text-white cursor-pointer"
+                  className="mt-4 sm:mt-6 group inline-flex items-center self-start gap-1.5 sm:gap-3 rounded-full bg-[#133522] hover:bg-[#0D2719] transition-colors pl-2.5 sm:pl-5 pr-1.5 py-1.5 text-white cursor-pointer"
                 >
                   <span className="text-[11px] sm:text-[13.5px] font-medium whitespace-nowrap">
                     Learn more
                   </span>
-                  <span className="size-6 sm:size-7 rounded-full bg-[#9CF879] text-[#0D110D] flex items-center justify-center transition-transform group-hover:translate-x-0.5 shrink-0">
+                  <span className="size-6 sm:size-7 rounded-full bg-[#9CF879] text-[#133522] flex items-center justify-center transition-transform group-hover:translate-x-0.5 shrink-0">
                     <ArrowRightIcon />
                   </span>
                 </button>
@@ -234,12 +234,12 @@ export default function PricingPlansSection() {
           >
             <div className="flex items-start justify-between gap-4">
               <div>
-                <span className="text-[12px] font-bold uppercase tracking-[0.06em] text-[#269E3E]">
+                <span className="text-[12px] font-bold uppercase tracking-[0.06em] text-[#1E5436]">
                   {selectedPlan.category}
                 </span>
                 <h3
                   id="plan-modal-title"
-                  className="mt-1 font-display text-[20px] font-bold text-[#1D241E]"
+                  className="mt-1 font-display text-[20px] font-bold text-[#133522]"
                 >
                   {selectedPlan.titleLine1} {selectedPlan.titleLine2}
                 </h3>
@@ -257,7 +257,7 @@ export default function PricingPlansSection() {
             <ul className="mt-4 space-y-2.5 text-[14px] leading-[1.45] text-[#404741]">
               {selectedPlan.included.map((point) => (
                 <li key={point} className="flex items-start gap-2.5">
-                  <span className="mt-1.5 w-2 h-2 rounded-full bg-[#269E3E] shrink-0" />
+                  <span className="mt-1.5 w-2 h-2 rounded-full bg-[#1E5436] shrink-0" />
                   <span>{point}</span>
                 </li>
               ))}
@@ -266,7 +266,7 @@ export default function PricingPlansSection() {
             <div className="mt-6 flex justify-end">
               <a
                 href="tel:+918590128185"
-                className="inline-flex items-center justify-center rounded-full bg-[#156C2E] hover:bg-[#125B26] px-6 py-2.5 text-[14px] font-medium text-white transition-colors"
+                className="inline-flex items-center justify-center rounded-full bg-[#133522] hover:bg-[#0D2719] px-6 py-2.5 text-[14px] font-medium text-white transition-colors"
               >
                 Book Now — +91 8590128185
               </a>

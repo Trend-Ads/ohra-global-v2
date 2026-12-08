@@ -151,7 +151,7 @@ export default function FooterSection() {
               <span>HOW WE WORK</span>
             </div>
 
-            <h2 className="mt-3 font-display font-medium text-[clamp(26px,3vw,42px)] leading-[1.12] tracking-[-0.02em] text-[#142016]">
+            <h2 className="mt-3 font-display font-medium text-[clamp(26px,3vw,42px)] leading-[1.12] tracking-[-0.02em] text-[#133522]">
               A Thoughtful Approach to
               <br />
               Every Property.
@@ -175,12 +175,12 @@ export default function FooterSection() {
                 <span className="font-display text-[15px] font-medium text-[#3B443C] tabular-nums">
                   {step.number}
                 </span>
-                <span className="w-10 h-10 rounded-full bg-[#EDF9DF] text-[#182B1B] flex items-center justify-center shrink-0">
+                <span className="w-10 h-10 rounded-full bg-[#EDF9DF] text-[#133522] flex items-center justify-center shrink-0">
                   {step.icon}
                 </span>
               </div>
 
-              <h3 className="mt-5 font-display font-semibold text-[16px] sm:text-[17px] leading-[1.25] text-[#142016]">
+              <h3 className="mt-5 font-display font-semibold text-[16px] sm:text-[17px] leading-[1.25] text-[#133522]">
                 {step.title}
               </h3>
 
@@ -192,7 +192,7 @@ export default function FooterSection() {
         </div>
 
         {/* Bottom Dark Green Foliage CTA Banner */}
-        <div data-scroll-reveal className="mt-6 sm:mt-8 relative rounded-[20px] sm:rounded-[24px] overflow-hidden bg-[#1B3A20] min-h-[146px] sm:min-h-[164px] flex flex-col lg:flex-row lg:items-center justify-between gap-6 px-6 sm:px-10 lg:px-12 py-7 sm:py-8 shadow-[0_18px_45px_rgba(16,38,18,0.16)]">
+        <div data-scroll-reveal className="mt-6 sm:mt-8 relative rounded-[20px] sm:rounded-[24px] overflow-hidden bg-[#133522] min-h-[146px] sm:min-h-[164px] flex flex-col lg:flex-row lg:items-center justify-between gap-6 px-6 sm:px-10 lg:px-12 py-7 sm:py-8 shadow-[0_18px_45px_rgba(16,38,18,0.16)]">
           {/* Left Lush Green Leaves Fade */}
           <div className="pointer-events-none select-none absolute inset-y-0 left-0 w-full sm:w-[65%] lg:w-[42%]">
             <Image
@@ -206,7 +206,7 @@ export default function FooterSection() {
               className="absolute inset-0"
               style={{
                 background:
-                  "linear-gradient(90deg, rgba(27, 58, 32, 0.1) 0%, rgba(27, 58, 32, 0.55) 62%, #1B3A20 100%)",
+                  "linear-gradient(90deg, rgba(19, 53, 34, 0.1) 0%, rgba(19, 53, 34, 0.55) 62%, #133522 100%)",
               }}
             />
           </div>
@@ -228,7 +228,7 @@ export default function FooterSection() {
 
           {/* Center-Right Message */}
           <div className="relative z-10 flex items-start gap-3.5 max-w-[490px] lg:ml-[28%]">
-            <span className="w-7 h-7 rounded-full rounded-bl-xs bg-white text-[#1B3A20] flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
+            <span className="w-7 h-7 rounded-full rounded-bl-xs bg-white text-[#133522] flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
               <LeafBubbleIcon />
             </span>
 
@@ -252,10 +252,10 @@ export default function FooterSection() {
                 setSubmitted(false);
                 setQuoteOpen(true);
               }}
-              className="group inline-flex items-center gap-3.5 rounded-full bg-[#C8EF94] hover:bg-[#BAE67E] transition-colors pl-6 pr-2 py-2 text-[#142416] text-[13.5px] sm:text-[14px] font-medium shadow-md cursor-pointer"
+              className="group inline-flex items-center gap-3.5 rounded-full bg-[#C8EF94] hover:bg-[#BAE67E] transition-colors pl-6 pr-2 py-2 text-[#133522] text-[13.5px] sm:text-[14px] font-medium shadow-md cursor-pointer"
             >
               <span className="whitespace-nowrap">Get in Touch</span>
-              <span className="w-7 h-7 rounded-full bg-[#1F4A24] text-white flex items-center justify-center transition-transform group-hover:translate-x-0.5 shrink-0">
+              <span className="w-7 h-7 rounded-full bg-[#133522] text-white flex items-center justify-center transition-transform group-hover:translate-x-0.5 shrink-0">
                 <ChevronRightIcon />
               </span>
             </button>
@@ -280,7 +280,7 @@ export default function FooterSection() {
               <div>
                 <h3
                   id="footer-quote-title"
-                  className="font-display text-[20px] font-bold text-[#1D241E]"
+                  className="font-display text-[20px] font-bold text-[#133522]"
                 >
                   Get in Touch
                 </h3>
@@ -299,7 +299,7 @@ export default function FooterSection() {
             </div>
 
             {submitted ? (
-              <div className="mt-6 rounded-2xl bg-[#EEF8F0] p-4 text-[14px] text-[#156C2E] font-medium">
+              <div className="mt-6 rounded-2xl bg-[#EEF8F0] p-4 text-[14px] text-[#133522] font-medium">
                 Call +91 8590128185 or email admin@ohraglobal.com to discuss your property.
               </div>
             ) : (
@@ -319,7 +319,7 @@ export default function FooterSection() {
                     min="100"
                     required
                     placeholder="e.g. 6000"
-                    className="w-full rounded-xl border border-[#DCE1DB] px-3.5 py-2.5 text-[14px] outline-none focus:border-[#1B3A20]"
+                    className="w-full rounded-xl border border-[#DCE1DB] px-3.5 py-2.5 text-[14px] outline-none focus:border-[#133522]"
                   />
                 </div>
                 <div>
@@ -330,12 +330,12 @@ export default function FooterSection() {
                     type="tel"
                     required
                     placeholder="+91 8590128185"
-                    className="w-full rounded-xl border border-[#DCE1DB] px-3.5 py-2.5 text-[14px] outline-none focus:border-[#1B3A20]"
+                    className="w-full rounded-xl border border-[#DCE1DB] px-3.5 py-2.5 text-[14px] outline-none focus:border-[#133522]"
                   />
                 </div>
                 <button
                   type="submit"
-                  className="w-full rounded-full bg-[#1B3A20] hover:bg-[#142D18] py-3 text-[14px] font-medium text-white transition-colors cursor-pointer"
+                  className="w-full rounded-full bg-[#133522] hover:bg-[#0D2719] py-3 text-[14px] font-medium text-white transition-colors cursor-pointer"
                 >
                   Continue
                 </button>
