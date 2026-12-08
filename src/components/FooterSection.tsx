@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { useState, type ReactNode } from "react";
-import { NAV_LINKS } from "./navigation";
 import { ChevronRightIcon } from "./Icons";
 
 interface ProcessStep {
@@ -93,6 +92,19 @@ function CircleCheckIcon() {
   );
 }
 
+function LeafBubbleIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      className="w-[16px] h-[16px]"
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      <path d="M17.5 6.5c-4.5 0-8.2 2.5-9.8 6.3-.9 2.1-.6 4.4.6 5.9 1.6.9 4 .8 6-.4 3.4-2.1 5.2-6 5.2-10.3 0-.8-.7-1.5-2-1.5Z" />
+    </svg>
+  );
+}
+
 const PROCESS_STEPS: ProcessStep[] = [
   {
     number: "01",
@@ -129,53 +141,128 @@ export default function FooterSection() {
   const [submitted, setSubmitted] = useState(false);
 
   return (
-    <footer className="bg-[#f5f1e7] text-[#233c32]">
-      <section aria-labelledby="process-title" className="mx-auto max-w-7xl px-5 py-14 sm:px-10 lg:px-16 lg:py-20">
-        <div data-scroll-reveal className="flex flex-wrap items-end justify-between gap-4">
+    <footer className="w-full bg-[#F6F6F2] px-3 sm:px-5 lg:px-6 pt-12 sm:pt-16 lg:pt-20 pb-6 sm:pb-8 lg:pb-10">
+      <div className="w-full">
+        {/* Top Header Row */}
+        <div data-scroll-reveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-6">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#596451]">How we work</p>
-            <h2 id="process-title" className="mt-3 max-w-[19ch] font-serif-editorial text-4xl leading-[1.02] sm:text-5xl">A thoughtful approach to every property.</h2>
-          </div>
-          <p className="max-w-64 text-sm leading-relaxed">You stay informed. We take care of the details.</p>
-        </div>
-        <ol className="mt-8 grid grid-cols-2 gap-x-4 gap-y-7 lg:grid-cols-4 lg:gap-8">
-          {PROCESS_STEPS.map((step) => (
-            <li key={step.number} data-scroll-reveal className="border-t border-[#acae9c] pt-4">
-              <div aria-hidden="true" className="flex items-center justify-between text-[#536a54]">
-                <span className="font-serif-editorial text-2xl italic">{step.number}</span>
-                {step.icon}
-              </div>
-              <h3 className="mt-4 text-base font-semibold">{step.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#526055]">{step.description}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
+            <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#5B645C]">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#BCEB9D]" />
+              <span>HOW WE WORK</span>
+            </div>
 
-      <div className="bg-[#19352c] text-[#faf5e8]">
-        <div className="mx-auto grid max-w-7xl md:grid-cols-2">
-          <div className="relative min-h-44 md:min-h-80">
-            <Image src="/images/ohra-heritage-veranda.webp" alt="" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
+            <h2 className="mt-3 font-display font-medium text-[clamp(26px,3vw,42px)] leading-[1.12] tracking-[-0.02em] text-[#142016]">
+              A Thoughtful Approach to
+              <br />
+              Every Property.
+            </h2>
           </div>
-          <div className="px-6 py-9 sm:px-10 lg:p-14">
-            <h2 className="max-w-[16ch] font-serif-editorial text-4xl leading-none sm:text-5xl">Your property&apos;s next chapter begins here.</h2>
-            <button type="button" onClick={() => { setSubmitted(false); setQuoteOpen(true); }} className="mt-6 inline-flex cursor-pointer items-center gap-5 rounded-full bg-[#f0e4c3] px-5 py-3 text-sm font-semibold text-[#19352c] hover:bg-white">
-              Get in Touch <ChevronRightIcon />
-            </button>
-            <address className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm not-italic text-[#e0e5d8]">
-              <span>Kochi, Kerala, India</span>
-              <a className="hover:underline" href="tel:+918590128185">+91 85901 28185</a>
-              <a className="hover:underline" href="mailto:admin@ohraglobal.com">admin@ohraglobal.com</a>
-            </address>
-          </div>
+
+          <p className="max-w-[330px] text-[13.5px] sm:text-[14.5px] leading-[1.45] text-[#667067] lg:pb-1">
+            You stay informed. We take care of the details.
+          </p>
         </div>
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-8 gap-y-3 border-t border-white/20 px-6 pt-6 pb-20 sm:px-10 lg:px-16 lg:pb-8">
-          <span className="font-serif-editorial text-4xl tracking-tight">OHRA</span>
-          <nav aria-label="Footer" className="flex flex-wrap gap-x-5 text-sm">
-            {NAV_LINKS.map(({ id, label }) => <a key={id} className="py-3 hover:underline" href={`#${id}`}>{label}</a>)}
-          </nav>
+
+        {/* 4 Process Step Cards */}
+        <div className="mt-8 sm:mt-10 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          {PROCESS_STEPS.map((step) => (
+            <div
+              key={step.number}
+              data-scroll-reveal
+              className="rounded-[18px] sm:rounded-[20px] bg-white p-3 min-[375px]:p-4 sm:p-7 shadow-[0_12px_30px_rgba(20,30,15,0.04)] flex flex-col"
+            >
+              <div className="flex items-center gap-4">
+                <span className="font-display text-[15px] font-medium text-[#3B443C] tabular-nums">
+                  {step.number}
+                </span>
+                <span className="w-10 h-10 rounded-full bg-[#EDF9DF] text-[#182B1B] flex items-center justify-center shrink-0">
+                  {step.icon}
+                </span>
+              </div>
+
+              <h3 className="mt-5 font-display font-semibold text-[16px] sm:text-[17px] leading-[1.25] text-[#142016]">
+                {step.title}
+              </h3>
+
+              <p className="mt-2.5 text-[13px] sm:text-[13.5px] leading-[1.48] text-[#6D766E]">
+                {step.description}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        {/* Bottom Dark Green Foliage CTA Banner */}
+        <div data-scroll-reveal className="mt-6 sm:mt-8 relative rounded-[20px] sm:rounded-[24px] overflow-hidden bg-[#1B3A20] min-h-[146px] sm:min-h-[164px] flex flex-col lg:flex-row lg:items-center justify-between gap-6 px-6 sm:px-10 lg:px-12 py-7 sm:py-8 shadow-[0_18px_45px_rgba(16,38,18,0.16)]">
+          {/* Left Lush Green Leaves Fade */}
+          <div className="pointer-events-none select-none absolute inset-y-0 left-0 w-full sm:w-[65%] lg:w-[42%]">
+            <Image
+              src="/images/footer-leaves.jpg"
+              alt=""
+              fill
+              sizes="(max-width: 1024px) 100vw, 42vw"
+              className="object-cover object-left opacity-85"
+            />
+            <div
+              className="absolute inset-0"
+              style={{
+                background:
+                  "linear-gradient(90deg, rgba(27, 58, 32, 0.1) 0%, rgba(27, 58, 32, 0.55) 62%, #1B3A20 100%)",
+              }}
+            />
+          </div>
+
+          {/* Decorative Fine White Leaf Line-Art (Bottom Left) */}
+          <svg
+            viewBox="0 0 220 140"
+            className="pointer-events-none select-none hidden sm:block absolute left-0 bottom-0 w-[180px] h-[120px] text-white/45"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.2"
+            aria-hidden="true"
+          >
+            <path d="M-8 128 C 20 84, 58 64, 96 62 C 88 98, 52 126, -8 128 Z" />
+            <path d="M-4 126 C 30 102, 58 84, 94 64" />
+            <path d="M18 142 C 52 108, 96 98, 134 102 C 118 134, 76 146, 18 142 Z" />
+            <path d="M26 140 C 62 124, 98 112, 130 103" />
+          </svg>
+
+          {/* Center-Right Message */}
+          <div className="relative z-10 flex items-start gap-3.5 max-w-[490px] lg:ml-[28%]">
+            <span className="w-7 h-7 rounded-full rounded-bl-xs bg-white text-[#1B3A20] flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
+              <LeafBubbleIcon />
+            </span>
+
+            <div>
+              <h3 className="font-display font-semibold text-[18px] sm:text-[21px] leading-[1.2] text-white">
+                Your Property&apos;s Next
+                <br />
+                Chapter Begins Here.
+              </h3>
+              <p className="mt-2 text-[12.5px] sm:text-[13.5px] leading-[1.42] text-white/82">
+                Kochi, Kerala, India · +91 8590128185 · admin@ohraglobal.com
+              </p>
+            </div>
+          </div>
+
+          {/* Right Lime Pill CTA */}
+          <div className="relative z-10 shrink-0">
+            <button
+              type="button"
+              onClick={() => {
+                setSubmitted(false);
+                setQuoteOpen(true);
+              }}
+              className="group inline-flex items-center gap-3.5 rounded-full bg-[#C8EF94] hover:bg-[#BAE67E] transition-colors pl-6 pr-2 py-2 text-[#142416] text-[13.5px] sm:text-[14px] font-medium shadow-md cursor-pointer"
+            >
+              <span className="whitespace-nowrap">Get in Touch</span>
+              <span className="w-7 h-7 rounded-full bg-[#1F4A24] text-white flex items-center justify-center transition-transform group-hover:translate-x-0.5 shrink-0">
+                <ChevronRightIcon />
+              </span>
+            </button>
+          </div>
         </div>
       </div>
+
       {/* Footer Quote Request Modal */}
       {quoteOpen && (
         <div
