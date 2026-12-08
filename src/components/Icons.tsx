@@ -1,8 +1,12 @@
-export function WhatsAppIcon() {
+export function WhatsAppIcon({
+  className = "w-[17px] h-[17px] lg:w-[19px] lg:h-[19px]",
+}: {
+  className?: string;
+} = {}) {
   return (
     <svg
       viewBox="0 0 24 24"
-      className="w-[17px] h-[17px] lg:w-[19px] lg:h-[19px]"
+      className={className}
       fill="currentColor"
       aria-hidden="true"
     >

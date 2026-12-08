@@ -1,6 +1,7 @@
 import AboutSection from "@/components/AboutSection";
 import BotanicalTeamSection from "@/components/BotanicalTeamSection";
 import FloatingNavbar from "@/components/FloatingNavbar";
+import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import FooterSection from "@/components/FooterSection";
 import HeroSection from "@/components/HeroSection";
 import TeamSection from "@/components/TeamSection";
@@ -22,6 +23,7 @@ export default function Home() {
       <TeamSection />
       <PropertiesStrip />
       <FooterSection />
+      <FloatingWhatsApp />
     </main>
   );
 }
