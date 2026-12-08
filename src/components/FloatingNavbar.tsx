@@ -1,8 +1,8 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { PhoneIcon, TelegramIcon, WhatsAppIcon } from "./Icons";
-
 import { NAV_LINKS } from "./navigation";
 
 export default function FloatingNavbar() {
@@ -43,7 +43,10 @@ export default function FloatingNavbar() {
     if (!mobileMenuOpen) return;
 
     const handleOutsidePress = (event: PointerEvent) => {
-      if (event.target instanceof Node && !navRef.current?.contains(event.target)) {
+      if (
+        event.target instanceof Node &&
+        !navRef.current?.contains(event.target)
+      ) {
         setMobileMenuOpen(false);
       }
     };
@@ -77,14 +80,30 @@ export default function FloatingNavbar() {
         }}
         className="flex items-center justify-between gap-2 sm:gap-4 rounded-full bg-white/92 backdrop-blur-md border border-[#E2E6DE] px-2.5 sm:px-3 py-1.5 shadow-[0_14px_38px_rgba(20,30,15,0.12)]"
       >
-        {/* Left: Back to Top + Quick Messengers */}
+        {/* Left: OHRA Logo (mobile) / Back to Top + Quick Messengers (tablet & desktop) */}
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <button
             type="button"
             onClick={scrollToTop}
             aria-label="Back to top"
             tabIndex={visible ? 0 : -1}
-            className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#D1ECC2] hover:bg-[#C2E5AF] text-[#0C3320] flex items-center justify-center transition-colors cursor-pointer"
+            className="md:hidden inline-flex items-center justify-center rounded-full bg-[#15361E] hover:bg-[#1C4728] px-3 py-1.5 transition-colors cursor-pointer shrink-0"
+          >
+            <Image
+              src="/logos/PNG.png"
+              alt="OHRA"
+              width={737}
+              height={270}
+              className="w-[72px] sm:w-[82px] h-auto object-contain select-none"
+            />
+          </button>
+
+          <button
+            type="button"
+            onClick={scrollToTop}
+            aria-label="Back to top"
+            tabIndex={visible ? 0 : -1}
+            className="hidden md:flex w-9 h-9 rounded-full bg-[#D1ECC2] hover:bg-[#C2E5AF] text-[#0C3320] items-center justify-center transition-colors cursor-pointer"
           >
             <svg
               viewBox="0 0 24 24"
@@ -103,7 +122,7 @@ export default function FloatingNavbar() {
             rel="noopener noreferrer"
             aria-label="Contact us on WhatsApp"
             tabIndex={visible ? 0 : -1}
-            className="hidden sm:flex w-8 h-8 rounded-full bg-[#F3F6F0] hover:bg-[#E5ECE0] text-[#18682C] items-center justify-center transition-colors"
+            className="hidden md:flex w-8 h-8 rounded-full bg-[#F3F6F0] hover:bg-[#E5ECE0] text-[#18682C] items-center justify-center transition-colors"
           >
             <WhatsAppIcon />
           </a>
@@ -113,7 +132,7 @@ export default function FloatingNavbar() {
             rel="noopener noreferrer"
             aria-label="Email OHRA"
             tabIndex={visible ? 0 : -1}
-            className="hidden sm:flex w-8 h-8 rounded-full bg-[#F3F6F0] hover:bg-[#E5ECE0] text-[#18682C] items-center justify-center transition-colors"
+            className="hidden md:flex w-8 h-8 rounded-full bg-[#F3F6F0] hover:bg-[#E5ECE0] text-[#18682C] items-center justify-center transition-colors"
           >
             <TelegramIcon />
           </a>
@@ -124,19 +143,37 @@ export default function FloatingNavbar() {
           type="button"
           aria-expanded={mobileMenuOpen}
           aria-controls="floating-section-links"
-          aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-label={
+            mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"
+          }
           tabIndex={visible ? 0 : -1}
           onClick={() => setMobileMenuOpen((open) => !open)}
           className="order-last flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#F3F6F0] text-[#18682C] transition-colors hover:bg-[#E5ECE0] md:hidden"
         >
-          <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-            <path d={mobileMenuOpen ? "M6 6l12 12M18 6L6 18" : "M4 6h16M4 12h16M4 18h16"} />
+          <svg
+            viewBox="0 0 24 24"
+            className="size-5"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            aria-hidden="true"
+          >
+            <path
+              d={
+                mobileMenuOpen
+                  ? "M6 6l12 12M18 6L6 18"
+                  : "M4 6h16M4 12h16M4 18h16"
+              }
+            />
           </svg>
         </button>
 
         <div
           id="floating-section-links"
-          className={`${mobileMenuOpen ? "flex" : "hidden"} absolute inset-x-0 top-[calc(100%+0.5rem)] flex-col gap-1 rounded-[22px] border border-[#E2E6DE] bg-white p-2 shadow-[0_14px_38px_rgba(20,30,15,0.12)] md:static md:flex md:flex-row md:items-center md:gap-3 md:rounded-none md:border-0 md:bg-transparent md:p-0 md:shadow-none lg:gap-5`}
+          className={`${
+            mobileMenuOpen ? "flex" : "hidden"
+          } absolute inset-x-0 top-[calc(100%+0.5rem)] flex-col gap-1 rounded-[22px] border border-[#E2E6DE] bg-white p-2 shadow-[0_14px_38px_rgba(20,30,15,0.12)] md:static md:flex md:flex-row md:items-center md:gap-3 md:rounded-none md:border-0 md:bg-transparent md:p-0 md:shadow-none lg:gap-5`}
         >
           {NAV_LINKS.map((link) => {
             const isActive = activeId === link.id;
