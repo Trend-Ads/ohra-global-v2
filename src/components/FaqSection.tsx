@@ -1,0 +1,176 @@
+"use client";
+
+import { useState } from "react";
+import { ChevronRightIcon } from "./Icons";
+
+interface FaqItem {
+  number: string;
+  question: string;
+  answer: string;
+}
+
+const FAQ_ITEMS: FaqItem[] = [
+  {
+    number: "01",
+    question: "What types of properties does OHRA manage?",
+    answer:
+      "We manage residential homes, boutique retreats, holiday villas, heritage stays, and commercial spaces — delivering end-to-end operational care, maintenance, and hospitality oversight.",
+  },
+  {
+    number: "02",
+    question: "How does OHRA support NRI and remote property owners?",
+    answer:
+      "As one accountable management partner, we handle routine inspections, preventive upkeep, styling, documentation, tenant or guest coordination, and clear reporting so ownership stays effortless from anywhere.",
+  },
+  {
+    number: "03",
+    question: "Do you handle both property management and guest experiences?",
+    answer:
+      "Yes. Alongside comprehensive property and commercial management, Séjour by OHRA curates stays, authentic destinations, and tailored hospitality experiences designed to elevate guest satisfaction and asset returns.",
+  },
+  {
+    number: "04",
+    question: "What does your onboarding process look like?",
+    answer:
+      "We begin by understanding your property and ownership goals, build a customised strategy, coordinate inspections, styling, and readiness, and then launch and manage day-to-day operations seamlessly.",
+  },
+  {
+    number: "05",
+    question: "How transparent are your operations and reporting?",
+    answer:
+      "Every strategy is built around clear responsibilities and honest communication. You stay informed on property condition, service delivery, and performance without having to chase multiple vendors.",
+  },
+  {
+    number: "06",
+    question: "How can I schedule a consultation for my property?",
+    answer:
+      "Submit your details in the contact section right below, reach us on WhatsApp or phone at +91 8590128185, or email admin@ohraglobal.com to arrange an initial assessment.",
+  },
+];
+
+export default function FaqSection() {
+  const [openIndex, setOpenIndex] = useState<number | null>(0);
+
+  return (
+    <section
+      id="faq"
+      aria-labelledby="faq-heading"
+      className="w-full bg-[#F6F6F2] px-3 sm:px-5 lg:px-6 pt-8 sm:pt-12 lg:pt-16 pb-2 sm:pb-4"
+    >
+      <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        {/* Left Intro Column */}
+        <div
+          data-scroll-reveal
+          className="lg:col-span-5 flex flex-col items-start lg:sticky lg:top-24"
+        >
+          <span className="inline-flex items-center rounded-full bg-white border border-[#E4E7E1] px-5 py-2 text-[13px] sm:text-[13.5px] font-medium text-[#2A302B] shadow-[0_2px_10px_rgba(0,0,0,0.03)]">
+            FAQs
+          </span>
+
+          <h2
+            id="faq-heading"
+            className="mt-5 font-serif-editorial font-normal italic text-[clamp(30px,3.2vw,48px)] leading-[1.08] tracking-[-0.01em] text-[#1B211C]"
+          >
+            Answers to Common
+            <br />
+            Questions.
+          </h2>
+
+          <p className="mt-4 max-w-[440px] font-montserrat font-normal tracking-[0.02em] text-[14px] sm:text-[15px] leading-[1.58] text-[#404741]">
+            Everything you need to know about how OHRA cares for residential
+            homes, commercial spaces, boutique retreats, and curated stays.
+          </p>
+
+          <div className="mt-6 w-full max-w-[400px] rounded-[22px] bg-[#D1ECC2] p-5 sm:p-6 text-[#14361F]">
+            <p className="font-display text-[15px] font-bold">
+              Still have questions?
+            </p>
+            <p className="mt-1 font-montserrat font-normal tracking-[0.02em] text-[13px] leading-[1.5] text-[#1D4A2B]">
+              Speak directly with our Kochi team for tailored property advice.
+            </p>
+            <a
+              href="#contact"
+              className="mt-4 group inline-flex items-center gap-3 rounded-full bg-[#156C2E] hover:bg-[#125B26] pl-5 pr-1.5 py-1.5 text-[13px] font-medium text-white transition-colors"
+            >
+              <span>Ask Our Team</span>
+              <span className="w-7 h-7 rounded-full bg-white text-[#156C2E] flex items-center justify-center transition-transform group-hover:translate-x-0.5">
+                <ChevronRightIcon />
+              </span>
+            </a>
+          </div>
+        </div>
+
+        {/* Right Accordion Column */}
+        <div className="lg:col-span-7 space-y-3 sm:space-y-3.5">
+          {FAQ_ITEMS.map((item, idx) => {
+            const isOpen = openIndex === idx;
+            const panelId = `faq-panel-${item.number}`;
+            const buttonId = `faq-trigger-${item.number}`;
+
+            return (
+              <div
+                key={item.number}
+                data-scroll-reveal
+                className="rounded-[20px] sm:rounded-[24px] bg-white border border-[#E5E9E1] shadow-[0_10px_28px_rgba(20,30,15,0.04)] overflow-hidden transition-colors"
+              >
+                <button
+                  id={buttonId}
+                  type="button"
+                  aria-expanded={isOpen}
+                  aria-controls={panelId}
+                  onClick={() => setOpenIndex(isOpen ? null : idx)}
+                  className="w-full px-5 sm:px-7 py-4 sm:py-5 flex items-center justify-between gap-4 text-left cursor-pointer"
+                >
+                  <div className="flex items-start sm:items-center gap-3.5 sm:gap-4">
+                    <span className="font-display text-[13px] sm:text-[14px] font-medium text-[#9EA69E] tabular-nums pt-0.5 sm:pt-0">
+                      {item.number}
+                    </span>
+                    <span className="font-display font-bold text-[15.5px] sm:text-[17px] leading-[1.3] text-[#1B211C]">
+                      {item.question}
+                    </span>
+                  </div>
+
+                  <span
+                    aria-hidden="true"
+                    className={`w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center shrink-0 transition-colors ${
+                      isOpen
+                        ? "bg-[#156C2E] text-white"
+                        : "bg-[#EDF7E7] text-[#156C2E]"
+                    }`}
+                  >
+                    <svg
+                      viewBox="0 0 24 24"
+                      className={`w-4 h-4 transition-transform duration-200 ${
+                        isOpen ? "rotate-45" : "rotate-0"
+                      }`}
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.3"
+                      strokeLinecap="round"
+                    >
+                      <path d="M12 5v14" />
+                      <path d="M5 12h14" />
+                    </svg>
+                  </span>
+                </button>
+
+                {isOpen && (
+                  <div
+                    id={panelId}
+                    role="region"
+                    aria-labelledby={buttonId}
+                    className="px-5 sm:px-7 pb-5 sm:pb-6 pl-[50px] sm:pl-[62px]"
+                  >
+                    <p className="font-montserrat font-normal tracking-[0.02em] text-[13.5px] sm:text-[14.5px] leading-[1.6] text-[#404741]">
+                      {item.answer}
+                    </p>
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
