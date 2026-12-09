@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { whatsappEnquiry } from "./enquiry";
 import {
   ChevronRightIcon,
   ContractIcon,
@@ -54,7 +54,7 @@ function PinIcon() {
 }
 
 export default function ContactSection() {
-  const [submitted, setSubmitted] = useState(false);
+
 
   return (
     <section
@@ -184,33 +184,22 @@ export default function ContactSection() {
               Tell Us About Your Property
             </h3>
             <p className="mt-1.5 font-montserrat font-normal tracking-[0.02em] text-[13px] sm:text-[14px] leading-[1.5] text-[#5B635C]">
-              Share a few details below and our management team will respond
-              promptly.
+              Share your details, then review and send your enquiry in WhatsApp.
             </p>
 
-            {submitted ? (
-              <div className="mt-6 rounded-[20px] bg-[#EEF8F0] border border-[#CBE8CE] p-5 sm:p-6">
-                <p className="font-display text-[16px] font-bold text-[#133522]">
-                  Thank you — your inquiry has been received.
-                </p>
-                <p className="mt-1.5 font-montserrat font-normal tracking-[0.02em] text-[13.5px] leading-[1.5] text-[#1E5436]">
-                  You can also reach us directly at +91 8590128185 or
-                  admin@ohraglobal.com.
-                </p>
-                <button
-                  type="button"
-                  onClick={() => setSubmitted(false)}
-                  className="mt-4 inline-flex items-center rounded-full bg-[#133522] hover:bg-[#0D2719] px-5 py-2 text-[13px] font-medium text-white transition-colors cursor-pointer"
-                >
-                  Send another message
-                </button>
-              </div>
-            ) : (
               <form
                 className="mt-5 space-y-4"
                 onSubmit={(e) => {
                   e.preventDefault();
-                  setSubmitted(true);
+                  const fields = new FormData(e.currentTarget);
+                  const message = [
+                    `Hello OHRA, I am interested in ${fields.get("type")}.`,
+                    String(fields.get("message")),
+                    `Name: ${fields.get("name")}`,
+                    `Phone: ${fields.get("phone")}`,
+                    `Email: ${fields.get("email")}`,
+                  ].join("\n");
+                  window.location.assign(whatsappEnquiry(message));
                 }}
               >
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
@@ -222,7 +211,7 @@ export default function ContactSection() {
                       Full Name
                     </label>
                     <input
-                      id="contact-name"
+                      name="name" id="contact-name"
                       type="text"
                       required
                       placeholder="Your name"
@@ -237,7 +226,7 @@ export default function ContactSection() {
                       Phone / WhatsApp
                     </label>
                     <input
-                      id="contact-phone"
+                      name="phone" id="contact-phone"
                       type="tel"
                       required
                       placeholder="+91 8590128185"
@@ -255,7 +244,7 @@ export default function ContactSection() {
                       Email Address
                     </label>
                     <input
-                      id="contact-email"
+                      name="email" id="contact-email"
                       type="email"
                       required
                       placeholder="you@example.com"
@@ -270,7 +259,7 @@ export default function ContactSection() {
                       Service Interest
                     </label>
                     <select
-                      id="contact-type"
+                      name="type" id="contact-type"
                       defaultValue={PROPERTY_TYPES[0]}
                       className="w-full rounded-[14px] border border-[#DCE1DB] bg-[#FAFBF9] px-3.5 py-2.5 text-[14px] text-[#133522] outline-none focus:border-[#133522] focus:bg-white transition-colors"
                     >
@@ -291,7 +280,7 @@ export default function ContactSection() {
                     Message
                   </label>
                   <textarea
-                    id="contact-message"
+                    name="message" id="contact-message"
                     rows={3}
                     required
                     placeholder="Share property location, size, or how we can help..."
@@ -309,7 +298,7 @@ export default function ContactSection() {
                     className="group inline-flex items-center gap-4 rounded-full bg-[#133522] hover:bg-[#0D2719] transition-colors pl-6 pr-2 py-2 text-white shadow-[0_12px_28px_rgba(12,50,20,0.24)] cursor-pointer"
                   >
                     <span className="text-[14px] sm:text-[15px] font-medium tracking-[-0.01em] whitespace-nowrap">
-                      Send Message
+                      Continue to WhatsApp
                     </span>
                     <span className="w-9 h-9 rounded-full bg-white text-[#133522] flex items-center justify-center transition-transform group-hover:translate-x-0.5 shrink-0">
                       <ChevronRightIcon />
@@ -317,7 +306,6 @@ export default function ContactSection() {
                   </button>
                 </div>
               </form>
-            )}
           </div>
         </div>
       </div>

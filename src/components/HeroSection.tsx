@@ -35,7 +35,7 @@ export default function HeroSection() {
         {/* Main Hero Card (clipped background + content) */}
         <div className="relative flex-auto md:flex-1 md:min-h-0 flex flex-col justify-between rounded-[22px] sm:rounded-[28px] lg:rounded-[34px] overflow-hidden bg-[#133522] shadow-[0_24px_60px_rgba(20,30,15,0.12)]">
           {/* Blurred backwaters background */}
-          <div className="absolute inset-0 pointer-events-none select-none">
+          <div className="hero-sketch absolute inset-0 pointer-events-none select-none">
             <Image
               src="/images/ohra-backwaters.webp"
               alt=""
@@ -58,6 +58,16 @@ export default function HeroSection() {
                   "linear-gradient(180deg, rgba(13, 39, 25, 0.35) 0%, rgba(13, 39, 25, 0.05) 35%, rgba(13, 39, 25, 0.42) 100%)",
               }}
             />
+            <span aria-hidden="true" className="hero-plane" />
+            <svg aria-hidden="true" className="hero-hills" viewBox="0 0 112 48" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M3 37q12-11 27-31l25 30m-35-16 8 2 5-6 6 4m6 3 12-14 28 28m-35-18 7 3 4-4M7 42q29-4 61-2m6 0 12 1" />
+              <circle cx="82" cy="13" r="6" />
+            </svg>
+            <svg aria-hidden="true" className="hero-pin" viewBox="0 0 62 48" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+              <path d="M39 33C35 27 26 19 30 11c4-10 21-9 23 1 2 8-8 17-14 21Z" />
+              <circle cx="41" cy="14" r="4" />
+              <path strokeDasharray="3 4" d="M4 41c9-11 17 7 26-2l8-5" />
+            </svg>
           </div>
 
           {/* Top Center Curved Cutout Notch (tablet & desktop) */}

@@ -1,5 +1,6 @@
 "use client";
 
+import { whatsappEnquiry } from "./enquiry";
 import Image from "next/image";
 import { useState, type ReactNode } from "react";
 
@@ -145,8 +146,7 @@ export default function PricingPlansSection() {
       className="w-full bg-[#F6F6F2] px-3 sm:px-5 lg:px-6 pb-12 sm:pb-16 lg:pb-24"
     >
       <div id="pricing" className="relative rounded-[24px] sm:rounded-[30px] lg:rounded-[34px] overflow-hidden bg-[#133522] shadow-[0_24px_60px_rgba(20,30,15,0.12)]">
-        {/* Backwater retreat at dusk */}
-        <div className="absolute inset-0 pointer-events-none select-none">
+        <div aria-hidden="true" className="absolute inset-0 pointer-events-none">
           <Image
             src="/images/ohra-sejour-backwaters.webp"
             alt=""
@@ -154,43 +154,45 @@ export default function PricingPlansSection() {
             sizes="100vw"
             className="object-cover object-[28%_center] md:object-center"
           />
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                "linear-gradient(180deg, rgba(13, 39, 25, 0.16) 0%, rgba(13, 39, 25, 0.36) 44%, rgba(13, 39, 25, 0.18) 100%)",
-            }}
-          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#09281c]/80 via-[#102e21]/60 to-[#102e21]/25" />
         </div>
-
-        {/* Content Overlay */}
-        <div className="relative z-10 px-5 sm:px-8 lg:px-12 pt-20 sm:pt-28 lg:pt-36 pb-10 sm:pb-14 lg:pb-16">
-          <div data-scroll-reveal className="text-center max-w-[660px] mx-auto">
-            <h2 className="font-display font-bold text-[clamp(26px,3.2vw,46px)] leading-[1.1] tracking-[-0.02em] text-white drop-shadow-[0_2px_14px_rgba(0,0,0,0.3)]">
-              Stay Extraordinary.
-              <br />
-              Explore Beyond.
-            </h2>
-
-            <p className="mt-3 sm:mt-4 max-w-[520px] mx-auto text-[13.5px] sm:text-[15.5px] leading-[1.45] text-white/95 drop-shadow-[0_1px_10px_rgba(0,0,0,0.34)]">
-              Séjour by OHRA brings together distinctive stays, authentic destinations and thrilling adventures, thoughtfully curated for unforgettable experiences.
-            </p>
+        <div className="sejour-postcard">
+          <svg className="sejour-shore" viewBox="0 0 260 125" aria-hidden="true" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M4 111Q12 70 29 31Q15 80 10 111 M29 31Q13 4 1 17q16 0 28 14Q17 8 22 2q7 8 7 29Q34 4 53 6Q35 16 29 31Q52 11 65 26Q44 20 29 31Q55 28 55 50Q46 36 29 31Q13 28 1 48Q6 30 29 31Q14 38 14 57Q22 39 29 31Z M39 91l26-21 34 20-61 3Zm6 2v16l48-1V91 M56 97l7-1v8h-7Zm16 11V96l10-1v12 M3 112q39-6 74-2t78-2 63 0 38-2 M15 118q40-5 70 0m14-4 28 1m-81 7 22-1" />
+          </svg>
+          <p className="sejour-signature">Séjour <small>by OHRA</small></p>
+          <div className="sejour-intro">
+            <h2>Stay Extraordinary.<br />Explore Beyond.</h2>
+            <p>Séjour by OHRA brings together distinctive stays, authentic destinations and thrilling adventures, thoughtfully curated for unforgettable experiences.</p>
+            <a href="#sejour-experiences">Explore Séjour <span aria-hidden="true">→</span></a>
           </div>
-
+          <div className="sejour-prints">
+            <svg className="sejour-route" viewBox="0 0 90 125" fill="none" stroke="currentColor" aria-hidden="true">
+              <path strokeDasharray="3 4" d="M2 121q43-10 36-40T63 32"/>
+              <path d="M63 31Q46 9 61 7q19-1 2 24ZM60 16a3 3 0 1 0 6 0 3 3 0 1 0-6 0M47 108l15-19 8 10 5-5 13 16m-34-11 7-3 3 3"/>
+            </svg>
+            <svg className="sejour-sun" viewBox="0 0 74 44" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+              <path d="M17 38a19 19 0 0 1 38 0M36 11V2m11 12 5-9m3 16 8-6m-3 15 10-2M25 13l-4-9m-3 16-8-6m4 16L3 27"/>
+            </svg>
+            <div className="sejour-print"><Image src="/images/ohra-heritage-veranda.webp" alt="Heritage veranda beside a courtyard pool" fill sizes="(max-width: 700px) 48vw, 23vw" /></div>
+            <div className="sejour-print"><Image src="/images/ohra-sejour-backwaters.webp" alt="Kerala backwaters at dusk" fill sizes="(max-width: 700px) 39vw, 18vw" /></div>
+          </div>
+        </div>
+        <div id="sejour-experiences" className="relative px-2 sm:px-8 lg:px-12 pb-10 sm:pb-14 lg:pb-16 scroll-mt-24">
           {/* 3 Feature / Pricing Cards */}
-          <div className="mt-8 sm:mt-10 lg:mt-12 mx-auto max-w-[940px] grid grid-cols-2 md:grid-cols-3 gap-2.5 sm:gap-5">
+          <div className="mt-8 sm:mt-10 lg:mt-12 mx-auto max-w-[940px] grid grid-cols-3 gap-1.5 sm:gap-5">
             {PLANS.map((plan) => (
               <div
                 key={plan.id}
                 data-scroll-reveal
-                className="min-w-0 rounded-[18px] sm:rounded-[24px] bg-white p-3 sm:p-7 flex flex-col justify-between last:col-span-2 md:last:col-span-1 shadow-[0_20px_50px_rgba(12,24,12,0.18)]"
+                className="min-w-0 rounded-[18px] sm:rounded-[24px] bg-white p-2 sm:p-5 lg:p-7 flex flex-col justify-between shadow-[0_20px_50px_rgba(12,24,12,0.18)]"
               >
                 <div>
                   <div className="w-11 h-11 rounded-full bg-[#C2FCA9] text-[#133522] flex items-center justify-center">
                     {plan.icon}
                   </div>
 
-                  <h3 className="mt-3 sm:mt-5 font-display font-bold text-[15px] sm:text-[21px] leading-[1.18] tracking-[-0.015em] text-[#133522]">
+                  <h3 className="mt-3 sm:mt-5 font-display font-bold text-[clamp(13px,3.5vw,15px)] sm:text-[21px] leading-[1.18] tracking-[-0.015em] text-[#133522]">
                     {plan.titleLine1}
                     <br />
                     {plan.titleLine2}
@@ -203,13 +205,14 @@ export default function PricingPlansSection() {
 
                 <button
                   type="button"
+                  aria-label={`Explore ${plan.titleLine1} ${plan.titleLine2}`}
                   onClick={() => setSelectedPlan(plan)}
-                  className="mt-4 sm:mt-6 group inline-flex items-center self-start gap-1.5 sm:gap-3 rounded-full bg-[#133522] hover:bg-[#0D2719] transition-colors pl-2.5 sm:pl-5 pr-1.5 py-1.5 text-white cursor-pointer"
+                  className="mt-4 sm:mt-6 group inline-flex items-center self-start gap-1.5 sm:gap-3 rounded-full bg-[#133522] hover:bg-[#0D2719] transition-colors px-2.5 sm:pl-5 sm:pr-1.5 py-1.5 text-white cursor-pointer"
                 >
                   <span className="text-[11px] sm:text-[13.5px] font-medium whitespace-nowrap">
-                    Learn more
+                    Explore<span className="hidden md:inline"> {plan.id === "beyond" ? "itineraries" : plan.id === "adventure" ? "adventures" : "stays"}</span>
                   </span>
-                  <span className="size-6 sm:size-7 rounded-full bg-[#9CF879] text-[#133522] flex items-center justify-center transition-transform group-hover:translate-x-0.5 shrink-0">
+                  <span className="hidden sm:flex size-7 rounded-full bg-[#9CF879] text-[#133522] items-center justify-center transition-transform group-hover:translate-x-0.5 shrink-0">
                     <ArrowRightIcon />
                   </span>
                 </button>
@@ -265,7 +268,7 @@ export default function PricingPlansSection() {
 
             <div className="mt-6 flex justify-end">
               <a
-                href="tel:+918590128185"
+                href={whatsappEnquiry(`Hello Séjour by OHRA, I am planning a trip and would like details about ${selectedPlan.titleLine1} ${selectedPlan.titleLine2}. My preferred dates and group size are:`)}
                 className="inline-flex items-center justify-center rounded-full bg-[#133522] hover:bg-[#0D2719] px-6 py-2.5 text-[14px] font-medium text-white transition-colors"
               >
                 Book Now — +91 8590128185

@@ -90,3 +90,163 @@ body {
     animation-play-state: paused;
   }
 }
+
+/* Sketches occupy section gutters and photo corners. */
+#about, #services, #faq, #contact { position: relative; }
+#about::after, #services::after, #faq::before, #contact::before,
+#team::before, #pricing::after, .hero-sketch::after,
+.property-photo-track li:first-child::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  width: clamp(48px, 7vw, 100px);
+  aspect-ratio: 11 / 6;
+  background: center / contain no-repeat;
+  opacity: .78;
+}
+#about::after, #services::after { bottom: 4px; right: 7%; }
+#about::after { background-image: url('/doodles/villa.svg'); }
+#services::after, #contact::before { background-image: url('/doodles/keys.svg'); }
+#faq::before, #contact::before { right: 9%; top: 1px; width: clamp(46px, 5vw, 78px); }
+#faq::before, #team::before { background-image: url('/doodles/little-house.svg'); }
+#team::before { left: 6%; top: 12px; }
+#pricing::after { top: 12px; right: 10%; background-image: url('/doodles/flight.svg'); }
+.hero-sketch::after { right: 6%; top: 14%; background-image: url('/doodles/waves.svg'); }
+.property-photo-track li:first-child::after {
+  left: 5%; bottom: 6%; width: 95px; opacity: 1;
+  background-image: url('/doodles/postcard.svg');
+  filter: drop-shadow(0 1px 2px #253128);
+}
+
+.hero-plane, .hero-hills, .hero-pin {
+  position: absolute;
+  color: #fff9e8;
+  opacity: .8;
+}
+.hero-plane {
+  left: 42%;
+  top: 18%;
+  width: clamp(58px, 8vw, 118px);
+  aspect-ratio: 11 / 6;
+  background: url('/doodles/flight.svg') center / contain no-repeat;
+}
+.hero-hills { left: 3%; bottom: 2%; width: clamp(54px, 7vw, 104px); }
+.hero-pin { left: 50%; bottom: 15%; width: clamp(34px, 4vw, 58px); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-plane { animation: hero-plane-flight 9s ease-in-out infinite; }
+  @keyframes hero-plane-flight {
+    0%, 100% { transform: translate(-16%, 10%) rotate(5deg); }
+    48% { transform: translate(68%, -24%) rotate(-9deg); }
+    76% { transform: translate(28%, -4%) rotate(2deg); }
+  }
+}
+
+@media (max-width: 767px) {
+  .hero-plane { top: auto; left: 4%; bottom: calc(var(--mobile-villa-height) - 24px); width: 48px; }
+  .hero-pin { left: auto; right: 3%; bottom: 5%; }
+}
+
+.service-sketch {
+  width: clamp(50px, 5vw, 74px);
+  margin-bottom: 1rem;
+  color: #526644;
+  transform-origin: 22% 85%;
+}
+#services button:has(.service-sketch) { background: #f9f8f1; }
+#services h2, #our-properties h2 {
+  font-family: var(--font-serif-editorial);
+  font-weight: 400;
+  letter-spacing: -.035em;
+}
+#pricing::after { content: none; }
+.sejour-postcard {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: .85fr 1fr 1.25fr;
+  align-items: center;
+  gap: 3%;
+  padding: clamp(28px, 3vw, 56px) 5% clamp(42px, 4vw, 70px) 8%;
+  color: #e5c47c;
+}
+.sejour-signature { text-align: right; font: 400 clamp(46px, 6.5vw, 100px)/.96 var(--font-serif-editorial); }
+.sejour-signature small { display: block; margin: .35rem .2em 0 0; font: 600 clamp(11px, 1vw, 16px)/1.2 var(--font-sans); letter-spacing: .12em; }
+.sejour-intro { border-left: 1px solid #aa925a80; padding-left: 9%; }
+.sejour-intro h2 { font: 400 clamp(25px, 2.75vw, 46px)/1.02 var(--font-serif-editorial); letter-spacing: -.035em; }
+.sejour-intro p { margin: .65rem 0 .9rem; max-width: 32ch; font-size: clamp(12px, 1vw, 16px); line-height: 1.45; color: #f2ebd9; }
+.sejour-intro a { display: inline-flex; gap: 1em; align-items: center; background: #e8c87d; color: #233423; padding: .55em 1.15em; border-radius: 2em; font-weight: 600; font-size: 14px; }
+.sejour-shore { position: absolute; bottom: 1%; left: 0; width: 26%; z-index: -1; color: #c9a95f; }
+.sejour-prints { position: relative; aspect-ratio: 1.98; }
+.sejour-print { position: absolute; width: 63%; height: 91%; top: 1%; left: 1%; border: clamp(4px, .5vw, 8px) solid #faf3df; transform: rotate(-7deg); box-shadow: 0 5px 12px #00190c70; }
+.sejour-print:last-child { width: 49%; height: 80%; top: 26%; left: 51%; transform: rotate(9deg); }
+.sejour-print img { object-fit: cover; }
+.sejour-route, .sejour-sun { position: absolute; width: 24%; }
+.sejour-route { left: -19%; bottom: -8%; }
+.sejour-sun { right: 1%; top: -10%; }
+@media (max-width: 700px) {
+  .sejour-postcard { grid-template-columns: .8fr 1.2fr; gap: 25px 12px; padding: 28px 6% 32px; }
+  .sejour-prints { grid-column: 1 / -1; width: 80%; justify-self: end; }
+  .sejour-shore { width: 36%; }
+  .sejour-signature { font-size: clamp(38px, 10vw, 60px); }
+}
+#pricing [data-scroll-reveal].min-w-0 { background: #faf2e3; }
+#pricing .min-w-0 .w-11 { color: #713e28; background: #ead6b8; }
+#pricing .min-w-0 button { background: #623e30; }
+#pricing .min-w-0 button span:last-child { background: #edd6b4; color: #563824; }
+@media (prefers-reduced-motion: no-preference) {
+  .service-sketch { transition: transform 240ms ease; }
+  button:is(:hover, :focus-visible) .service-sketch { transform: rotate(-4deg) translateY(-2px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+.ohra-approach {
+  color: #252b1c;
+  padding: clamp(16px, 2vw, 32px) clamp(18px, 6vw, 96px) clamp(22px, 3vw, 42px);
+  --step-disc: clamp(24px, 2.7vw, 38px);
+}
+.ohra-approach h2 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(15px, 3vw, 48px);
+  font: 400 clamp(29px, 3.3vw, 50px)/1.1 var(--font-serif-editorial);
+  letter-spacing: -.03em;
+}
+.ohra-approach h2::before, .ohra-approach h2::after {
+  content: "";
+  width: min(10vw, 125px);
+  height: 1px;
+  background: #c5b48c;
+}
+.ohra-approach ol {
+  max-width: 1320px;
+  margin: 10px auto 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+}
+.approach-icon {
+  width: clamp(34px, 4vw, 54px);
+  height: clamp(32px, 3.8vw, 50px);
+  margin: 0 0 3px calc(var(--step-disc) + 8px);
+}
+.approach-step { display: flex; align-items: center; gap: 7px; }
+.approach-step span {
+  display: grid;
+  place-items: center;
+  flex: 0 0 var(--step-disc);
+  height: var(--step-disc);
+  border-radius: 49% 53% 48% 51%;
+  background: radial-gradient(ellipse at 40% 64%, #d9b574, #e6cea0 72%, transparent 77%);
+  font: 500 clamp(16px, 1.8vw, 26px)/1 var(--font-serif-editorial);
+}
+.approach-step h3 { font: 600 clamp(17px, 1.85vw, 28px)/1.08 var(--font-serif-editorial); letter-spacing: -.035em; }
+.approach-trail { flex: 1; min-width: 0; height: 24px; }
+.ohra-approach li p { margin: 4px 0 0 var(--step-disc); max-width: 24ch; font-size: clamp(12px, 1.13vw, 17px); line-height: 1.35; }
+@media (max-width: 719px) {
+  .ohra-approach ol { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 12px; margin-top: 19px; }
+  .ohra-approach li:nth-child(2) .approach-trail { display: none; }
+}
