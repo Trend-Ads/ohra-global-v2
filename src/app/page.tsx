@@ -1,3 +1,4 @@
+import CategoryDoodles from "@/components/CategoryDoodles";
 import AboutSection from "@/components/AboutSection";
 import BotanicalTeamSection from "@/components/BotanicalTeamSection";
 import ContactSection from "@/components/ContactSection";
@@ -19,6 +20,7 @@ export default function Home() {
       <FloatingNavbar />
       <HeroSection />
       <AboutSection />
+      <CategoryDoodles />
       <ServicesSection />
       <PricingPlansSection />
       <BotanicalTeamSection />

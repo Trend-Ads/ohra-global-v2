@@ -62,7 +62,7 @@ export default function FloatingNavbar() {
 
   return (
     <div
-      className={`fixed top-3 sm:top-5 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-24px)] sm:w-[calc(100%-40px)] max-w-[820px] transition-all duration-300 ease-out ${
+      className={`fixed top-3 sm:top-5 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-24px)] sm:w-[calc(100%-40px)] max-w-[1120px] transition-all duration-300 ease-out ${
         visible
           ? "opacity-100 translate-y-0"
           : "opacity-0 -translate-y-4 pointer-events-none"
@@ -78,42 +78,24 @@ export default function FloatingNavbar() {
             toggleRef.current?.focus();
           }
         }}
-        className="flex items-center justify-between gap-2 sm:gap-4 rounded-full bg-white/92 backdrop-blur-md border border-[#E2E6DE] px-2.5 sm:px-3 py-1.5 shadow-[0_14px_38px_rgba(20,30,15,0.12)]"
+        className="flex items-center justify-between gap-2 lg:gap-4 rounded-full bg-white/92 backdrop-blur-md border border-[#E2E6DE] px-2.5 sm:px-3.5 py-1.5 shadow-[0_14px_38px_rgba(20,30,15,0.12)]"
       >
-        {/* Left: OHRA Logo (mobile) / Back to Top + Quick Messengers (tablet & desktop) */}
+        {/* Left: OHRA Logo + Quick Messengers (lg+) */}
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <button
             type="button"
             onClick={scrollToTop}
             aria-label="Back to top"
             tabIndex={visible ? 0 : -1}
-            className="md:hidden inline-flex items-center justify-center rounded-full bg-[#133522] hover:bg-[#0D2719] px-3 py-1.5 transition-colors cursor-pointer shrink-0"
+            className="inline-flex items-center justify-center rounded-full bg-[#133522] hover:bg-[#0D2719] px-3 sm:px-3.5 py-1.5 transition-colors cursor-pointer shrink-0"
           >
             <Image
               src="/logos/PNG.png"
               alt="OHRA"
               width={737}
               height={270}
-              className="w-[72px] sm:w-[82px] h-auto object-contain select-none"
+              className="w-[72px] sm:w-[82px] lg:w-[92px] h-auto object-contain select-none"
             />
-          </button>
-
-          <button
-            type="button"
-            onClick={scrollToTop}
-            aria-label="Back to top"
-            tabIndex={visible ? 0 : -1}
-            className="hidden md:flex w-9 h-9 rounded-full bg-[#D1ECC2] hover:bg-[#C2E5AF] text-[#133522] items-center justify-center transition-colors cursor-pointer"
-          >
-            <svg
-              viewBox="0 0 24 24"
-              className="w-4 h-4"
-              fill="currentColor"
-              aria-hidden="true"
-            >
-              <path d="M12 3a9 9 0 1 0 8.05 13.03 5.9 5.9 0 0 1-8.14-8.14A9 9 0 0 0 12 3Z" />
-              <circle cx="16.5" cy="14.2" r="2.7" />
-            </svg>
           </button>
 
           <a
@@ -122,7 +104,7 @@ export default function FloatingNavbar() {
             rel="noopener noreferrer"
             aria-label="Contact us on WhatsApp"
             tabIndex={visible ? 0 : -1}
-            className="hidden md:flex w-8 h-8 rounded-full bg-[#F3F6F0] hover:bg-[#E5ECE0] text-[#133522] items-center justify-center transition-colors"
+            className="hidden lg:flex w-8 h-8 rounded-full bg-[#F3F6F0] hover:bg-[#E5ECE0] text-[#133522] items-center justify-center transition-colors shrink-0"
           >
             <WhatsAppIcon />
           </a>
@@ -132,7 +114,7 @@ export default function FloatingNavbar() {
             rel="noopener noreferrer"
             aria-label="Email OHRA"
             tabIndex={visible ? 0 : -1}
-            className="hidden md:flex w-8 h-8 rounded-full bg-[#F3F6F0] hover:bg-[#E5ECE0] text-[#133522] items-center justify-center transition-colors"
+            className="hidden lg:flex w-8 h-8 rounded-full bg-[#F3F6F0] hover:bg-[#E5ECE0] text-[#133522] items-center justify-center transition-colors shrink-0"
           >
             <TelegramIcon />
           </a>
@@ -173,7 +155,7 @@ export default function FloatingNavbar() {
           id="floating-section-links"
           className={`${
             mobileMenuOpen ? "flex" : "hidden"
-          } absolute inset-x-0 top-[calc(100%+0.5rem)] flex-col gap-1 rounded-[22px] border border-[#E2E6DE] bg-white p-2 shadow-[0_14px_38px_rgba(20,30,15,0.12)] md:static md:flex md:flex-row md:items-center md:gap-3 md:rounded-none md:border-0 md:bg-transparent md:p-0 md:shadow-none lg:gap-5`}
+          } absolute inset-x-0 top-[calc(100%+0.5rem)] flex-col gap-1 rounded-[22px] border border-[#E2E6DE] bg-white p-2 shadow-[0_14px_38px_rgba(20,30,15,0.12)] md:static md:flex md:min-w-0 md:flex-row md:items-center md:gap-1 md:rounded-none md:border-0 md:bg-transparent md:p-0 md:shadow-none lg:gap-2 xl:gap-4`}
         >
           {NAV_LINKS.map((link) => {
             const isActive = activeId === link.id;
@@ -184,7 +166,7 @@ export default function FloatingNavbar() {
                 aria-current={isActive ? "location" : undefined}
                 tabIndex={visible ? 0 : -1}
                 onClick={() => setMobileMenuOpen(false)}
-                className={`font-display text-[13px] md:text-[12.5px] font-bold tracking-[0.04em] uppercase whitespace-nowrap rounded-[16px] md:rounded-full px-4 md:px-3.5 py-3 md:py-1.5 transition-colors ${
+                className={`font-display text-[13px] md:text-[11.5px] lg:text-[12.5px] font-bold tracking-[0.04em] uppercase whitespace-nowrap rounded-[16px] md:rounded-full px-4 md:px-2.5 lg:px-3.5 py-3 md:py-1.5 transition-colors ${
                   isActive
                     ? "bg-[#E6F4DD] text-[#133522]"
                     : "text-[#133522] hover:text-[#1E5436] max-md:hover:bg-[#EDF7E7]"
@@ -201,12 +183,12 @@ export default function FloatingNavbar() {
           href="tel:+918590128185"
           tabIndex={visible ? 0 : -1}
           aria-label="Call +91 8590128185"
-          className="ml-auto inline-flex items-center gap-2 rounded-full bg-[#133522] hover:bg-[#0D2719] p-1.5 md:ml-0 md:pr-4 text-white transition-colors shrink-0"
+          className="ml-auto inline-flex items-center gap-2 rounded-full bg-[#133522] hover:bg-[#0D2719] p-1.5 md:ml-0 md:pr-3.5 lg:pr-4 text-white transition-colors shrink-0"
         >
           <span className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-white text-[#133522] flex items-center justify-center shrink-0">
             <PhoneIcon />
           </span>
-          <span className="hidden md:inline font-display text-[12.5px] font-bold tracking-[-0.01em] tabular-nums whitespace-nowrap">
+          <span className="hidden md:inline font-display text-[11.5px] lg:text-[12.5px] font-bold tracking-[-0.01em] tabular-nums whitespace-nowrap">
             +91 8590128185
           </span>
         </a>

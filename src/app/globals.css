@@ -89,6 +89,30 @@ body {
   .property-photo-track:hover {
     animation-play-state: paused;
   }
+
+  .client-reviews-track {
+    animation: hero-ticker 44s linear infinite;
+  }
+
+  .client-reviews-track-reverse {
+    animation: hero-ticker-reverse 48s linear infinite;
+  }
+
+  .client-reviews-track[data-paused="true"],
+  .client-reviews-track:hover,
+  .client-reviews-track-reverse[data-paused="true"],
+  .client-reviews-track-reverse:hover {
+    animation-play-state: paused;
+  }
+
+  @keyframes hero-ticker-reverse {
+    from {
+      transform: translateX(-50%);
+    }
+    to {
+      transform: translateX(0%);
+    }
+  }
 }
 
 /* Sketches occupy section gutters and photo corners. */
@@ -250,3 +274,14 @@ body {
   .ohra-approach ol { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 12px; margin-top: 19px; }
   .ohra-approach li:nth-child(2) .approach-trail { display: none; }
 }
+
+.hero-flower, .hero-leaves {
+  position: absolute;
+  bottom: 0;
+  color: #e3c17a;
+  stroke-width: 1.35;
+  pointer-events: none;
+}
+.hero-flower { left: -.5%; width: clamp(72px, 11vw, 165px); }
+.hero-leaves { right: -.6%; width: clamp(92px, 15vw, 215px); }
+.hero-sketch .hero-hills { left: max(10%, 75px); }

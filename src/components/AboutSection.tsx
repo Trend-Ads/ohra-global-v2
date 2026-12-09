@@ -54,13 +54,17 @@ export default function AboutSection() {
             About OHRA
           </span>
 
-          <h2 className="mt-5 sm:mt-6 font-serif-editorial font-normal italic text-[clamp(30px,3.4vw,52px)] leading-[1.08] tracking-[-0.01em] text-[#133522]">
+          <div className="mt-5 sm:mt-6 flex w-full items-center justify-between gap-3">
+          <h2 className="font-serif-editorial font-normal italic text-[clamp(30px,3.4vw,52px)] leading-[1.08] tracking-[-0.01em] text-[#133522]">
             Beautiful Places.
             <br />
             Thoughtfully
             <br />
             Managed.
           </h2>
+            <Image src="/doodles/about-palm-canoe.svg" alt="" width={130} height={268}
+              className="mr-[4%] h-[clamp(126px,13.8vw,196px)] w-auto shrink-0" />
+          </div>
 
           <p className="mt-4 sm:mt-5 max-w-[540px] font-montserrat font-normal tracking-[0.02em] text-[14px] sm:text-[15.5px] leading-[1.58] text-[#404741]">
             <span className="text-[#1E5436]">

@@ -5,6 +5,7 @@ import { useState } from "react";
 import { ArrowUpRightIcon } from "./Icons";
 
 interface ServiceItem {
+  doodle: string;
   included: string[];
   title: string;
   highlight: string;
@@ -14,6 +15,7 @@ interface ServiceItem {
 
 const SERVICES: Record<string, ServiceItem> = {
   residential: {
+    doodle: "M4 14 20 3l17 11M8 12v9h25v-9m-18 9v-7h8v7m17 0q1-8 8-10-1 6-8 7",
     title: "Residential Property Management",
     highlight: "Your Property.",
     rest: "Our Responsibility.",
@@ -30,6 +32,7 @@ const SERVICES: Record<string, ServiceItem> = {
     ],
   },
   nri: {
+    doodle: "M3 19q9-9 18-3t13-4 M39 17Q24 3 37 3q13 0 2 14ZM37 7a2 2 0 1 0 4 0 2 2 0 1 0-4 0",
     title: "NRI Property Care",
     highlight: "Miles Away.",
     rest: "Never Out of Reach.",
@@ -46,6 +49,7 @@ const SERVICES: Record<string, ServiceItem> = {
     ],
   },
   hospitality: {
+    doodle: "M6 17q1-11 17-11t17 11ZM3 20h41M22 5V2m20 4 3-3m0 8 5-1",
     title: "Boutique Hospitality Management",
     highlight: "Extraordinary Places.",
     rest: "Exceptional Hospitality.",
@@ -62,6 +66,7 @@ const SERVICES: Record<string, ServiceItem> = {
     ],
   },
   commercial: {
+    doodle: "M3 21h46M8 21V8l13-4v17m0-11 17 2v9M12 10l5-1m-5 5 5-1m9 1h7m-7 4h7",
     title: "Commercial Property Management",
     highlight: "Well-Managed Spaces.",
     rest: "Better Business.",
@@ -78,6 +83,7 @@ const SERVICES: Record<string, ServiceItem> = {
     ],
   },
   potential: {
+    doodle: "M10 8a6 6 0 1 0 6 8l17-8-2-4-4 2 1 2-3 1-2-2-8 4a6 6 0 0 0-5-3ZM38 4l3-2m-1 8h5",
     title: "Unlocking Potential",
     highlight: "See Beyond What a Property Is.",
     rest: "Imagine What It Could Become.",
@@ -113,10 +119,24 @@ function ServiceCard({
       </h3>
 
       <div className="mt-7 sm:mt-8 flex items-end justify-between gap-3">
-        <p className="text-[12.5px] sm:text-[13.5px] leading-[1.36] text-[#353C36]">
-          <span className="text-[#1E5436] font-medium">{item.highlight}</span>{" "}
-          {item.rest}
-        </p>
+        <div className="min-w-0">
+          <p className="text-[12.5px] sm:text-[13.5px] leading-[1.36] text-[#353C36]">
+            <span className="text-[#1E5436] font-medium">{item.highlight}</span>{" "}
+            {item.rest}
+          </p>
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 52 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.55"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="pointer-events-none mt-2 h-auto w-20 text-[#536744] sm:w-24"
+          >
+            <path d={item.doodle} />
+          </svg>
+        </div>
 
         <span className="w-10 h-10 rounded-full bg-[#133522] group-hover:bg-[#0D2719] text-white flex items-center justify-center shrink-0 transition-transform group-hover:scale-105">
           <ArrowUpRightIcon />

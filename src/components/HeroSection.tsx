@@ -292,6 +292,18 @@ export default function HeroSection() {
               </p>
             </div>
           </div>
+
+        </div>
+
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-[24] overflow-hidden rounded-[22px] sm:rounded-[28px] lg:rounded-[34px]">
+          <svg className="hero-flower" aria-hidden="true" viewBox="0 0 83 145" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M3 144q17-35 28-69M8 133q3-24 20-30-2 17-20 30Zm1-2 15-23M18 105Q5 101 3 86q13 4 15 19ZM25 90Q18 47 10 29m3 10Q2 33 4 19q11 7 9 20Zm3 8q2-16 18-19-6 14-18 19Z" />
+            {[0, 72, 144, 216, 288].map(angle => <path key={angle} transform={`rotate(${angle} 33 76)`} d="M33 76Q11 66 15 54q2-5 7-3 2-7 9-6 12 1 2 31Zm0-2q-2-17-8-22m7 20q-6-14-12-16" />)}
+            <path d="M33 76q12-12 17-31m-4 5 7 2m-5-7 7 2" />
+          </svg>
+          <svg className="hero-leaves" aria-hidden="true" viewBox="0 0 95 105" stroke="currentColor" fill="none" strokeLinecap="round">
+            <path d="M94 102Q72 64 41 28M74 72Q42 53 18 66q29 14 56 6Zm-4-2-44-3M61 52Q34 51 7 30q35-3 54 22Zm-3-2L17 34M47 35Q24 19 24 2q22 7 23 33Zm-3-5L28 8M67 59q-3-29 11-43 7 24-11 43Zm2-7 8-29M84 84q-1-25 10-39 4 25-10 39Z" />
+          </svg>
         </div>
 
         {/* Floating villa */}
@@ -306,6 +318,8 @@ export default function HeroSection() {
           />
         </div>
       </div>
+
+
 
       {/* Bottom Promo Banner Pill */}
       <div className="relative shrink-0 rounded-[20px] sm:rounded-full overflow-hidden min-h-[54px] sm:min-h-[68px] lg:min-h-[clamp(68px,9vh,94px)] px-4 sm:px-8 lg:px-12 py-2.5 sm:py-3.5 flex items-center shadow-[0_12px_32px_rgba(25,38,16,0.12)]">
