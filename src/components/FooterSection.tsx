@@ -2,20 +2,14 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { ChevronRightIcon } from "./Icons";
+import { WhatsAppIcon } from "./Icons";
+import { NAV_LINKS } from "./navigation";
 
-function LeafBubbleIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      className="w-[16px] h-[16px]"
-      fill="currentColor"
-      aria-hidden="true"
-    >
-      <path d="M17.5 6.5c-4.5 0-8.2 2.5-9.8 6.3-.9 2.1-.6 4.4.6 5.9 1.6.9 4 .8 6-.4 3.4-2.1 5.2-6 5.2-10.3 0-.8-.7-1.5-2-1.5Z" />
-    </svg>
-  );
-}
+const socialProfiles = [
+  { label: "Instagram", url: process.env.NEXT_PUBLIC_OHRA_INSTAGRAM_URL, drawing: "M4 4h16v16H4ZM15 12a3 3 0 1 0-6 0 3 3 0 1 0 6 0Zm2-5h.01" },
+  { label: "LinkedIn", url: process.env.NEXT_PUBLIC_OHRA_LINKEDIN_URL, drawing: "M4 4h16v16H4Zm4 7v6m0-9h.01m4 9v-6m0 2c1-3 5-3 5 0v4" },
+  { label: "YouTube", url: process.env.NEXT_PUBLIC_OHRA_YOUTUBE_URL, drawing: "M3 6h18v12H3Zm7 3 5 3-5 3Z" },
+];
 
 const PROCESS_STEPS = [
   {
@@ -71,74 +65,68 @@ export default function FooterSection() {
           </ol>
         </section>
 
-        {/* Bottom Dark Green Foliage CTA Banner */}
-        <div data-scroll-reveal className="mt-6 sm:mt-8 relative rounded-[20px] sm:rounded-[24px] overflow-hidden bg-[#133522] min-h-[146px] sm:min-h-[164px] flex flex-col lg:flex-row lg:items-center justify-between gap-6 px-6 sm:px-10 lg:px-12 py-7 sm:py-8 shadow-[0_18px_45px_rgba(16,38,18,0.16)]">
-          {/* Left Lush Green Leaves Fade */}
-          <div className="pointer-events-none select-none absolute inset-y-0 left-0 w-full sm:w-[65%] lg:w-[42%]">
-            <Image
-              src="/images/footer-leaves.jpg"
-              alt=""
-              fill
-              sizes="(max-width: 1024px) 100vw, 42vw"
-              className="object-cover object-left opacity-85"
-            />
-            <div
-              className="absolute inset-0"
-              style={{
-                background:
-                  "linear-gradient(90deg, rgba(19, 53, 34, 0.1) 0%, rgba(19, 53, 34, 0.55) 62%, #133522 100%)",
-              }}
-            />
-          </div>
-
-          {/* Decorative Fine White Leaf Line-Art (Bottom Left) */}
-          <svg
-            viewBox="0 0 220 140"
-            className="pointer-events-none select-none hidden sm:block absolute left-0 bottom-0 w-[180px] h-[120px] text-white/45"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.2"
-            aria-hidden="true"
-          >
-            <path d="M-8 128 C 20 84, 58 64, 96 62 C 88 98, 52 126, -8 128 Z" />
-            <path d="M-4 126 C 30 102, 58 84, 94 64" />
-            <path d="M18 142 C 52 108, 96 98, 134 102 C 118 134, 76 146, 18 142 Z" />
-            <path d="M26 140 C 62 124, 98 112, 130 103" />
-          </svg>
-
-          {/* Center-Right Message */}
-          <div className="relative z-10 flex items-start gap-3.5 max-w-[490px] lg:ml-[28%]">
-            <span className="w-7 h-7 rounded-full rounded-bl-xs bg-white text-[#133522] flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
-              <LeafBubbleIcon />
-            </span>
-
+        <div data-scroll-reveal className="mt-6 overflow-hidden rounded-[20px] bg-[#0c291d] text-[#f7efd9] shadow-[0_18px_45px_rgba(16,38,18,0.16)] sm:mt-8 sm:rounded-[24px]">
+          <div className="grid grid-cols-[.7fr_1fr] items-center gap-3 p-4 sm:grid-cols-[23%_minmax(0,29%)] sm:gap-6 sm:p-6">
+            <Image src="/doodles/footer-gold-tree.png" alt="" width={640} height={486} className="h-auto w-full self-end" />
             <div>
-              <h3 className="font-display font-semibold text-[18px] sm:text-[21px] leading-[1.2] text-white">
-                Your Property&apos;s Next
-                <br />
-                Chapter Begins Here.
-              </h3>
-              <p className="mt-2 text-[12.5px] sm:text-[13.5px] leading-[1.42] text-white/82">
-                Kochi, Kerala, India · +91 8590128185 · admin@ohraglobal.com
-              </p>
+              <h2 className="font-serif-editorial text-[clamp(25px,3vw,52px)] leading-none text-[#e4c579]">The People<br />Behind OHRA</h2>
+              <div aria-hidden="true" className="my-3 h-px w-12 bg-[#d6ba76]" />
+              <p className="max-w-[29ch] text-xs leading-relaxed sm:text-sm">A passionate team of hospitality, real estate and experience professionals curating exceptional spaces and outcomes.</p>
             </div>
+
           </div>
 
-          {/* Right Lime Pill CTA */}
-          <div className="relative z-10 shrink-0">
-            <button
-              type="button"
-              onClick={() => {
-                setSubmitted(false);
-                setQuoteOpen(true);
-              }}
-              className="group inline-flex items-center gap-3.5 rounded-full bg-[#C8EF94] hover:bg-[#BAE67E] transition-colors pl-6 pr-2 py-2 text-[#133522] text-[13.5px] sm:text-[14px] font-medium shadow-md cursor-pointer"
-            >
-              <span className="whitespace-nowrap">Get in Touch</span>
-              <span className="w-7 h-7 rounded-full bg-[#133522] text-white flex items-center justify-center transition-transform group-hover:translate-x-0.5 shrink-0">
-                <ChevronRightIcon />
-              </span>
+          <div className="relative grid grid-cols-2 gap-x-5 gap-y-6 border-t border-[#d6ba76]/65 px-6 py-6 sm:px-10 lg:grid-cols-[23%_19%_21%_1fr] lg:gap-x-0 lg:px-12">
+          <Image src="/doodles/footer-gold-backwaters.png" alt="" width={640} height={375} className="pointer-events-none absolute bottom-0 right-0 h-auto w-28 opacity-70 sm:w-44 lg:w-52" />
+
+          <div className="relative">
+            <Image src="/logos/PNG.png" alt="OHRA" width={737} height={270} className="h-auto w-full max-w-[190px]" />
+          </div>
+
+          <div className="relative space-y-1.5 text-[13px] lg:border-l lg:border-[#d6ba76]/35 lg:pl-5">
+            <h3 className="font-serif-editorial text-lg text-[#e4c579]">Get in Touch</h3>
+            <a className="block hover:underline" href="tel:+918590128185">+91 85901 28185</a>
+            <a className="block break-words hover:underline" href="mailto:admin@ohraglobal.com">admin@ohraglobal.com</a>
+            <p>Kochi, Kerala, India</p>
+          </div>
+
+          <nav aria-label="Footer links" className="relative text-[13px] lg:border-l lg:border-[#d6ba76]/35 lg:pl-5">
+            <h3 className="font-serif-editorial text-lg text-[#e4c579]">Quick Links</h3>
+            <ul className="mt-1.5 grid max-w-[230px] grid-cols-2 gap-x-3 gap-y-1.5">
+              {NAV_LINKS.map(({ id, label }) => (
+                <li key={id}><a className="hover:underline" href={`#${id}`}>{label}</a></li>
+              ))}
+              <li><a className="hover:underline" href="#contact">Contact</a></li>
+            </ul>
+          </nav>
+
+          <div className="relative text-[13px] lg:border-l lg:border-[#d6ba76]/35 lg:pl-5">
+            <h3 className="font-serif-editorial text-lg text-[#e4c579]">Follow Us</h3>
+            <div className="mt-1 flex flex-wrap gap-1 text-[#e4c579]">
+              {socialProfiles.map(({ label, url, drawing }) => {
+                const icon = (
+                  <svg viewBox="0 0 24 24" aria-hidden="true" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d={drawing} /></svg>
+                );
+                return url ? (
+                  <a key={label} href={url} aria-label={label} className="grid size-8 place-items-center rounded hover:bg-white/10">{icon}</a>
+                ) : (
+                  <span key={label} role="img" aria-label={label} className="grid size-8 place-items-center">{icon}</span>
+                );
+              })}
+              <a href="https://wa.me/918590128185" aria-label="WhatsApp" className="grid size-8 place-items-center rounded hover:bg-white/10">
+                <WhatsAppIcon className="size-5" />
+              </a>
+              <a href="/" aria-label="OHRA homepage" className="grid size-8 place-items-center rounded hover:bg-white/10">
+                <svg viewBox="0 0 24 24" aria-hidden="true" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.7"><circle cx="12" cy="12" r="8" /><ellipse cx="12" cy="12" rx="3.5" ry="8" /><path d="M4 12h16" /></svg>
+              </a>
+            </div>
+            <button type="button" className="mt-1 block cursor-pointer underline underline-offset-4" onClick={() => {
+              setSubmitted(false);
+              setQuoteOpen(true);
+            }}>
+              Get in Touch
             </button>
+          </div>
           </div>
         </div>
       </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
 import { whatsappEnquiry } from "./enquiry";
 import {
   ChevronRightIcon,
@@ -54,7 +55,30 @@ function PinIcon() {
 }
 
 export default function ContactSection() {
+  const [selectedType, setSelectedType] = useState(PROPERTY_TYPES[0]);
+  const [dropdownOpen, setDropdownOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
 
+  useEffect(() => {
+    if (!dropdownOpen) return;
+    const handleOutside = (event: PointerEvent) => {
+      if (
+        event.target instanceof Node &&
+        !dropdownRef.current?.contains(event.target)
+      ) {
+        setDropdownOpen(false);
+      }
+    };
+    const handleKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setDropdownOpen(false);
+    };
+    window.addEventListener("pointerdown", handleOutside);
+    window.addEventListener("keydown", handleKey);
+    return () => {
+      window.removeEventListener("pointerdown", handleOutside);
+      window.removeEventListener("keydown", handleKey);
+    };
+  }, [dropdownOpen]);
 
   return (
     <section
@@ -83,7 +107,10 @@ export default function ContactSection() {
 
         <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 xl:gap-14 items-center">
           {/* Left Column: Editorial Heading + Direct Channels */}
-          <div data-scroll-reveal className="lg:col-span-5 flex flex-col items-start">
+          <div
+            data-scroll-reveal
+            className="lg:col-span-5 flex flex-col items-start"
+          >
             <span className="inline-flex items-center gap-2 rounded-full bg-white/14 backdrop-blur-md border border-white/20 px-5 py-2 text-[12px] sm:text-[13px] font-medium text-white/95">
               <span className="w-2 h-2 rounded-full bg-[#70D778]" />
               <span>Contact OHRA</span>
@@ -184,128 +211,208 @@ export default function ContactSection() {
               Tell Us About Your Property
             </h3>
             <p className="mt-1.5 font-montserrat font-normal tracking-[0.02em] text-[13px] sm:text-[14px] leading-[1.5] text-[#5B635C]">
-              Share your details, then review and send your enquiry in WhatsApp.
+              Share any details optionally, or go straight to WhatsApp to start
+              chatting.
             </p>
 
-              <form
-                className="mt-5 space-y-4"
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  const fields = new FormData(e.currentTarget);
-                  const message = [
-                    `Hello OHRA, I am interested in ${fields.get("type")}.`,
-                    String(fields.get("message")),
-                    `Name: ${fields.get("name")}`,
-                    `Phone: ${fields.get("phone")}`,
-                    `Email: ${fields.get("email")}`,
-                  ].join("\n");
-                  window.location.assign(whatsappEnquiry(message));
-                }}
-              >
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                  <div>
-                    <label
-                      htmlFor="contact-name"
-                      className="block text-[12.5px] font-medium text-[#3B423C] mb-1.5"
-                    >
-                      Full Name
-                    </label>
-                    <input
-                      name="name" id="contact-name"
-                      type="text"
-                      required
-                      placeholder="Your name"
-                      className="w-full rounded-[14px] border border-[#DCE1DB] bg-[#FAFBF9] px-3.5 py-2.5 text-[14px] text-[#133522] outline-none focus:border-[#133522] focus:bg-white transition-colors"
-                    />
-                  </div>
-                  <div>
-                    <label
-                      htmlFor="contact-phone"
-                      className="block text-[12.5px] font-medium text-[#3B423C] mb-1.5"
-                    >
-                      Phone / WhatsApp
-                    </label>
-                    <input
-                      name="phone" id="contact-phone"
-                      type="tel"
-                      required
-                      placeholder="+91 8590128185"
-                      className="w-full rounded-[14px] border border-[#DCE1DB] bg-[#FAFBF9] px-3.5 py-2.5 text-[14px] text-[#133522] outline-none focus:border-[#133522] focus:bg-white transition-colors"
-                    />
-                  </div>
-                </div>
+            <form
+              noValidate
+              className="mt-5 space-y-4"
+              onSubmit={(e) => {
+                e.preventDefault();
+                const fields = new FormData(e.currentTarget);
+                const name = String(fields.get("name") || "").trim();
+                const phone = String(fields.get("phone") || "").trim();
+                const email = String(fields.get("email") || "").trim();
+                const messageText = String(fields.get("message") || "").trim();
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                  <div>
-                    <label
-                      htmlFor="contact-email"
-                      className="block text-[12.5px] font-medium text-[#3B423C] mb-1.5"
-                    >
-                      Email Address
-                    </label>
-                    <input
-                      name="email" id="contact-email"
-                      type="email"
-                      required
-                      placeholder="you@example.com"
-                      className="w-full rounded-[14px] border border-[#DCE1DB] bg-[#FAFBF9] px-3.5 py-2.5 text-[14px] text-[#133522] outline-none focus:border-[#133522] focus:bg-white transition-colors"
-                    />
-                  </div>
-                  <div>
-                    <label
-                      htmlFor="contact-type"
-                      className="block text-[12.5px] font-medium text-[#3B423C] mb-1.5"
-                    >
-                      Service Interest
-                    </label>
-                    <select
-                      name="type" id="contact-type"
-                      defaultValue={PROPERTY_TYPES[0]}
-                      className="w-full rounded-[14px] border border-[#DCE1DB] bg-[#FAFBF9] px-3.5 py-2.5 text-[14px] text-[#133522] outline-none focus:border-[#133522] focus:bg-white transition-colors"
-                    >
-                      {PROPERTY_TYPES.map((type) => (
-                        <option key={type} value={type}>
-                          {type}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                </div>
+                const lines = [`Hello OHRA, I am interested in ${selectedType}.`];
+                if (messageText) lines.push(messageText);
+                if (name) lines.push(`Name: ${name}`);
+                if (phone) lines.push(`Phone: ${phone}`);
+                if (email) lines.push(`Email: ${email}`);
 
+                window.location.assign(whatsappEnquiry(lines.join("\n")));
+              }}
+            >
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <div>
                   <label
-                    htmlFor="contact-message"
+                    htmlFor="contact-name"
                     className="block text-[12.5px] font-medium text-[#3B423C] mb-1.5"
                   >
-                    Message
+                    Full Name
                   </label>
-                  <textarea
-                    name="message" id="contact-message"
-                    rows={3}
-                    required
-                    placeholder="Share property location, size, or how we can help..."
-                    className="w-full rounded-[14px] border border-[#DCE1DB] bg-[#FAFBF9] px-3.5 py-2.5 text-[14px] text-[#133522] outline-none focus:border-[#133522] focus:bg-white transition-colors resize-none"
+                  <input
+                    name="name"
+                    id="contact-name"
+                    type="text"
+                    placeholder="Your name (optional)"
+                    className="w-full rounded-[14px] border border-[#DCE1DB] bg-[#FAFBF9] px-3.5 py-2.5 text-[14px] text-[#133522] outline-none focus:border-[#133522] focus:bg-white transition-colors"
+                  />
+                </div>
+                <div>
+                  <label
+                    htmlFor="contact-phone"
+                    className="block text-[12.5px] font-medium text-[#3B423C] mb-1.5"
+                  >
+                    Phone / WhatsApp
+                  </label>
+                  <input
+                    name="phone"
+                    id="contact-phone"
+                    type="tel"
+                    placeholder="+91 8590128185 (optional)"
+                    className="w-full rounded-[14px] border border-[#DCE1DB] bg-[#FAFBF9] px-3.5 py-2.5 text-[14px] text-[#133522] outline-none focus:border-[#133522] focus:bg-white transition-colors"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label
+                    htmlFor="contact-email"
+                    className="block text-[12.5px] font-medium text-[#3B423C] mb-1.5"
+                  >
+                    Email Address
+                  </label>
+                  <input
+                    name="email"
+                    id="contact-email"
+                    type="email"
+                    placeholder="you@example.com (optional)"
+                    className="w-full rounded-[14px] border border-[#DCE1DB] bg-[#FAFBF9] px-3.5 py-2.5 text-[14px] text-[#133522] outline-none focus:border-[#133522] focus:bg-white transition-colors"
                   />
                 </div>
 
-                <div className="pt-1 flex flex-wrap items-center justify-between gap-4">
-                  <span className="text-[12px] text-[#6D766E]">
-                    Own with confidence. Partner with purpose.
-                  </span>
-
-                  <button
-                    type="submit"
-                    className="group inline-flex items-center gap-4 rounded-full bg-[#133522] hover:bg-[#0D2719] transition-colors pl-6 pr-2 py-2 text-white shadow-[0_12px_28px_rgba(12,50,20,0.24)] cursor-pointer"
+                {/* Custom Refined Service Interest Dropdown */}
+                <div ref={dropdownRef} className="relative">
+                  <span
+                    id="contact-type-label"
+                    className="block text-[12.5px] font-medium text-[#3B423C] mb-1.5"
                   >
-                    <span className="text-[14px] sm:text-[15px] font-medium tracking-[-0.01em] whitespace-nowrap">
-                      Continue to WhatsApp
+                    Service Interest
+                  </span>
+                  <input type="hidden" name="type" value={selectedType} />
+                  <button
+                    type="button"
+                    id="contact-type"
+                    aria-labelledby="contact-type-label contact-type"
+                    aria-haspopup="listbox"
+                    aria-expanded={dropdownOpen}
+                    onClick={() => setDropdownOpen((open) => !open)}
+                    className={`w-full rounded-[14px] border px-3.5 py-2.5 text-left text-[14px] flex items-center justify-between gap-2 transition-all cursor-pointer ${
+                      dropdownOpen
+                        ? "border-[#133522] bg-white shadow-[0_6px_18px_rgba(19,53,34,0.08)]"
+                        : "border-[#DCE1DB] bg-[#FAFBF9] hover:border-[#133522]/45 hover:bg-white"
+                    }`}
+                  >
+                    <span className="flex items-center gap-2.5 min-w-0">
+                      <span className="w-2 h-2 rounded-full bg-[#1E5436] shrink-0" />
+                      <span className="font-medium text-[#133522] truncate">
+                        {selectedType}
+                      </span>
                     </span>
-                    <span className="w-9 h-9 rounded-full bg-white text-[#133522] flex items-center justify-center transition-transform group-hover:translate-x-0.5 shrink-0">
-                      <ChevronRightIcon />
+                    <span
+                      className={`w-6 h-6 rounded-full bg-[#EDF7E7] text-[#133522] flex items-center justify-center shrink-0 transition-transform duration-200 ${
+                        dropdownOpen ? "rotate-180" : "rotate-0"
+                      }`}
+                    >
+                      <svg
+                        viewBox="0 0 24 24"
+                        className="w-3.5 h-3.5"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2.4"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="m6 9 6 6 6-6" />
+                      </svg>
                     </span>
                   </button>
+
+                  {dropdownOpen && (
+                    <ul
+                      role="listbox"
+                      aria-labelledby="contact-type-label"
+                      className="absolute left-0 right-0 top-[calc(100%+6px)] z-30 max-h-[230px] overflow-y-auto rounded-[18px] border border-[#DCE3DA] bg-white p-1.5 shadow-[0_18px_42px_rgba(19,53,34,0.18)] space-y-0.5"
+                    >
+                      {PROPERTY_TYPES.map((type) => {
+                        const isSelected = selectedType === type;
+                        return (
+                          <li key={type} role="option" aria-selected={isSelected}>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setSelectedType(type);
+                                setDropdownOpen(false);
+                              }}
+                              className={`w-full rounded-[12px] px-3 py-2 text-left text-[13.5px] flex items-center justify-between gap-2 transition-colors cursor-pointer ${
+                                isSelected
+                                  ? "bg-[#E6F2EA] text-[#133522] font-semibold"
+                                  : "text-[#3B423C] hover:bg-[#F4F7F2] hover:text-[#133522]"
+                              }`}
+                            >
+                              <span>{type}</span>
+                              {isSelected && (
+                                <svg
+                                  viewBox="0 0 24 24"
+                                  className="w-4 h-4 text-[#133522] shrink-0"
+                                  fill="none"
+                                  stroke="currentColor"
+                                  strokeWidth="2.4"
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                  aria-hidden="true"
+                                >
+                                  <path d="m5 12 5 5L20 7" />
+                                </svg>
+                              )}
+                            </button>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  )}
                 </div>
-              </form>
+              </div>
+
+              <div>
+                <label
+                  htmlFor="contact-message"
+                  className="block text-[12.5px] font-medium text-[#3B423C] mb-1.5"
+                >
+                  Message
+                </label>
+                <textarea
+                  name="message"
+                  id="contact-message"
+                  rows={3}
+                  placeholder="Share property location, size, or how we can help (optional)..."
+                  className="w-full rounded-[14px] border border-[#DCE1DB] bg-[#FAFBF9] px-3.5 py-2.5 text-[14px] text-[#133522] outline-none focus:border-[#133522] focus:bg-white transition-colors resize-none"
+                />
+              </div>
+
+              <div className="pt-1 flex flex-wrap items-center justify-between gap-4">
+                <span className="text-[12px] text-[#6D766E]">
+                  Own with confidence. Partner with purpose.
+                </span>
+
+                <button
+                  type="submit"
+                  className="group inline-flex items-center gap-4 rounded-full bg-[#133522] hover:bg-[#0D2719] transition-colors pl-6 pr-2 py-2 text-white shadow-[0_12px_28px_rgba(12,50,20,0.24)] cursor-pointer"
+                >
+                  <span className="text-[14px] sm:text-[15px] font-medium tracking-[-0.01em] whitespace-nowrap">
+                    Continue to WhatsApp
+                  </span>
+                  <span className="w-9 h-9 rounded-full bg-white text-[#133522] flex items-center justify-center transition-transform group-hover:translate-x-0.5 shrink-0">
+                    <ChevronRightIcon />
+                  </span>
+                </button>
+              </div>
+            </form>
           </div>
         </div>
       </div>
