@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
 import { WhatsAppIcon } from "./Icons";
 import { NAV_LINKS } from "./navigation";
@@ -39,7 +40,7 @@ export default function FooterSection() {
   const [submitted, setSubmitted] = useState(false);
 
   return (
-    <footer className="w-full bg-white px-3 sm:px-5 lg:px-6 pt-12 sm:pt-16 lg:pt-20 pb-6 sm:pb-8 lg:pb-10">
+    <footer className="w-full px-3 sm:px-5 lg:px-6 pt-12 sm:pt-16 lg:pt-20 pb-6 sm:pb-8 lg:pb-10">
       <div className="w-full">
         <section aria-labelledby="approach-heading" className="ohra-approach">
           <h2 id="approach-heading">Our Approach</h2>
@@ -116,9 +117,9 @@ export default function FooterSection() {
               <a href="https://wa.me/918590128185" aria-label="WhatsApp" className="grid size-8 place-items-center rounded hover:bg-white/10">
                 <WhatsAppIcon className="size-5" />
               </a>
-              <a href="/" aria-label="OHRA homepage" className="grid size-8 place-items-center rounded hover:bg-white/10">
+              <Link href="/" aria-label="OHRA homepage" className="grid size-8 place-items-center rounded hover:bg-white/10">
                 <svg viewBox="0 0 24 24" aria-hidden="true" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.7"><circle cx="12" cy="12" r="8" /><ellipse cx="12" cy="12" rx="3.5" ry="8" /><path d="M4 12h16" /></svg>
-              </a>
+              </Link>
             </div>
             <button type="button" className="mt-1 block cursor-pointer underline underline-offset-4" onClick={() => {
               setSubmitted(false);

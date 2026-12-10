@@ -32,7 +32,7 @@ const SERVICES: Record<string, ServiceItem> = {
     ],
   },
   nri: {
-    doodle: "M3 19q9-9 18-3t13-4 M39 17Q24 3 37 3q13 0 2 14ZM37 7a2 2 0 1 0 4 0 2 2 0 1 0-4 0",
+    doodle: "M3 17q6-5 13-3m-10 7q10 2 15-4m-1-8 8 1 8-5 3 2-7 6 1 6-3 1-4-5-6-3Zm18 4 5 4m-2-2 4-3 6 5m-8-1v5h6v-5",
     title: "NRI Property Care",
     highlight: "Miles Away.",
     rest: "Never Out of Reach.",
@@ -49,7 +49,7 @@ const SERVICES: Record<string, ServiceItem> = {
     ],
   },
   hospitality: {
-    doodle: "M6 17q1-11 17-11t17 11ZM3 20h41M22 5V2m20 4 3-3m0 8 5-1",
+    doodle: "M4 20h45m-39-1V9l12-6 13 6v10M8 10h29m-19 9v-6q4-5 8 0v6m-13-6h2m14 0h2m8 6q4-8 10-8m-7 7q1-6-2-8m4 6q4 0 6 2M3 9l3-3m-2 7H2",
     title: "Boutique Hospitality Management",
     highlight: "Extraordinary Places.",
     rest: "Exceptional Hospitality.",
@@ -83,7 +83,7 @@ const SERVICES: Record<string, ServiceItem> = {
     ],
   },
   potential: {
-    doodle: "M10 8a6 6 0 1 0 6 8l17-8-2-4-4 2 1 2-3 1-2-2-8 4a6 6 0 0 0-5-3ZM38 4l3-2m-1 8h5",
+    doodle: "M4 21h45m-34-1q3-7 12-13m-8 8Q9 16 8 8q8 0 11 7Zm5-5q-1-8 10-8-1 7-10 8Zm1 9q7-7 15-5-4 6-15 5Zm13-9 6-6m-4 0h4v4",
     title: "Unlocking Potential",
     highlight: "See Beyond What a Property Is.",
     rest: "Imagine What It Could Become.",
@@ -154,7 +154,7 @@ export default function ServicesSection() {
   return (
     <section
       id="services"
-      className="w-full bg-[#F6F6F2] px-3 sm:px-5 lg:px-6 pb-12 sm:pb-16 lg:pb-24"
+      className="w-full px-3 sm:px-5 lg:px-6 pb-12 sm:pb-16 lg:pb-24"
     >
       <div className="relative rounded-[24px] sm:rounded-[30px] lg:rounded-[34px] overflow-hidden bg-[#133522] p-5 sm:p-8 lg:p-10 xl:p-12 shadow-[0_24px_60px_rgba(20,30,15,0.12)]">
         {/* Blurred forest house background */}
@@ -176,8 +176,8 @@ export default function ServicesSection() {
         </div>
 
         {/* Top Header Row */}
-        <div data-scroll-reveal className="relative z-10 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 mb-6 sm:mb-8 lg:mb-10">
-          <span className="inline-flex items-center justify-center rounded-full bg-white/14 backdrop-blur-md border border-white/20 px-6 py-2.5 text-[12.5px] sm:text-[13.5px] font-medium text-white/95">
+        <div data-scroll-reveal className="relative z-10 flex flex-col md:flex-row items-center justify-center md:justify-between gap-3 md:gap-4 mb-6 sm:mb-8 lg:mb-10">
+          <span className="hidden md:inline-flex items-center justify-center rounded-full bg-white/14 backdrop-blur-md border border-white/20 px-6 py-2.5 text-[12.5px] sm:text-[13.5px] font-medium text-white/95">
             One Ecosystem.
           </span>
 
@@ -185,7 +185,7 @@ export default function ServicesSection() {
             Our Services
           </h2>
 
-          <span className="inline-flex items-center justify-center rounded-full bg-white/14 backdrop-blur-md border border-white/20 px-6 py-2.5 text-[12.5px] sm:text-[13.5px] font-medium text-white/95">
+          <span className="hidden md:inline-flex items-center justify-center rounded-full bg-white/14 backdrop-blur-md border border-white/20 px-6 py-2.5 text-[12.5px] sm:text-[13.5px] font-medium text-white/95">
             Multiple Possibilities.
           </span>
         </div>

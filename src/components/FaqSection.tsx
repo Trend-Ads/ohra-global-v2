@@ -55,7 +55,7 @@ export default function FaqSection() {
     <section
       id="faq"
       aria-labelledby="faq-heading"
-      className="w-full bg-[#F6F6F2] px-3 sm:px-5 lg:px-6 pt-8 sm:pt-12 lg:pt-16 pb-2 sm:pb-4"
+      className="w-full px-3 sm:px-5 lg:px-6 pt-8 sm:pt-12 lg:pt-16 pb-2 sm:pb-4"
     >
       <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
         {/* Left Intro Column */}

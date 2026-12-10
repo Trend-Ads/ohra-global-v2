@@ -42,7 +42,7 @@ export default function TeamSection() {
   };
 
   return (
-    <section id="team" aria-labelledby="team-title" className="relative overflow-hidden border-t border-[#E4E5DC] bg-[#F6F6F2] py-12 sm:py-16">
+    <section id="team" aria-labelledby="team-title" className="relative overflow-hidden border-t border-[#D6BFA3] py-12 sm:py-16">
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-10 mx-auto flex max-w-[610px] justify-between px-3 text-[#766143] sm:top-11 sm:px-7">
         <svg className="w-[clamp(49px,11vw,98px)] -rotate-8" viewBox="0 0 100 64" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <path d="M7 25q14 5 23-4L44 9q6-6 13 0l15 14q9 8 22 3-5 17-26 24-23 7-46-3Q11 41 7 25Z" />

@@ -84,7 +84,7 @@ export default function ContactSection() {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="w-full bg-[#F6F6F2] px-3 sm:px-5 lg:px-6 pt-8 sm:pt-12 lg:pt-14 pb-2"
+      className="w-full px-3 sm:px-5 lg:px-6 pt-8 sm:pt-12 lg:pt-14 pb-2"
     >
       <div className="relative rounded-[24px] sm:rounded-[30px] lg:rounded-[34px] overflow-hidden bg-[#133522] p-5 sm:p-8 lg:p-10 xl:p-12 shadow-[0_24px_60px_rgba(20,30,15,0.12)]">
         {/* Blurred Kerala Backwaters Backdrop */}

@@ -10,7 +10,7 @@ export default function AboutSection() {
   return (
     <section
       id="about"
-      className="w-full bg-[#F6F6F2] px-3 sm:px-5 lg:px-6 pt-8 sm:pt-12 lg:pt-14 pb-12 sm:pb-16 lg:pb-24"
+      className="w-full px-3 sm:px-5 lg:px-6 pt-8 sm:pt-12 lg:pt-14 pb-12 sm:pb-16 lg:pb-24"
     >
       <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 xl:gap-16 items-center">
         {/* Left Photo Collage (1 tall left + 2 stacked right) */}

@@ -29,7 +29,7 @@ export default function HeroSection() {
   }, [mobileMenuOpen]);
 
   return (
-    <section className="w-full min-h-dvh md:h-dvh overflow-hidden bg-[#F6F6F2] p-3 sm:p-5 lg:p-6 flex flex-col gap-2.5 sm:gap-3.5 lg:gap-4">
+    <section className="w-full min-h-dvh md:h-dvh overflow-hidden p-3 sm:p-5 lg:p-6 flex flex-col gap-2.5 sm:gap-3.5 lg:gap-4">
       {/* Upper Hero Card + Overlapping 3D Island Wrapper */}
       <div className="relative flex-auto md:flex-1 md:min-h-0 flex flex-col [--mobile-villa-height:min(64vw,30svh,260px)]">
         {/* Main Hero Card (clipped background + content) */}
@@ -72,17 +72,18 @@ export default function HeroSection() {
 
           {/* Top Center Curved Cutout Notch (tablet & desktop) */}
           <div className="hidden md:flex justify-center absolute top-[-1px] left-1/2 -translate-x-1/2 z-20 w-[clamp(420px,41vw,640px)] h-[clamp(50px,6.6vh,68px)]">
-            <svg
-              viewBox="0 0 510 62"
-              preserveAspectRatio="none"
-              className="w-full h-full block"
+            <div
               aria-hidden="true"
-            >
-              <path
-                d="M 0 0 C 44 0, 52 62, 98 62 L 412 62 C 458 62, 466 0, 510 0 Z"
-                fill="#F6F6F2"
-              />
-            </svg>
+              className="w-full h-full bg-[#EACEB4] bg-[url('/images/paper-bg.jpg')] bg-[length:542px_454px] bg-top"
+              style={{
+                maskImage:
+                  "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 510 62' preserveAspectRatio='none'%3E%3Cpath d='M 0 0 C 44 0, 52 62, 98 62 L 412 62 C 458 62, 466 0, 510 0 Z' fill='black'/%3E%3C/svg%3E\")",
+                WebkitMaskImage:
+                  "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 510 62' preserveAspectRatio='none'%3E%3Cpath d='M 0 0 C 44 0, 52 62, 98 62 L 412 62 C 458 62, 466 0, 510 0 Z' fill='black'/%3E%3C/svg%3E\")",
+                maskSize: "100% 100%",
+                WebkitMaskSize: "100% 100%",
+              }}
+            />
             <nav
               aria-label="Main navigation"
               className="absolute inset-0 flex items-center justify-center gap-4 lg:gap-7 pb-1"
@@ -136,16 +137,26 @@ export default function HeroSection() {
               </a>
             </div>
 
-            {/* Right Phone Pill + Mobile Hamburger */}
+            {/* Right: Mobile WhatsApp Icon + Hamburger / Desktop Phone Pill */}
             <div className="pointer-events-auto flex items-center gap-2">
               <a
-                href="tel:+918590128185"
-                className="inline-flex items-center gap-2 sm:gap-3 rounded-full bg-white p-1 sm:p-1.5 pr-3 sm:pr-5 shadow-[0_6px_18px_rgba(0,0,0,0.16)] hover:brightness-95 transition"
+                href="https://wa.me/918590128185"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Contact us on WhatsApp"
+                className="md:hidden w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white text-[#133522] flex items-center justify-center shadow-[0_6px_18px_rgba(0,0,0,0.16)] hover:scale-105 transition-transform shrink-0"
               >
-                <span className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#133522] text-white flex items-center justify-center shrink-0">
+                <WhatsAppIcon />
+              </a>
+
+              <a
+                href="tel:+918590128185"
+                className="hidden md:inline-flex items-center gap-3 rounded-full bg-white p-1.5 pr-5 shadow-[0_6px_18px_rgba(0,0,0,0.16)] hover:brightness-95 transition"
+              >
+                <span className="w-8 h-8 rounded-full bg-[#133522] text-white flex items-center justify-center shrink-0">
                   <PhoneIcon />
                 </span>
-                <span className="font-display text-[11px] sm:text-[13px] lg:text-[14px] font-bold tracking-[-0.01em] text-[#133522] tabular-nums whitespace-nowrap">
+                <span className="font-display text-[13px] lg:text-[14px] font-bold tracking-[-0.01em] text-[#133522] tabular-nums whitespace-nowrap">
                   +91 8590128185
                 </span>
               </a>
@@ -250,18 +261,18 @@ export default function HeroSection() {
                 />
               </div>
 
-              <p className="mt-[clamp(12px,2.2vh,24px)] max-w-[480px] text-[clamp(12px,min(3.1vw,1.9vh),14px)] md:text-[clamp(13px,min(1.15vw,2vh),17px)] leading-[1.42] tracking-[0.01em] text-white/92 font-normal">
+              <p className="hidden md:block mt-[clamp(12px,2.2vh,24px)] max-w-[480px] text-[clamp(13px,min(1.15vw,2vh),17px)] leading-[1.42] tracking-[0.01em] text-white/92 font-normal">
                 Property Management | Hospitality | Real Estate | Experiences
               </p>
 
-              <div className="mt-[clamp(14px,2.8vh,30px)]">
+              <div className="mt-5 md:mt-[clamp(14px,2.8vh,30px)] flex flex-wrap items-center justify-center md:justify-start gap-2.5 sm:gap-3.5">
                 <button
                   type="button"
                   onClick={() => {
                     setSubmitted(false);
                     setModalOpen(true);
                   }}
-                  className="group inline-flex items-center gap-3 sm:gap-5 rounded-full bg-[#133522] hover:bg-[#0D2719] transition-colors pl-5 sm:pl-7 pr-1.5 sm:pr-2 py-1.5 sm:py-2 text-white shadow-[0_12px_28px_rgba(12,50,20,0.38)] cursor-pointer"
+                  className="group inline-flex items-center gap-3 sm:gap-4 rounded-full bg-[#133522] hover:bg-[#0D2719] transition-colors pl-5 sm:pl-7 pr-1.5 sm:pr-2 py-1.5 sm:py-2 text-white shadow-[0_12px_28px_rgba(12,50,20,0.38)] cursor-pointer"
                 >
                   <span className="text-[clamp(12.5px,min(3.2vw,1.9vh),15px)] md:text-[clamp(13.5px,min(1.05vw,1.9vh),16px)] font-medium tracking-[-0.01em] whitespace-nowrap">
                     Get in Touch
@@ -270,6 +281,18 @@ export default function HeroSection() {
                     <ChevronRightIcon />
                   </span>
                 </button>
+
+                <a
+                  href="#services"
+                  className="group inline-flex items-center gap-3 sm:gap-4 rounded-full bg-white/95 hover:bg-white transition-colors pl-5 sm:pl-6 pr-1.5 sm:pr-2 py-1.5 sm:py-2 text-[#133522] shadow-[0_12px_28px_rgba(12,50,20,0.28)]"
+                >
+                  <span className="text-[clamp(12.5px,min(3.2vw,1.9vh),15px)] md:text-[clamp(13.5px,min(1.05vw,1.9vh),16px)] font-medium tracking-[-0.01em] whitespace-nowrap">
+                    Our Services
+                  </span>
+                  <span className="w-8 h-8 sm:w-9 sm:h-9 lg:w-10 lg:h-10 rounded-full bg-[#133522] text-white flex items-center justify-center transition-transform group-hover:translate-x-0.5 shrink-0">
+                    <ChevronRightIcon />
+                  </span>
+                </a>
               </div>
             </div>
 

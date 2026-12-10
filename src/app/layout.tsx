@@ -2,37 +2,62 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 
-const interLocal = localFont({
+const jakartaLocal = localFont({
   src: [
     {
-      path: "./fonts/Inter-Regular.ttf",
+      path: "./fonts/PlusJakartaSans-Regular.woff2",
       weight: "400",
       style: "normal",
     },
     {
-      path: "./fonts/Inter-Bold.ttf",
+      path: "./fonts/PlusJakartaSans-Medium.woff2",
+      weight: "500",
+      style: "normal",
+    },
+    {
+      path: "./fonts/PlusJakartaSans-SemiBold.woff2",
+      weight: "600",
+      style: "normal",
+    },
+    {
+      path: "./fonts/PlusJakartaSans-Bold.woff2",
       weight: "700",
       style: "normal",
     },
   ],
-  variable: "--font-inter-local",
+  variable: "--font-jakarta-local",
   display: "swap",
 });
 
-const timesLocal = localFont({
+const cormorantLocal = localFont({
   src: [
     {
-      path: "./fonts/TimesNewRoman-Regular.ttf",
+      path: "./fonts/CormorantGaramond-Regular.woff2",
       weight: "400",
       style: "normal",
     },
     {
-      path: "./fonts/TimesNewRoman-Italic.ttf",
+      path: "./fonts/CormorantGaramond-Italic.woff2",
       weight: "400",
       style: "italic",
     },
+    {
+      path: "./fonts/CormorantGaramond-Medium.woff2",
+      weight: "500",
+      style: "normal",
+    },
+    {
+      path: "./fonts/CormorantGaramond-MediumItalic.woff2",
+      weight: "500",
+      style: "italic",
+    },
+    {
+      path: "./fonts/CormorantGaramond-SemiBold.woff2",
+      weight: "600",
+      style: "normal",
+    },
   ],
-  variable: "--font-times-local",
+  variable: "--font-cormorant-local",
   display: "swap",
 });
 
@@ -68,11 +93,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       translate="no"
-      className={`${interLocal.variable} ${timesLocal.variable} ${montserratLocal.variable} h-full antialiased`}
+      className={`${jakartaLocal.variable} ${cormorantLocal.variable} ${montserratLocal.variable} h-full antialiased`}
     >
-      <body className="min-h-full bg-[#F6F6F2] text-[#133522] font-sans">
-        {children}
-      </body>
+      <body className="min-h-full text-[#133522] font-sans">{children}</body>
     </html>
   );
 }

@@ -15,7 +15,7 @@ import ServicesSection from "@/components/ServicesSection";
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-[#F6F6F2]">
+    <main className="min-h-screen">
       <ScrollReveals />
       <FloatingNavbar />
       <HeroSection />

@@ -68,7 +68,7 @@ const members = [
 
 export default function MembersSection() {
   return (
-    <section id="members" aria-labelledby="members-title" className="border-y border-[#E8DFD1] bg-[#F8F3E9] px-3 py-10 sm:px-6 sm:py-14">
+    <section id="members" aria-labelledby="members-title" className="border-y border-[#D6BFA3] px-3 py-10 sm:px-6 sm:py-14">
       <div className="mx-auto max-w-[896px]">
         <header className="mb-5 flex flex-wrap items-baseline justify-between gap-x-5 gap-y-1 border-b border-[#DED2C0] px-1 pb-3 sm:mb-6">
           <h2 id="members-title" className="whitespace-nowrap font-display text-[clamp(15px,4.6vw,29px)] leading-tight font-bold tracking-tight text-[#133522]">

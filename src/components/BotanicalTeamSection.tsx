@@ -198,19 +198,19 @@ export default function BotanicalTeamSection() {
   }, [modalMode]);
 
   return (
-    <section className="relative w-full bg-white py-14 sm:py-20 lg:py-24 overflow-x-clip">
+    <section className="relative w-full py-14 sm:py-20 lg:py-24 overflow-x-clip">
       <div className="relative w-full pl-4 sm:pl-8 lg:pl-[17%] pr-4 sm:pr-8 lg:pr-[6%]">
         {/* Editorial 2-Line Headline */}
         <h2
           data-scroll-reveal
           className="font-display font-normal text-[clamp(28px,3.8vw,56px)] leading-[1.16] tracking-[-0.025em] text-[#133522]"
         >
-          Different Properties.
+          Words of Trust.
           <br />
           <span className="inline-block rounded-full bg-[#D1ECC2] px-4 sm:px-6 py-0.5 mr-2 sm:mr-3">
-            Shared
+            Client
           </span>
-          Possibilities.
+          Testimonials.
         </h2>
 
         <svg aria-hidden="true" viewBox="0 0 138 136" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="pointer-events-none absolute right-4 top-[5.5rem] z-10 w-20 text-[#4a6048] sm:right-8 sm:top-0 sm:w-32 lg:w-44">
