@@ -32,7 +32,7 @@ const SERVICES: Record<string, ServiceItem> = {
     ],
   },
   nri: {
-    doodle: "M3 17q6-5 13-3m-10 7q10 2 15-4m-1-8 8 1 8-5 3 2-7 6 1 6-3 1-4-5-6-3Zm18 4 5 4m-2-2 4-3 6 5m-8-1v5h6v-5",
+    doodle: "M2 12 12 4l10 8M5 10v10h14V10m-9 10v-6h4v6M2 21h20M23 15l2 1m3 0 2-1m2-2 1-2M49 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0Zm-4 0c0 4-2 8-4 8s-4-4-4-8 2-8 4-8 4 4 4 8ZM33 10h16m-14-4q6 3 12 0m-12 8q6-3 12 0",
     title: "NRI Property Care",
     highlight: "Miles Away.",
     rest: "Never Out of Reach.",

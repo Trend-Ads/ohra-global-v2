@@ -155,7 +155,7 @@ export default function FloatingNavbar() {
           id="floating-section-links"
           className={`${
             mobileMenuOpen ? "flex" : "hidden"
-          } absolute inset-x-0 top-[calc(100%+0.5rem)] flex-col gap-1 rounded-[22px] border border-[#E2E6DE] bg-white p-2 shadow-[0_14px_38px_rgba(20,30,15,0.12)] md:static md:flex md:min-w-0 md:flex-row md:items-center md:gap-1 md:rounded-none md:border-0 md:bg-transparent md:p-0 md:shadow-none lg:gap-2 xl:gap-4`}
+          } absolute inset-x-0 top-[calc(100%+0.5rem)] flex-col gap-1 rounded-[22px] border border-[#E8DEC8] bg-white p-2 shadow-[0_14px_38px_rgba(20,30,15,0.12)] md:static md:flex md:min-w-0 md:flex-row md:items-center md:gap-1 md:rounded-none md:border-0 md:bg-transparent md:p-0 md:shadow-none lg:gap-2 xl:gap-4`}
         >
           {NAV_LINKS.map((link) => {
             const isActive = activeId === link.id;
@@ -168,8 +168,8 @@ export default function FloatingNavbar() {
                 onClick={() => setMobileMenuOpen(false)}
                 className={`font-display text-[13px] md:text-[11.5px] lg:text-[12.5px] font-bold tracking-[0.04em] uppercase whitespace-nowrap rounded-[16px] md:rounded-full px-4 md:px-2.5 lg:px-3.5 py-3 md:py-1.5 transition-colors ${
                   isActive
-                    ? "bg-[#E6F4DD] text-[#133522]"
-                    : "text-[#133522] hover:text-[#1E5436] max-md:hover:bg-[#EDF7E7]"
+                    ? "bg-[#F7EBD1] text-[#6B4E13] md:bg-[#E6F4DD] md:text-[#133522]"
+                    : "text-[#8A6820] hover:bg-[#FBF5E6] hover:text-[#6B4E13] md:text-[#133522] md:hover:bg-transparent md:hover:text-[#1E5436]"
                 }`}
               >
                 {link.label}

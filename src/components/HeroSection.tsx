@@ -215,7 +215,7 @@ export default function HeroSection() {
             id="mobile-static-nav"
             aria-label="Mobile navigation"
             aria-hidden={!mobileMenuOpen}
-            className={`md:hidden absolute top-[62px] sm:top-[72px] inset-x-4 sm:inset-x-7 z-30 rounded-[22px] bg-white/95 backdrop-blur-md p-2 shadow-[0_20px_50px_rgba(12,24,12,0.28)] border border-[#E2E7DF] origin-top transition-all duration-200 ${
+            className={`md:hidden absolute top-[62px] sm:top-[72px] inset-x-4 sm:inset-x-7 z-30 rounded-[22px] bg-white/95 backdrop-blur-md p-2 shadow-[0_20px_50px_rgba(12,24,12,0.28)] border border-[#E8DEC8] origin-top transition-all duration-200 ${
               mobileMenuOpen
                 ? "opacity-100 scale-100 translate-y-0"
                 : "opacity-0 scale-95 -translate-y-2 pointer-events-none"
@@ -228,10 +228,10 @@ export default function HeroSection() {
                   href={`#${item.id}`}
                   tabIndex={mobileMenuOpen ? 0 : -1}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="flex items-center justify-between rounded-[16px] px-4 py-3 font-display text-[13px] font-bold tracking-[0.04em] uppercase text-[#133522] hover:bg-[#EDF7E7] active:bg-[#E1F1D6] transition-colors"
+                  className="flex items-center justify-between rounded-[16px] px-4 py-3 font-display text-[13px] font-bold tracking-[0.04em] uppercase text-[#8A6820] hover:bg-[#FBF5E6] hover:text-[#6B4E13] active:bg-[#F5E9CE] transition-colors"
                 >
                   <span>{item.label}</span>
-                  <span className="text-[#1E5436]">
+                  <span className="text-[#A67F2E]">
                     <ChevronRightIcon />
                   </span>
                 </a>
@@ -329,13 +329,13 @@ export default function HeroSection() {
           </svg>
         </div>
 
-        {/* Floating villa */}
+        {/* Floating garden sculpture */}
         <div className="absolute z-20 pointer-events-none inset-x-4 bottom-2 h-[var(--mobile-villa-height)] md:left-auto md:right-[1.2%] lg:right-[2%] md:bottom-[calc(-1*clamp(48px,8.6vh,98px))] md:h-[clamp(280px,62vh,680px)] md:max-w-[43vw] flex items-end justify-center md:justify-end">
           <Image
-            src="/images/ohra-floating-villa.png"
-            alt="Floating Kerala villa with terracotta roofs and an infinity pool"
-            width={1312}
-            height={1199}
+            src="/images/ohra-floating-sculpture.webp"
+            alt="Brass ring sculpture on a floating stone garden terrace"
+            width={1217}
+            height={1293}
             preload={true}
             className="h-full w-auto object-contain select-none drop-shadow-[0_12px_16px_rgba(16,24,12,0.42)] md:drop-shadow-[0_22px_28px_rgba(16,24,12,0.42)]"
           />

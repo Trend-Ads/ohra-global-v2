@@ -14,7 +14,7 @@ export default function CategoryDoodles() {
             <svg aria-hidden="true" className="w-[clamp(44px,9vw,112px)] text-[#d4b36a]" viewBox="0 0 78 40" fill="none" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" strokeLinejoin="round">
               <path d={drawing} />
             </svg>
-            <span className="font-serif-editorial text-[clamp(9px,1.8vw,19px)] leading-tight uppercase text-[#f3ead4]">{label}</span>
+            <span className="font-serif-editorial text-[clamp(9px,1.8vw,19px)] font-black leading-tight uppercase [-webkit-text-stroke:0.45px_#e8c776] sm:[-webkit-text-stroke:0.7px_#e8c776] text-[#e8c776] [text-shadow:0_-0.5px_0_#fff0b5,0_1px_0_#785019,0_2px_2px_#061c12] supports-[background-clip:text]:bg-linear-to-b supports-[background-clip:text]:from-[#fff2bb] supports-[background-clip:text]:via-[#e8c776] supports-[background-clip:text]:to-[#bf8f3e] supports-[background-clip:text]:bg-clip-text supports-[background-clip:text]:text-transparent supports-[background-clip:text]:[text-shadow:none] supports-[background-clip:text]:[filter:drop-shadow(0_1px_0_#785019)_drop-shadow(0_1px_1px_#061c12)]">{label}</span>
           </li>
         ))}
       </ul>

@@ -98,32 +98,54 @@ export default function AboutSection() {
           onClick={() => setDetailsOpen(false)}
         >
           <div
-            className="w-full max-w-[480px] max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-[24px] bg-white p-6 sm:p-7 shadow-2xl"
+            className="relative w-full max-w-[540px] max-h-[calc(100dvh-2rem)] overflow-y-auto overflow-x-hidden rounded-[24px] bg-[#F4E6D2] border border-[#D8BE93] p-6 sm:p-7 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-start justify-between gap-4">
+            {/* Golden Doodles */}
+            <Image
+              src="/doodles/footer-gold-tree.png"
+              alt=""
+              width={640}
+              height={486}
+              aria-hidden="true"
+              className="pointer-events-none select-none absolute -top-2 -right-6 w-44 sm:w-52 h-auto opacity-20"
+            />
+            <Image
+              src="/doodles/footer-gold-backwaters.png"
+              alt=""
+              width={640}
+              height={375}
+              aria-hidden="true"
+              className="pointer-events-none select-none absolute bottom-1 right-2 w-40 sm:w-48 h-auto opacity-25"
+            />
+
+            <div className="relative z-10 flex items-start justify-between gap-4">
               <div>
-                <span className="text-[12px] font-bold uppercase tracking-[0.06em] text-[#1E5436]">
+                <span className="text-[12px] font-bold uppercase tracking-[0.06em] text-[#8A6820]">
                   Creating Value. Cultivating Belonging.
                 </span>
                 <h3
                   id="about-modal-title"
-                  className="mt-1 font-serif-editorial font-normal italic text-[23px] leading-[1.15] text-[#133522]"
+                  className="mt-1 font-serif-editorial font-normal italic text-[24px] sm:text-[26px] leading-[1.15] text-[#133522]"
                 >
                   Every Place Has a Story. Every Space Has Potential.
                 </h3>
+                <div
+                  aria-hidden="true"
+                  className="mt-3 h-px w-16 bg-[#C29E54]/75"
+                />
               </div>
               <button
                 type="button"
                 onClick={() => setDetailsOpen(false)}
                 aria-label="Close dialog"
-                className="w-8 h-8 rounded-full bg-[#F2F4F1] text-[#3B423C] flex items-center justify-center hover:bg-[#E5E9E3] cursor-pointer"
+                className="w-8 h-8 rounded-full bg-[#E8D5B8] text-[#6B4E13] flex items-center justify-center hover:bg-[#DEC59E] cursor-pointer shrink-0 transition-colors"
               >
                 ×
               </button>
             </div>
 
-            <ul className="mt-4 space-y-2.5 font-montserrat font-normal tracking-[0.02em] text-[13.5px] leading-[1.52] text-[#404741]">
+            <ul className="relative z-10 mt-4 space-y-3 font-montserrat font-normal tracking-[0.02em] text-[13.5px] leading-[1.55] text-[#353E36]">
               <li>
                 <strong className="text-[#133522]">Our Philosophy</strong>{" "}
                 We believe properties are more than physical assets. They are places of belonging, opportunities for growth and settings for unforgettable experiences.
