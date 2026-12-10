@@ -62,7 +62,7 @@ export default function AboutSection() {
             <br />
             Managed.
           </h2>
-            <Image src="/doodles/about-palm-canoe.svg" alt="" width={130} height={268}
+            <Image src="/doodles/about-heritage-home.svg" alt="" width={150} height={210}
               className="mr-[4%] h-[clamp(126px,13.8vw,196px)] w-auto shrink-0" />
           </div>
 

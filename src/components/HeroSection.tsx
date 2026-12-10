@@ -34,15 +34,15 @@ export default function HeroSection() {
       <div className="relative flex-auto md:flex-1 md:min-h-0 flex flex-col [--mobile-villa-height:min(64vw,30svh,260px)]">
         {/* Main Hero Card (clipped background + content) */}
         <div className="relative flex-auto md:flex-1 md:min-h-0 flex flex-col justify-between rounded-[22px] sm:rounded-[28px] lg:rounded-[34px] overflow-hidden bg-[#133522] shadow-[0_24px_60px_rgba(20,30,15,0.12)]">
-          {/* Blurred backwaters background */}
+          {/* Heritage garden background */}
           <div className="hero-sketch absolute inset-0 pointer-events-none select-none">
             <Image
-              src="/images/ohra-backwaters.webp"
+              src="/images/ohra-heritage-garden-hero.webp"
               alt=""
               fill
               preload={true}
               sizes="100vw"
-              className="object-cover object-center scale-[1.06] blur-[4.5px] brightness-[0.68] contrast-[1.04]"
+              className="object-cover object-center scale-[1.06] blur-[2px] brightness-[0.68] contrast-[1.04]"
             />
             <div
               className="absolute inset-0"
@@ -348,7 +348,7 @@ export default function HeroSection() {
       <div className="relative shrink-0 rounded-[20px] sm:rounded-full overflow-hidden min-h-[54px] sm:min-h-[68px] lg:min-h-[clamp(68px,9vh,94px)] px-4 sm:px-8 lg:px-12 py-2.5 sm:py-3.5 flex items-center shadow-[0_12px_32px_rgba(25,38,16,0.12)]">
         <div className="absolute inset-0 pointer-events-none select-none">
           <Image
-            src="/images/ohra-backwaters.webp"
+            src="/images/ohra-heritage-garden-hero.webp"
             alt=""
             fill
             sizes="100vw"

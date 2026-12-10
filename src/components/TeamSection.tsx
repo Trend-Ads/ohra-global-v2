@@ -67,7 +67,7 @@ export default function TeamSection() {
         <path d="m37 17-3 17-11 9 3-17Zm-11 9 8 8M30 11v4m19 15h-4M30 49v-4M11 30h4" />
       </svg>
       <h2 id="team-title" className="px-4 text-center font-display text-[clamp(27px,4vw,44px)] leading-none font-bold tracking-[-0.055em] text-[#133522]">
-        Meet the team
+        Message from Founder
       </h2>
 
       <div
