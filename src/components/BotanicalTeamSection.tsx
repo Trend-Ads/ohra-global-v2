@@ -309,9 +309,13 @@ export default function BotanicalTeamSection() {
                 setSent(false);
                 setModalMode("work");
               }}
-              className="rounded-full bg-[#133522] hover:bg-[#0D2719] text-white px-6 py-2.5 text-[13.5px] font-medium transition-colors cursor-pointer"
+              className="relative overflow-hidden rounded-full border border-[#F6EBB5]/80 bg-[linear-gradient(132deg,#C49A3A_0%,#E7C873_30%,#FBF0BD_56%,#D8B154_78%,#F3E098_100%)] px-6 py-2.5 text-[13.5px] font-semibold text-[#133522] shadow-[0_12px_28px_rgba(166,127,46,0.28),inset_0_1px_0_rgba(255,252,235,0.85)] transition-all hover:brightness-[1.04] active:scale-[0.99] cursor-pointer"
             >
-              Work with Us
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_24%_20%,rgba(255,253,242,0.55)_0%,transparent_52%)]"
+              />
+              <span className="relative z-10">Work with Us</span>
             </button>
           </div>
         </div>
