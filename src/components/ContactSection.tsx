@@ -125,12 +125,6 @@ export default function ContactSection() {
               About Your Property.
             </h2>
 
-            <p className="mt-4 max-w-[440px] font-montserrat font-normal tracking-[0.02em] text-[13.5px] sm:text-[15px] leading-[1.58] text-white/88">
-              Whether you own a private residence, boutique retreat, or
-              commercial space, our team is ready to build a tailored plan for
-              your property.
-            </p>
-
             {/* Contact Info Rows */}
             <div className="mt-7 w-full space-y-3">
               <a

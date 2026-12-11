@@ -104,20 +104,20 @@ export default function PropertiesStrip() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-2">
+        <div className="grid grid-cols-2 gap-2.5 sm:gap-5 md:gap-6">
           {PROPERTIES.map((property, propertyIdx) => (
             <button
               key={property.id}
               data-scroll-reveal="photo"
               type="button"
               onClick={() => openProperty(propertyIdx)}
-              className="group relative aspect-[4/3] w-full cursor-pointer overflow-hidden rounded-[22px] border border-[#D8BE93] bg-[#DCE7D8] text-left shadow-[0_14px_36px_rgba(19,53,34,0.1)] transition-transform duration-300 hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#133522] sm:rounded-[28px]"
+              className="group relative aspect-[4/4.3] w-full cursor-pointer overflow-hidden rounded-[18px] border border-[#D8BE93] bg-[#DCE7D8] text-left shadow-[0_14px_36px_rgba(19,53,34,0.1)] transition-transform duration-300 hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#133522] sm:aspect-[4/3] sm:rounded-[28px]"
             >
               <Image
                 src={`/properties/gallery/${property.cover}.webp`}
                 alt={property.name}
                 fill
-                sizes="(max-width: 768px) 95vw, 560px"
+                sizes="(max-width: 768px) 48vw, 560px"
                 className="object-cover object-center transition-transform duration-500 group-hover:scale-[1.04]"
               />
               <div
@@ -125,21 +125,21 @@ export default function PropertiesStrip() {
                 className="absolute inset-0"
                 style={{
                   background:
-                    "linear-gradient(180deg, rgba(13,39,25,0.04) 38%, rgba(13,39,25,0.88) 100%)",
+                    "linear-gradient(180deg, rgba(13,39,25,0.04) 36%, rgba(13,39,25,0.9) 100%)",
                 }}
               />
 
-              <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4 sm:p-6">
+              <div className="absolute inset-x-0 bottom-0 flex flex-col items-start gap-1.5 p-3 sm:flex-row sm:items-end sm:justify-between sm:gap-3 sm:p-6">
                 <div className="min-w-0">
-                  <h3 className="font-display text-[19px] leading-tight font-bold text-white sm:text-[23px]">
+                  <h3 className="font-display text-[13.5px] leading-tight font-bold text-white sm:text-[20px] lg:text-[23px]">
                     {property.name}
                   </h3>
-                  <p className="mt-1 line-clamp-1 text-[12.5px] text-white/85 sm:text-[13.5px]">
+                  <p className="mt-1 hidden line-clamp-1 text-[12.5px] text-white/85 sm:block sm:text-[13.5px]">
                     {property.subtitle}
                   </p>
                 </div>
 
-                <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#F6EBB5]/55 bg-[#133522]/85 px-3.5 py-1.5 text-[12px] font-semibold whitespace-nowrap text-[#F5ECA3] backdrop-blur-xs transition-colors group-hover:bg-[#133522]">
+                <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[#F6EBB5]/55 bg-[#133522]/85 px-2.5 py-0.5 text-[10.5px] font-semibold whitespace-nowrap text-[#F5ECA3] backdrop-blur-xs transition-colors group-hover:bg-[#133522] sm:gap-1.5 sm:px-3.5 sm:py-1.5 sm:text-[12px]">
                   <span>{property.photos.length} Photos</span>
                   <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">
                     ↗
