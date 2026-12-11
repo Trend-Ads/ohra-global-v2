@@ -49,7 +49,7 @@ const SERVICES: Record<string, ServiceItem> = {
     ],
   },
   hospitality: {
-    doodle: "M4 20h45m-39-1V9l12-6 13 6v10M8 10h29m-19 9v-6q4-5 8 0v6m-13-6h2m14 0h2m8 6q4-8 10-8m-7 7q1-6-2-8m4 6q4 0 6 2M3 9l3-3m-2 7H2",
+    doodle: "M2 21h47M24 21l5-5-1-3 7-6 1-3 7-2 6 3M39 5l3 3-2 4 5 3-2 5M33 15l4 2m7-7 4 2M19 7a2 2 0 1 0-4 0 2 2 0 1 0 4 0Zm-2 4 2 5m-2-5 6-1 4-4m-10 5-5 3-2-2m9 4 5-1 4-3m-9 4-3 4h-4M27 6q-4 4-3 9t-4 6M5 6l2-2m0 6 3-1",
     title: "Boutique Hospitality Management",
     highlight: "Extraordinary Places.",
     rest: "Exceptional Hospitality.",
@@ -112,7 +112,7 @@ function ServiceCard({
       data-scroll-reveal
       type="button"
       onClick={() => onSelect(item)}
-      className="group text-left rounded-[22px] sm:rounded-[26px] bg-white p-5 sm:p-6 flex flex-col justify-between shadow-[0_12px_32px_rgba(0,0,0,0.12)] hover:-translate-y-0.5 transition-transform cursor-pointer"
+      className="group text-left rounded-[22px] sm:rounded-[26px] bg-linear-to-br from-[#f4dea2] to-[#e7c575] p-5 sm:p-6 flex flex-col justify-between shadow-[0_12px_32px_rgba(0,0,0,0.12)] hover:-translate-y-0.5 transition-transform cursor-pointer"
     >
       <h3 className="font-display font-bold text-[19px] sm:text-[21px] leading-[1.15] tracking-[-0.015em] text-[#133522]">
         {item.title}
@@ -196,7 +196,7 @@ export default function ServicesSection() {
           <ServiceCard item={SERVICES.residential} onSelect={setSelectedService} />
 
           {/* Row 1 Center (spans 2 middle tracks): Heritage Veranda Photo */}
-          <div data-scroll-reveal="photo" className="md:col-span-2 lg:col-span-2 relative min-h-[200px] rounded-[22px] sm:rounded-[26px] overflow-hidden border border-white/55 shadow-[0_12px_32px_rgba(0,0,0,0.2)]">
+          <div data-scroll-reveal="photo" className="hidden md:block md:col-span-2 lg:col-span-2 relative min-h-[200px] rounded-[22px] sm:rounded-[26px] overflow-hidden border border-white/55 shadow-[0_12px_32px_rgba(0,0,0,0.2)]">
             <Image
               src="/images/ohra-heritage-veranda.webp"
               alt="Heritage-style veranda opening onto a tropical courtyard pool"
@@ -219,7 +219,7 @@ export default function ServicesSection() {
           <ServiceCard item={SERVICES.commercial} onSelect={setSelectedService} />
 
           {/* Row 2 Center-Right: Commercial Property Photo */}
-          <div data-scroll-reveal="photo" className="relative min-h-[200px] rounded-[22px] sm:rounded-[26px] overflow-hidden border border-white/55 shadow-[0_12px_32px_rgba(0,0,0,0.2)]">
+          <div data-scroll-reveal="photo" className="hidden md:block relative min-h-[200px] rounded-[22px] sm:rounded-[26px] overflow-hidden border border-white/55 shadow-[0_12px_32px_rgba(0,0,0,0.2)]">
             <Image
               src="/images/ohra-commercial.webp"
               alt="Glass-fronted commercial property with a landscaped entrance"

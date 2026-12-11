@@ -12,7 +12,13 @@ export default function AboutSection() {
       id="about"
       className="w-full px-3 sm:px-5 lg:px-6 pt-8 sm:pt-12 lg:pt-14 pb-12 sm:pb-16 lg:pb-24"
     >
-      <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 xl:gap-16 items-center">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+        <Image src="/doodles/villa.svg" alt="" width={110} height={60} className="absolute -left-3 top-1 w-20 -rotate-12 opacity-15 sm:left-[8%] sm:w-28" />
+        <Image src="/doodles/about-palm-canoe.svg" alt="" width={130} height={268} className="absolute -right-6 top-[22%] w-20 rotate-12 opacity-10 sm:right-1 sm:w-28" />
+        <Image src="/doodles/keys.svg" alt="" width={110} height={60} className="absolute bottom-3 left-[16%] w-20 -rotate-12 opacity-15 sm:bottom-5 sm:w-28" />
+        <Image src="/doodles/little-house.svg" alt="" width={110} height={60} className="absolute bottom-[8%] right-[24%] w-16 rotate-12 opacity-10 sm:w-24" />
+      </div>
+      <div className="relative w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 xl:gap-16 items-center">
         {/* Left Photo Collage (1 tall left + 2 stacked right) */}
         <div data-scroll-reveal="photo" className="lg:col-span-6 grid grid-cols-2 gap-3 sm:gap-4 items-stretch">
           <div className="relative min-h-[260px] sm:min-h-[380px] lg:min-h-[450px] xl:min-h-[510px] rounded-[20px] sm:rounded-[26px] overflow-hidden bg-[#E5D3AB]">
@@ -49,7 +55,15 @@ export default function AboutSection() {
         </div>
 
         {/* Right Text & CTA Column */}
-        <div data-scroll-reveal className="lg:col-span-6 lg:pl-2 xl:pl-6 flex flex-col items-start">
+        <div data-scroll-reveal className="relative isolate lg:col-span-6 lg:pl-2 xl:pl-6 flex flex-col items-start">
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 text-[#6c643e]/30">
+            <svg viewBox="0 0 360 360" preserveAspectRatio="none" className="h-full w-full" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M119 16q8-7 16 0 8-7 16 0m59 8 3-7 3 7 7 3-7 3-3 7-3-7-7-3Zm81 6 17-9-8 18-3-8-6-1Zm-4 7-6 4m-6 3-5 2M182 67q7-13 18-11-4 10-18 11Zm0 0 15-8m-6 25 4 3m-18-3 3 4" />
+              <path d="M235 102q9-6 18 0m-16 5q7-4 13 0M151 130l10-8 11 8m-18-2v8h15v-8m-9 8v-5h3v5M55 148l3-6 2 6 6 2-6 2-2 6-3-6-6-2ZM325 150q7-7 15-4-4 8-15 4Z" />
+              <path d="M216 175a5 5 0 1 1 10 0 5 5 0 0 1-10 0Zm9 4 8 8 3-3m-6 0 3-3M85 200q6-6 12 0t12 0m-19 5q5-4 11 0m174 15 3-7 3 7 7 3-7 3-3 7-3-7-7-3ZM29 249q6-8 14-7-2 8-14 7Zm0 0 11-5" />
+              <path d="M180 254l9-7 10 7m-16-2v8h13v-8m103 18 14-7-6 15-2-7-6-1Zm-4 8-5 4M89 282l3-6 3 6 6 2-6 3-3 6-3-6-6-3Zm133 21q7-6 13 0t13 0m-20 6q7-4 14 0M139 328q5-9 14-10-1 9-14 10Zm0 0 11-7m146 5 8 5 9-6" />
+            </svg>
+          </div>
           <span className="inline-flex items-center rounded-full bg-white border border-[#DECBA2] px-5 py-2 text-[13px] sm:text-[13.5px] font-medium text-[#2A302B] shadow-[0_2px_10px_rgba(0,0,0,0.03)]">
             About OHRA
           </span>
