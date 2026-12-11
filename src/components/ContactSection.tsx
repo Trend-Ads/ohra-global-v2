@@ -396,12 +396,16 @@ export default function ContactSection() {
 
                 <button
                   type="submit"
-                  className="group inline-flex items-center gap-4 rounded-full bg-[#133522] hover:bg-[#0D2719] transition-colors pl-6 pr-2 py-2 text-white shadow-[0_12px_28px_rgba(12,50,20,0.24)] cursor-pointer"
+                  className="group relative inline-flex items-center gap-4 overflow-hidden rounded-full border border-[#F6EBB5]/80 bg-[linear-gradient(132deg,#C49A3A_0%,#E7C873_30%,#FBF0BD_56%,#D8B154_78%,#F3E098_100%)] pl-6 pr-2 py-2 text-[#133522] shadow-[0_12px_28px_rgba(166,127,46,0.28),inset_0_1px_0_rgba(255,252,235,0.85)] transition-all hover:brightness-[1.04] active:scale-[0.99] cursor-pointer"
                 >
-                  <span className="text-[14px] sm:text-[15px] font-medium tracking-[-0.01em] whitespace-nowrap">
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_24%_20%,rgba(255,253,242,0.55)_0%,transparent_52%)]"
+                  />
+                  <span className="relative z-10 text-[14px] sm:text-[15px] font-semibold tracking-[-0.01em] whitespace-nowrap">
                     Continue to WhatsApp
                   </span>
-                  <span className="w-9 h-9 rounded-full bg-white text-[#133522] flex items-center justify-center transition-transform group-hover:translate-x-0.5 shrink-0">
+                  <span className="relative z-10 w-9 h-9 rounded-full bg-[#133522] text-[#F6EBB5] flex items-center justify-center transition-transform group-hover:translate-x-0.5 shrink-0">
                     <ChevronRightIcon />
                   </span>
                 </button>

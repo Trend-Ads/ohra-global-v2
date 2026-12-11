@@ -166,10 +166,14 @@ export default function FaqSection() {
             </div>
             <a
               href="#contact"
-              className="group inline-flex shrink-0 items-center gap-3 rounded-full bg-[#133522] hover:bg-[#0D2719] pl-5 pr-1.5 py-1.5 text-[13px] font-medium text-white transition-colors"
+              className="group relative inline-flex shrink-0 items-center gap-3 overflow-hidden rounded-full border border-[#F6EBB5]/80 bg-[linear-gradient(132deg,#C49A3A_0%,#E7C873_30%,#FBF0BD_56%,#D8B154_78%,#F3E098_100%)] pl-5 pr-1.5 py-1.5 text-[13px] font-semibold text-[#133522] shadow-[0_10px_24px_rgba(166,127,46,0.28),inset_0_1px_0_rgba(255,252,235,0.85)] transition-all hover:brightness-[1.04] active:scale-[0.99]"
             >
-              <span>Ask Our Team</span>
-              <span className="w-7 h-7 rounded-full bg-white text-[#133522] flex items-center justify-center transition-transform group-hover:translate-x-0.5">
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_24%_20%,rgba(255,253,242,0.55)_0%,transparent_52%)]"
+              />
+              <span className="relative z-10">Ask Our Team</span>
+              <span className="relative z-10 w-7 h-7 rounded-full bg-[#133522] text-[#F6EBB5] flex items-center justify-center transition-transform group-hover:translate-x-0.5">
                 <ChevronRightIcon />
               </span>
             </a>
