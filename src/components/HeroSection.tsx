@@ -203,7 +203,7 @@ export default function HeroSection() {
           {/* Mobile Hamburger Dropdown Menu (static hero navbar) */}
           {mobileMenuOpen && (
             <div
-              className="md:hidden fixed inset-0 z-[25]"
+              className="md:hidden fixed inset-0 z-[28]"
               aria-hidden="true"
               onClick={() => setMobileMenuOpen(false)}
             />
@@ -237,11 +237,11 @@ export default function HeroSection() {
           </nav>
 
           {/* Main Hero Content Area */}
-          <div className="relative z-10 flex-auto md:flex-1 md:min-h-0 px-4 sm:px-8 lg:px-12 pb-[calc(var(--mobile-villa-height)+1rem)] md:pb-7 lg:pb-10 pt-2 sm:pt-4 flex flex-col md:flex-row md:items-start md:justify-between gap-3 md:gap-6">
+          <div className="relative flex-auto md:flex-1 md:min-h-0 px-4 sm:px-8 lg:px-12 pb-[calc(var(--mobile-villa-height)+1rem)] md:pb-7 lg:pb-10 pt-2 sm:pt-4 flex flex-col md:flex-row md:items-start md:justify-between gap-3 md:gap-6">
             {/* Left Brand Logo + Subtitle + CTA */}
             <div
               data-scroll-reveal
-              className="my-auto flex flex-col items-center text-center md:items-start md:text-left max-w-full md:max-w-[54%] lg:max-w-[52%]"
+              className="relative z-[26] my-auto flex flex-col items-center text-center md:items-start md:text-left max-w-full md:max-w-[54%] lg:max-w-[52%]"
             >
               <h1 className="sr-only">
                 OHRA Global Ventures — Curating Places, Creating Stories
@@ -310,7 +310,7 @@ export default function HeroSection() {
             </div>
 
             {/* Right Column: Floating Guarantee Card "01" (tablet & desktop only) */}
-            <div className="hidden md:block self-start md:mt-[clamp(8px,2.2vh,32px)] md:w-[clamp(270px,31vw,440px)] rounded-[22px] lg:rounded-[26px] bg-white px-6 lg:px-7 pt-5 lg:pt-6 pb-7 lg:pb-10 shadow-[0_18px_45px_rgba(0,0,0,0.22)]">
+            <div className="hidden md:block relative z-10 self-start md:mt-[clamp(8px,2.2vh,32px)] md:w-[clamp(270px,31vw,440px)] rounded-[22px] lg:rounded-[26px] bg-white px-6 lg:px-7 pt-5 lg:pt-6 pb-7 lg:pb-10 shadow-[0_18px_45px_rgba(0,0,0,0.22)]">
               <div className="flex items-center justify-between">
                 <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-[8px] sm:rounded-[10px] bg-[#133522] text-white flex items-center justify-center shadow-sm">
                   <ContractIcon />

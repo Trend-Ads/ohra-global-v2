@@ -180,10 +180,14 @@ export default function ContactSection() {
               href="https://wa.me/918590128185"
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-5 inline-flex items-center gap-2.5 rounded-full bg-[#D1ECC2] hover:bg-[#C2E5AF] px-5 py-2.5 text-[13px] font-bold text-[#133522] transition-colors"
+              className="mt-5 relative inline-flex items-center gap-2.5 overflow-hidden rounded-full border border-[#F6EBB5]/80 bg-[linear-gradient(132deg,#C49A3A_0%,#E7C873_30%,#FBF0BD_56%,#D8B154_78%,#F3E098_100%)] px-5 py-2.5 text-[13px] font-semibold text-[#133522] shadow-[0_12px_28px_rgba(166,127,46,0.28),inset_0_1px_0_rgba(255,252,235,0.85)] transition-all hover:brightness-[1.04] active:scale-[0.99]"
             >
-              <WhatsAppIcon className="w-4 h-4" />
-              <span>Chat directly on WhatsApp</span>
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_24%_20%,rgba(255,253,242,0.55)_0%,transparent_52%)]"
+              />
+              <WhatsAppIcon className="relative z-10 w-4 h-4" />
+              <span className="relative z-10">Chat directly on WhatsApp</span>
             </a>
           </div>
 
