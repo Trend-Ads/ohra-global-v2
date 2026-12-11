@@ -6,6 +6,7 @@ import { useState, type ReactNode } from "react";
 
 interface PlanItem {
   id: string;
+  scene: ReactNode;
   titleLine1: string;
   titleLine2: string;
   description: string;
@@ -96,6 +97,18 @@ function ArrowRightIcon() {
 const PLANS: PlanItem[] = [
   {
     id: "stays",
+    scene: (
+      <>
+        <path d="M6 47q30-2 63 0m4 0 14 1M16 44V29l24-15 27 15v16M11 30l29-18 32 18-61 1Zm12 13v-8l8-.4v8Zm15 2V34l10-.3V45m8-8h6v5h-6Z" />
+        <g className="sejour-smoke">
+          <path d="M52 17c6-5-5-6 1-12m4 11c4-4-2-6 1-9" />
+        </g>
+        <path d="M50 19v-3h6v6" />
+        <g className="sejour-birds">
+          <path d="M8 13q3-1 5 2 2-5 6-5m-1 9q2-1 4 1 1-3 4-4" />
+        </g>
+      </>
+    ),
     titleLine1: "Curated",
     titleLine2: "Stays",
     description: "Private villas & boutique retreats",
@@ -109,6 +122,14 @@ const PLANS: PlanItem[] = [
   },
   {
     id: "adventure",
+    scene: (
+      <>
+        <path d="m4 46 22-25 11 12L59 8l30 38M18 30l8-4 5 3m18-9 9 3 6-7M7 49q39-3 79 0" />
+        <path className="sejour-ascent" pathLength="100" strokeDasharray="100" d="M27 46q23-6 17-10t9-8q11-2 5-5t1-12" />
+        <path d="M59 8V2" />
+        <path className="sejour-flag" fill="currentColor" d="M59 2q4 2 9 0l-2 3q-4 2-7 0Z" />
+      </>
+    ),
     titleLine1: "Adventure",
     titleLine2: "Experiences",
     description: "Stay beautifully. Explore passionately.",
@@ -122,6 +143,15 @@ const PLANS: PlanItem[] = [
   },
   {
     id: "beyond",
+    scene: (
+      <>
+        <path className="sejour-waves" d="M7 39q18-3 34 0t45-1m-72 7 13-.6m8 2q12-2 24-.7m9-4 9-.4" />
+        <g className="sejour-boat">
+          <path fill="#eaca82" d="M21 33q19 3 48-2-5 9-24 9-17 0-24-7Z" />
+          <path d="m46 31 1-25q-10 9-18 23 7-3 17 2Zm4-21 12 17-13 1" />
+        </g>
+      </>
+    ),
     titleLine1: "Beyond",
     titleLine2: "the Stay",
     description: "The Destination Is Only the Beginning.",
@@ -185,10 +215,13 @@ export default function PricingPlansSection() {
               <div
                 key={plan.id}
                 data-scroll-reveal
-                className="min-w-0 rounded-[18px] sm:rounded-[24px] bg-white p-2 sm:p-5 lg:p-7 flex flex-col justify-between shadow-[0_20px_50px_rgba(12,24,12,0.18)]"
+                className="sejour-experience-card relative isolate min-w-0 overflow-hidden rounded-[18px] sm:rounded-[24px] p-2 sm:p-5 lg:p-7 flex flex-col justify-between shadow-[0_20px_50px_rgba(12,24,12,0.18)]"
               >
+                <svg aria-hidden="true" viewBox="0 0 96 56" className="sejour-card-doodle" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+                  {plan.scene}
+                </svg>
                 <div>
-                  <div className="w-11 h-11 rounded-full bg-[#C2FCA9] text-[#133522] flex items-center justify-center">
+                  <div className="w-11 h-11 rounded-full bg-[#244d36] text-[#f4dfa3] flex items-center justify-center">
                     {plan.icon}
                   </div>
 
@@ -212,7 +245,7 @@ export default function PricingPlansSection() {
                   <span className="text-[11px] sm:text-[13.5px] font-medium whitespace-nowrap">
                     Explore<span className="hidden md:inline"> {plan.id === "beyond" ? "itineraries" : plan.id === "adventure" ? "adventures" : "stays"}</span>
                   </span>
-                  <span className="hidden sm:flex size-7 rounded-full bg-[#9CF879] text-[#133522] items-center justify-center transition-transform group-hover:translate-x-0.5 shrink-0">
+                  <span className="hidden sm:flex size-7 rounded-full bg-[#f0d58c] text-[#133522] items-center justify-center transition-transform group-hover:translate-x-0.5 shrink-0">
                     <ArrowRightIcon />
                   </span>
                 </button>

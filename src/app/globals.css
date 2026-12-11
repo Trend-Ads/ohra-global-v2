@@ -222,10 +222,63 @@ body {
   .sejour-shore { width: 36%; }
   .sejour-signature { font-size: clamp(38px, 10vw, 60px); }
 }
-#pricing [data-scroll-reveal].min-w-0 { background: #f7e7bc; }
-#pricing .min-w-0 .w-11 { color: #713e28; background: #ead6b8; }
-#pricing .min-w-0 button { background: #623e30; }
-#pricing .min-w-0 button span:last-child { background: #edd6b4; color: #563824; }
+.sejour-experience-card {
+  background: linear-gradient(140deg, #f6e2a7, #e3bf70);
+}
+.sejour-card-doodle {
+  position: absolute;
+  z-index: -1;
+  top: .4rem;
+  right: .35rem;
+  width: min(46%, 7.2rem);
+  color: #244d36;
+  opacity: .69;
+  pointer-events: none;
+}
+@media (min-width: 640px) {
+  .sejour-card-doodle { top: .7rem; right: .9rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sejour-smoke { animation: sejour-smoke-rise 2.7s ease-out -.8s infinite; }
+  .sejour-birds { animation: sejour-birds-glide 3.6s ease-in-out infinite alternate; }
+  .sejour-ascent { animation: sejour-trace-trail 3.8s ease-in-out -1s infinite; }
+  .sejour-flag {
+    transform-origin: 59px 3px;
+    animation: sejour-flag-flutter 1s ease-in-out infinite alternate;
+  }
+  .sejour-waves { animation: sejour-wave-roll 2.4s ease-in-out infinite alternate; }
+  .sejour-boat {
+    transform-origin: 46px 36px;
+    animation: sejour-sail 2.6s ease-in-out infinite alternate;
+  }
+}
+@keyframes sejour-smoke-rise {
+  0% { opacity: 0; transform: translateY(3px); }
+  30% { opacity: .85; }
+  100% { opacity: 0; transform: translate(8px, -8px); }
+}
+@keyframes sejour-birds-glide {
+  from { transform: translate(-4px, 3px); }
+  to { transform: translate(12px, -4px); }
+}
+@keyframes sejour-flag-flutter {
+  from { transform: scaleX(.65) skewY(-10deg); }
+  to { transform: scaleX(1.1) skewY(9deg); }
+}
+@keyframes sejour-wave-roll {
+  from { transform: translate(4px, -1px); }
+  to { transform: translate(-5px, 1px); }
+}
+@keyframes sejour-trace-trail {
+  0%, 12% { stroke-dashoffset: 100; opacity: 1; }
+  65%, 85% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+@keyframes sejour-sail {
+  from { transform: translate(-8px, 2px) rotate(-7deg); }
+  50% { transform: translateY(-2px) rotate(1deg); }
+  to { transform: translate(8px, 1px) rotate(6deg); }
+}
 @media (prefers-reduced-motion: no-preference) {
   .service-sketch { transition: transform 240ms ease; }
   button:is(:hover, :focus-visible) .service-sketch { transform: rotate(-4deg) translateY(-2px); }
