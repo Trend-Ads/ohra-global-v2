@@ -120,36 +120,58 @@ export default function FloatingNavbar() {
           </a>
         </div>
 
-        <button
-          ref={toggleRef}
-          type="button"
-          aria-expanded={mobileMenuOpen}
-          aria-controls="floating-section-links"
-          aria-label={
-            mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"
-          }
-          tabIndex={visible ? 0 : -1}
-          onClick={() => setMobileMenuOpen((open) => !open)}
-          className="order-last flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#f4e5b9] text-[#133522] transition-colors hover:bg-[#E5ECE0] md:hidden"
-        >
-          <svg
-            viewBox="0 0 24 24"
-            className="size-5"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            aria-hidden="true"
+        {/* Mobile Right: WhatsApp Icon + 3-Dot Menu (matches hero static header) */}
+        <div className="flex items-center gap-1 md:hidden">
+          <a
+            href="https://wa.me/918590128185"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Contact us on WhatsApp"
+            tabIndex={visible ? 0 : -1}
+            className="flex size-10 sm:size-11 shrink-0 items-center justify-center text-[#A67F2E] transition-transform hover:scale-105"
           >
-            <path
-              d={
-                mobileMenuOpen
-                  ? "M6 6l12 12M18 6L6 18"
-                  : "M4 6h16M4 12h16M4 18h16"
-              }
-            />
-          </svg>
-        </button>
+            <WhatsAppIcon className="w-[26px] h-[26px] sm:w-[28px] sm:h-[28px]" />
+          </a>
+
+          <button
+            ref={toggleRef}
+            type="button"
+            aria-expanded={mobileMenuOpen}
+            aria-controls="floating-section-links"
+            aria-label={
+              mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"
+            }
+            tabIndex={visible ? 0 : -1}
+            onClick={() => setMobileMenuOpen((open) => !open)}
+            className="flex size-10 sm:size-11 shrink-0 cursor-pointer items-center justify-center text-[#A67F2E] transition-transform hover:scale-105"
+          >
+            {mobileMenuOpen ? (
+              <svg
+                viewBox="0 0 24 24"
+                className="w-[24px] h-[24px] sm:w-[25px] sm:h-[25px]"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.6"
+                strokeLinecap="round"
+                aria-hidden="true"
+              >
+                <path d="M6 6l12 12" />
+                <path d="M18 6 6 18" />
+              </svg>
+            ) : (
+              <svg
+                viewBox="0 0 24 24"
+                className="w-[26px] h-[26px] sm:w-[28px] sm:h-[28px]"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="5.5" r="2.5" />
+                <circle cx="12" cy="12" r="2.5" />
+                <circle cx="12" cy="18.5" r="2.5" />
+              </svg>
+            )}
+          </button>
+        </div>
 
         <div
           id="floating-section-links"
@@ -178,17 +200,17 @@ export default function FloatingNavbar() {
           })}
         </div>
 
-        {/* Right: Phone Pill */}
+        {/* Right: Desktop Phone Pill */}
         <a
           href="tel:+918590128185"
           tabIndex={visible ? 0 : -1}
           aria-label="Call +91 8590128185"
-          className="ml-auto inline-flex items-center gap-2 rounded-full bg-[#133522] hover:bg-[#0D2719] p-1.5 md:ml-0 md:pr-3.5 lg:pr-4 text-white transition-colors shrink-0"
+          className="hidden md:inline-flex items-center gap-2 rounded-full bg-[#133522] hover:bg-[#0D2719] p-1.5 md:pr-3.5 lg:pr-4 text-white transition-colors shrink-0"
         >
           <span className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-white text-[#133522] flex items-center justify-center shrink-0">
             <PhoneIcon />
           </span>
-          <span className="hidden md:inline font-display text-[11.5px] lg:text-[12.5px] font-bold tracking-[-0.01em] tabular-nums whitespace-nowrap">
+          <span className="font-display text-[11.5px] lg:text-[12.5px] font-bold tracking-[-0.01em] tabular-nums whitespace-nowrap">
             +91 8590128185
           </span>
         </a>

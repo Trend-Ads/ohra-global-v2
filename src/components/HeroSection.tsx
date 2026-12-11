@@ -71,7 +71,7 @@ export default function HeroSection() {
           </div>
 
           {/* Top Center Curved Cutout Notch (tablet & desktop) */}
-          <div className="hidden md:flex justify-center absolute top-[-1px] left-1/2 -translate-x-1/2 z-20 w-[clamp(420px,41vw,640px)] h-[clamp(50px,6.6vh,68px)]">
+          <div className="hidden md:flex justify-center absolute top-[-1px] left-1/2 -translate-x-1/2 z-20 w-[clamp(460px,49vw,740px)] h-[clamp(50px,6.6vh,68px)]">
             <div
               aria-hidden="true"
               className="w-full h-full bg-[#EACEB4] bg-[url('/images/paper-bg.jpg')] bg-[length:542px_454px] bg-top"
@@ -86,13 +86,13 @@ export default function HeroSection() {
             />
             <nav
               aria-label="Main navigation"
-              className="absolute inset-0 flex items-center justify-center gap-4 lg:gap-7 pb-1"
+              className="absolute inset-0 flex items-center justify-center gap-3 lg:gap-5 xl:gap-6 pb-1"
             >
               {NAV_LINKS.map(({ id, label }) => (
                 <a
                   key={id}
                   href={`#${id}`}
-                  className="font-display text-[clamp(11px,0.9vw,14px)] font-bold tracking-[0.04em] uppercase whitespace-nowrap text-[#133522] hover:text-[#1E5436] transition-colors"
+                  className="font-display text-[clamp(10px,0.84vw,13px)] font-bold tracking-[0.04em] uppercase whitespace-nowrap text-[#133522] hover:text-[#1E5436] transition-colors"
                 >
                   {label}
                 </a>
@@ -342,11 +342,11 @@ export default function HeroSection() {
           </svg>
         </div>
 
-        {/* Floating modern villa */}
+        {/* Floating adventure island */}
         <div className="absolute z-20 pointer-events-none inset-x-4 bottom-2 h-[var(--mobile-villa-height)] md:left-auto md:right-[1.2%] lg:right-[2%] md:bottom-[calc(-1*clamp(48px,8.6vh,98px))] md:h-[clamp(280px,62vh,680px)] md:max-w-[43vw] flex items-end justify-center md:justify-end">
           <Image
-            src="/images/ohra-modern-hero-villa.webp"
-            alt="Modern tropical villa with an infinity pool on a floating terrace"
+            src="/images/ohra-hero-adventure-island.webp"
+            alt="Floating island with a modern villa and poolside resort above a rock climber and a mud-racing 4×4"
             width={1254}
             height={1254}
             preload={true}
