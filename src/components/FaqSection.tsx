@@ -80,24 +80,6 @@ export default function FaqSection() {
             Everything you need to know about how OHRA cares for residential
             homes, commercial spaces, boutique retreats, and curated stays.
           </p>
-
-          <div className="mt-6 w-full max-w-[400px] rounded-[22px] bg-[#D1ECC2] p-5 sm:p-6 text-[#133522]">
-            <p className="font-display text-[15px] font-bold">
-              Still have questions?
-            </p>
-            <p className="mt-1 font-montserrat font-normal tracking-[0.02em] text-[13px] leading-[1.5] text-[#1E5436]">
-              Speak directly with our Kochi team for tailored property advice.
-            </p>
-            <a
-              href="#contact"
-              className="mt-4 group inline-flex items-center gap-3 rounded-full bg-[#133522] hover:bg-[#0D2719] pl-5 pr-1.5 py-1.5 text-[13px] font-medium text-white transition-colors"
-            >
-              <span>Ask Our Team</span>
-              <span className="w-7 h-7 rounded-full bg-white text-[#133522] flex items-center justify-center transition-transform group-hover:translate-x-0.5">
-                <ChevronRightIcon />
-              </span>
-            </a>
-          </div>
         </div>
 
         {/* Right Accordion Column */}
@@ -169,6 +151,29 @@ export default function FaqSection() {
               </div>
             );
           })}
+
+          <div
+            data-scroll-reveal
+            className="flex flex-col items-start justify-between gap-4 rounded-[22px] sm:rounded-[24px] bg-[#D1ECC2] p-5 sm:p-6 text-[#133522] sm:flex-row sm:items-center"
+          >
+            <div>
+              <p className="font-display text-[15.5px] sm:text-[16.5px] font-bold">
+                Still have questions?
+              </p>
+              <p className="mt-1 font-montserrat font-normal tracking-[0.02em] text-[13px] leading-[1.5] text-[#1E5436]">
+                Speak directly with our Kochi team for tailored property advice.
+              </p>
+            </div>
+            <a
+              href="#contact"
+              className="group inline-flex shrink-0 items-center gap-3 rounded-full bg-[#133522] hover:bg-[#0D2719] pl-5 pr-1.5 py-1.5 text-[13px] font-medium text-white transition-colors"
+            >
+              <span>Ask Our Team</span>
+              <span className="w-7 h-7 rounded-full bg-white text-[#133522] flex items-center justify-center transition-transform group-hover:translate-x-0.5">
+                <ChevronRightIcon />
+              </span>
+            </a>
+          </div>
         </div>
       </div>
     </section>

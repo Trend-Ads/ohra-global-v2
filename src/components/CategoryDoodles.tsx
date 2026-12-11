@@ -7,14 +7,23 @@ const categories = [
 
 export default function CategoryDoodles() {
   return (
-    <section aria-label="OHRA categories" className="mx-3 mb-6 rounded-[20px] bg-[#0d2b1e] px-4 py-3 shadow-[0_10px_24px_rgba(13,43,30,0.18)] sm:mx-5 sm:mb-8 sm:rounded-[28px] sm:px-8 sm:py-4 lg:mx-auto lg:max-w-[min(1152px,calc(100%-3rem))]">
+    <section aria-label="OHRA categories" className="mx-3 mb-6 rounded-[20px] bg-[#0d2b1e] ring-1 ring-inset ring-[#e6be63]/40 px-4 py-3 shadow-[0_10px_24px_rgba(13,43,30,0.18)] sm:mx-5 sm:mb-8 sm:rounded-[28px] sm:px-8 sm:py-4 lg:mx-auto lg:max-w-[min(1152px,calc(100%-3rem))]">
       <ul className="mx-auto grid max-w-6xl grid-cols-4 divide-x divide-[#d1b36e]/45">
-        {categories.map(([label, drawing]) => (
+        {categories.map(([label, drawing], index) => (
           <li key={label} className="flex min-w-0 flex-col items-center gap-1 px-1 text-center">
-            <svg aria-hidden="true" className="w-[clamp(44px,9vw,112px)] text-[#d4b36a]" viewBox="0 0 78 40" fill="none" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" strokeLinejoin="round">
-              <path d={drawing} />
+            <svg aria-hidden="true" className="w-[clamp(44px,9vw,112px)] text-[#d4b36a]" viewBox="0 0 78 40" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">
+              <defs>
+                <linearGradient id={`category-gold-${index}`} gradientUnits="userSpaceOnUse" x1="12" y1="0" x2="57" y2="42">
+                  <stop stopColor="#dfaa46" />
+                  <stop offset=".32" stopColor="#ffedaa" />
+                  <stop offset=".49" stopColor="#e2af48" />
+                  <stop offset=".6" stopColor="#fff4bc" />
+                  <stop offset="1" stopColor="#e9bd60" />
+                </linearGradient>
+              </defs>
+              <path d={drawing} stroke={`url(#category-gold-${index})`} />
             </svg>
-            <span className="font-serif-editorial text-[clamp(9px,1.8vw,19px)] font-black leading-tight uppercase [-webkit-text-stroke:0.45px_#e8c776] sm:[-webkit-text-stroke:0.7px_#e8c776] text-[#e8c776] [text-shadow:0_-0.5px_0_#fff0b5,0_1px_0_#785019,0_2px_2px_#061c12] supports-[background-clip:text]:bg-linear-to-b supports-[background-clip:text]:from-[#fff2bb] supports-[background-clip:text]:via-[#e8c776] supports-[background-clip:text]:to-[#bf8f3e] supports-[background-clip:text]:bg-clip-text supports-[background-clip:text]:text-transparent supports-[background-clip:text]:[text-shadow:none] supports-[background-clip:text]:[filter:drop-shadow(0_1px_0_#785019)_drop-shadow(0_1px_1px_#061c12)]">{label}</span>
+            <span className="category-gold-label font-display text-[clamp(9px,1.8vw,19px)] font-semibold leading-tight uppercase sm:tracking-[0.035em]">{label}</span>
           </li>
         ))}
       </ul>

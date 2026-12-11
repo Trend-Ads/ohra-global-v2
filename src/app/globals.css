@@ -222,6 +222,29 @@ body {
   .sejour-shore { width: 36%; }
   .sejour-signature { font-size: clamp(38px, 10vw, 60px); }
 }
+.category-gold-label {
+  color: #ffe39a;
+  -webkit-text-stroke: .012em #edc66d;
+  filter: drop-shadow(0 1px 0 #87591d);
+}
+@supports (background-clip: text) {
+  .category-gold-label {
+    background-image: linear-gradient(112deg, transparent 36%, #fff3b9 49%, transparent 62%),
+      linear-gradient(175deg, #fff2ad 12%, #efc667 43%, #ce9636 52%, #ffe396 78%);
+    background-size: 300% 100%, 100% 100%;
+    background-repeat: no-repeat;
+    background-clip: text;
+    color: transparent;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .category-gold-label { animation: category-gold-sheen 8s ease-in-out infinite; }
+  }
+}
+@keyframes category-gold-sheen {
+  0%, 55% { background-position: 100% 0, center; }
+  85%, 100% { background-position: 0% 0, center; }
+}
+
 .sejour-experience-card {
   background: linear-gradient(140deg, #f6e2a7, #e3bf70);
 }
