@@ -381,7 +381,7 @@ export default function HeroSection() {
             type="button"
             aria-label={tickerPaused ? "Play ticker" : "Pause ticker"}
             onClick={() => setTickerPaused((paused) => !paused)}
-            className="grid size-6 shrink-0 place-items-center rounded-full bg-white/10 text-[10px] text-white hover:bg-white/20 motion-reduce:hidden"
+            className="grid size-6 shrink-0 cursor-pointer place-items-center rounded-full border border-[#D6B35F]/40 bg-[#133522]/45 text-[10px] text-[#F5ECA3] hover:bg-[#133522]/75 motion-reduce:hidden"
           >
             <span aria-hidden="true">{tickerPaused ? "▶" : "Ⅱ"}</span>
           </button>
@@ -394,9 +394,17 @@ export default function HeroSection() {
                   className={`flex min-w-[100cqw] shrink-0 items-center justify-around gap-6 px-3 sm:gap-10 ${duplicate ? "motion-reduce:hidden" : ""}`}
                 >
                   {tickerLabels.map((label) => (
-                    <li key={label} className="flex shrink-0 items-center gap-6 whitespace-nowrap text-xs font-bold uppercase tracking-[0.13em] text-[#D8F2D2] sm:gap-10 sm:text-base">
-                      <span aria-hidden="true" className="size-1.5 rounded-full bg-[#70D778]" />
-                      {label}
+                    <li
+                      key={label}
+                      className="flex shrink-0 items-center gap-6 whitespace-nowrap text-xs font-bold uppercase tracking-[0.13em] sm:gap-10 sm:text-base"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="size-1.5 rounded-full bg-[radial-gradient(circle_at_30%_30%,#FFF9D9_0%,#E7C66C_55%,#B88928_100%)] shadow-[0_0_8px_rgba(243,235,160,0.65)]"
+                      />
+                      <span className="bg-[linear-gradient(125deg,#D4AC4A_0%,#F6EBB5_35%,#FFF8D6_52%,#D8B154_72%,#F3E199_100%)] bg-clip-text text-transparent drop-shadow-[0_1px_8px_rgba(243,235,160,0.28)]">
+                        {label}
+                      </span>
                     </li>
                   ))}
                 </ul>
