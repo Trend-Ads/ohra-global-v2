@@ -148,11 +148,11 @@ export default function PricingPlansSection() {
       <div id="pricing" className="relative rounded-[24px] sm:rounded-[30px] lg:rounded-[34px] overflow-hidden bg-[#133522] shadow-[0_24px_60px_rgba(20,30,15,0.12)]">
         <div aria-hidden="true" className="absolute inset-0 pointer-events-none">
           <Image
-            src="/images/ohra-sejour-backwaters.webp"
+            src="/images/ohra-sejour-camping.webp"
             alt=""
             fill
             sizes="100vw"
-            className="object-cover object-[28%_center] md:object-center"
+            className="object-cover object-[85%_center] md:object-center"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-[#09281c]/80 via-[#102e21]/60 to-[#102e21]/25" />
         </div>
@@ -174,8 +174,8 @@ export default function PricingPlansSection() {
             <svg className="sejour-sun" viewBox="0 0 74 44" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
               <path d="M17 38a19 19 0 0 1 38 0M36 11V2m11 12 5-9m3 16 8-6m-3 15 10-2M25 13l-4-9m-3 16-8-6m4 16L3 27"/>
             </svg>
-            <div className="sejour-print"><Image src="/images/ohra-heritage-veranda.webp" alt="Heritage veranda beside a courtyard pool" fill sizes="(max-width: 700px) 48vw, 23vw" /></div>
-            <div className="sejour-print"><Image src="/images/ohra-sejour-backwaters.webp" alt="Kerala backwaters at dusk" fill sizes="(max-width: 700px) 39vw, 18vw" /></div>
+            <div className="sejour-print"><Image src="/images/ohra-sejour-climbing.webp" alt="Rock climber on a cliff above a misty green valley" fill sizes="(max-width: 700px) 48vw, 23vw" /></div>
+            <div className="sejour-print"><Image src="/images/ohra-sejour-mud-racing.webp" alt="Off-road racing vehicle splashing through a muddy forest course" fill sizes="(max-width: 700px) 39vw, 18vw" /></div>
           </div>
         </div>
         <div id="sejour-experiences" className="relative px-2 sm:px-8 lg:px-12 pb-10 sm:pb-14 lg:pb-16 scroll-mt-24">
