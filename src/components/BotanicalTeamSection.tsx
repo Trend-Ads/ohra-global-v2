@@ -147,7 +147,7 @@ function BrandCrescentMark() {
 
 function ReviewCard({ review }: { review: ClientReview }) {
   return (
-    <article className="w-[268px] sm:w-[300px] shrink-0 rounded-[20px] bg-[#F6F6F2] border border-[#E2E7DF] p-4 sm:p-5 flex flex-col justify-between">
+    <article className="w-[268px] sm:w-[300px] shrink-0 rounded-[20px] bg-[#f5e6bc] border border-[#DECAA2] p-4 sm:p-5 flex flex-col justify-between">
       <div>
         <div className="flex items-center justify-between gap-2">
           <span
@@ -166,7 +166,7 @@ function ReviewCard({ review }: { review: ClientReview }) {
         </p>
       </div>
 
-      <div className="mt-4 pt-3 border-t border-[#E4E8E0] flex items-center gap-2.5">
+      <div className="mt-4 pt-3 border-t border-[#DECBA2] flex items-center gap-2.5">
         <span className="w-8 h-8 rounded-full bg-[#133522] text-white text-[11px] font-bold flex items-center justify-center shrink-0">
           {review.initials}
         </span>
@@ -413,7 +413,7 @@ export default function BotanicalTeamSection() {
                   type="button"
                   onClick={() => setModalMode(null)}
                   aria-label="Close dialog"
-                  className="w-8 h-8 rounded-full bg-[#F2F4F1] text-[#3B423C] flex items-center justify-center hover:bg-[#E5E9E3] cursor-pointer"
+                  className="w-8 h-8 rounded-full bg-[#f2e1b3] text-[#3B423C] flex items-center justify-center hover:bg-[#E5D3AB] cursor-pointer"
                 >
                   ×
                 </button>
@@ -493,7 +493,7 @@ export default function BotanicalTeamSection() {
                     type="text"
                     required
                     placeholder="Your name or organisation"
-                    className="w-full rounded-xl border border-[#DCE1DB] px-3.5 py-2.5 text-[14px] outline-none focus:border-[#133522]"
+                    className="w-full rounded-xl border border-[#D9C499] px-3.5 py-2.5 text-[14px] outline-none focus:border-[#133522]"
                   />
                 </div>
                 <div>
@@ -504,7 +504,7 @@ export default function BotanicalTeamSection() {
                     type="text"
                     required
                     placeholder="+91 8590128185"
-                    className="w-full rounded-xl border border-[#DCE1DB] px-3.5 py-2.5 text-[14px] outline-none focus:border-[#133522]"
+                    className="w-full rounded-xl border border-[#D9C499] px-3.5 py-2.5 text-[14px] outline-none focus:border-[#133522]"
                   />
                 </div>
                 <button

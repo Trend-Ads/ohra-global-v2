@@ -248,7 +248,7 @@ export default function ContactSection() {
                     id="contact-name"
                     type="text"
                     placeholder="Your name (optional)"
-                    className="w-full rounded-[14px] border border-[#DCE1DB] bg-[#FAFBF9] px-3.5 py-2.5 text-[14px] text-[#133522] outline-none focus:border-[#133522] focus:bg-white transition-colors"
+                    className="w-full rounded-[14px] border border-[#D9C499] bg-[#fbecca] px-3.5 py-2.5 text-[14px] text-[#133522] outline-none focus:border-[#133522] focus:bg-white transition-colors"
                   />
                 </div>
                 <div>
@@ -263,7 +263,7 @@ export default function ContactSection() {
                     id="contact-phone"
                     type="tel"
                     placeholder="+91 8590128185 (optional)"
-                    className="w-full rounded-[14px] border border-[#DCE1DB] bg-[#FAFBF9] px-3.5 py-2.5 text-[14px] text-[#133522] outline-none focus:border-[#133522] focus:bg-white transition-colors"
+                    className="w-full rounded-[14px] border border-[#D9C499] bg-[#fbecca] px-3.5 py-2.5 text-[14px] text-[#133522] outline-none focus:border-[#133522] focus:bg-white transition-colors"
                   />
                 </div>
               </div>
@@ -281,7 +281,7 @@ export default function ContactSection() {
                     id="contact-email"
                     type="email"
                     placeholder="you@example.com (optional)"
-                    className="w-full rounded-[14px] border border-[#DCE1DB] bg-[#FAFBF9] px-3.5 py-2.5 text-[14px] text-[#133522] outline-none focus:border-[#133522] focus:bg-white transition-colors"
+                    className="w-full rounded-[14px] border border-[#D9C499] bg-[#fbecca] px-3.5 py-2.5 text-[14px] text-[#133522] outline-none focus:border-[#133522] focus:bg-white transition-colors"
                   />
                 </div>
 
@@ -304,7 +304,7 @@ export default function ContactSection() {
                     className={`w-full rounded-[14px] border px-3.5 py-2.5 text-left text-[14px] flex items-center justify-between gap-2 transition-all cursor-pointer ${
                       dropdownOpen
                         ? "border-[#133522] bg-white shadow-[0_6px_18px_rgba(19,53,34,0.08)]"
-                        : "border-[#DCE1DB] bg-[#FAFBF9] hover:border-[#133522]/45 hover:bg-white"
+                        : "border-[#D9C499] bg-[#fbecca] hover:border-[#133522]/45 hover:bg-white"
                     }`}
                   >
                     <span className="flex items-center gap-2.5 min-w-0">
@@ -352,7 +352,7 @@ export default function ContactSection() {
                               className={`w-full rounded-[12px] px-3 py-2 text-left text-[13.5px] flex items-center justify-between gap-2 transition-colors cursor-pointer ${
                                 isSelected
                                   ? "bg-[#E6F2EA] text-[#133522] font-semibold"
-                                  : "text-[#3B423C] hover:bg-[#F4F7F2] hover:text-[#133522]"
+                                  : "text-[#3B423C] hover:bg-[#f5e6bb] hover:text-[#133522]"
                               }`}
                             >
                               <span>{type}</span>
@@ -391,7 +391,7 @@ export default function ContactSection() {
                   id="contact-message"
                   rows={3}
                   placeholder="Share property location, size, or how we can help (optional)..."
-                  className="w-full rounded-[14px] border border-[#DCE1DB] bg-[#FAFBF9] px-3.5 py-2.5 text-[14px] text-[#133522] outline-none focus:border-[#133522] focus:bg-white transition-colors resize-none"
+                  className="w-full rounded-[14px] border border-[#D9C499] bg-[#fbecca] px-3.5 py-2.5 text-[14px] text-[#133522] outline-none focus:border-[#133522] focus:bg-white transition-colors resize-none"
                 />
               </div>
 

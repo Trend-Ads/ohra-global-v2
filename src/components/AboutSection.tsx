@@ -15,7 +15,7 @@ export default function AboutSection() {
       <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 xl:gap-16 items-center">
         {/* Left Photo Collage (1 tall left + 2 stacked right) */}
         <div data-scroll-reveal="photo" className="lg:col-span-6 grid grid-cols-2 gap-3 sm:gap-4 items-stretch">
-          <div className="relative min-h-[260px] sm:min-h-[380px] lg:min-h-[450px] xl:min-h-[510px] rounded-[20px] sm:rounded-[26px] overflow-hidden bg-[#E5E8E2]">
+          <div className="relative min-h-[260px] sm:min-h-[380px] lg:min-h-[450px] xl:min-h-[510px] rounded-[20px] sm:rounded-[26px] overflow-hidden bg-[#E5D3AB]">
             <Image
               src="/images/ohra-residential.webp"
               alt="Modern Kerala residence framed by tropical plants"
@@ -26,7 +26,7 @@ export default function AboutSection() {
           </div>
 
           <div className="flex flex-col gap-3 sm:gap-4">
-            <div className="relative flex-1 min-h-[124px] sm:min-h-[182px] rounded-[20px] sm:rounded-[26px] overflow-hidden bg-[#E5E8E2]">
+            <div className="relative flex-1 min-h-[124px] sm:min-h-[182px] rounded-[20px] sm:rounded-[26px] overflow-hidden bg-[#E5D3AB]">
               <Image
                 src="/images/ohra-heritage-veranda.webp"
                 alt="Poolside veranda with arched openings and lounge seating"
@@ -36,7 +36,7 @@ export default function AboutSection() {
               />
             </div>
 
-            <div className="relative flex-1 min-h-[124px] sm:min-h-[182px] rounded-[20px] sm:rounded-[26px] overflow-hidden bg-[#E5E8E2]">
+            <div className="relative flex-1 min-h-[124px] sm:min-h-[182px] rounded-[20px] sm:rounded-[26px] overflow-hidden bg-[#E5D3AB]">
               <Image
                 src="/images/ohra-courtyard.webp"
                 alt="Tiled-roof Kerala courtyard home beside a pool"
@@ -50,7 +50,7 @@ export default function AboutSection() {
 
         {/* Right Text & CTA Column */}
         <div data-scroll-reveal className="lg:col-span-6 lg:pl-2 xl:pl-6 flex flex-col items-start">
-          <span className="inline-flex items-center rounded-full bg-white border border-[#E4E7E1] px-5 py-2 text-[13px] sm:text-[13.5px] font-medium text-[#2A302B] shadow-[0_2px_10px_rgba(0,0,0,0.03)]">
+          <span className="inline-flex items-center rounded-full bg-white border border-[#DECBA2] px-5 py-2 text-[13px] sm:text-[13.5px] font-medium text-[#2A302B] shadow-[0_2px_10px_rgba(0,0,0,0.03)]">
             About OHRA
           </span>
 

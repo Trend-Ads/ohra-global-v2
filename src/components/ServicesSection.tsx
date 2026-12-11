@@ -266,7 +266,7 @@ export default function ServicesSection() {
                 type="button"
                 onClick={() => setSelectedService(null)}
                 aria-label="Close dialog"
-                className="w-8 h-8 rounded-full bg-[#F2F4F1] text-[#3B423C] flex items-center justify-center hover:bg-[#E5E9E3] cursor-pointer"
+                className="w-8 h-8 rounded-full bg-[#f2e1b3] text-[#3B423C] flex items-center justify-center hover:bg-[#E5D3AB] cursor-pointer"
               >
                 ×
               </button>

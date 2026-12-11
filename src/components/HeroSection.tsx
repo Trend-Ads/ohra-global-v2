@@ -34,10 +34,10 @@ export default function HeroSection() {
       <div className="relative flex-auto md:flex-1 md:min-h-0 flex flex-col [--mobile-villa-height:min(64vw,30svh,260px)]">
         {/* Main Hero Card (clipped background + content) */}
         <div className="relative flex-auto md:flex-1 md:min-h-0 flex flex-col justify-between rounded-[22px] sm:rounded-[28px] lg:rounded-[34px] overflow-hidden bg-[#133522] shadow-[0_24px_60px_rgba(20,30,15,0.12)]">
-          {/* Heritage garden background */}
+          {/* Modern villa background */}
           <div className="hero-sketch absolute inset-0 pointer-events-none select-none">
             <Image
-              src="/images/ohra-heritage-garden-hero.webp"
+              src="/images/ohra-modern-hero-scene.webp"
               alt=""
               fill
               preload={true}
@@ -144,9 +144,9 @@ export default function HeroSection() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Contact us on WhatsApp"
-                className="md:hidden w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white text-[#133522] flex items-center justify-center shadow-[0_6px_18px_rgba(0,0,0,0.16)] hover:scale-105 transition-transform shrink-0"
+                className="md:hidden w-11 h-11 text-[#C49A3A] drop-shadow-[0_2px_6px_rgba(0,0,0,0.45)] flex items-center justify-center hover:scale-105 transition-transform shrink-0"
               >
-                <WhatsAppIcon />
+                <WhatsAppIcon className="w-[28px] h-[28px]" />
               </a>
 
               <a
@@ -169,15 +169,15 @@ export default function HeroSection() {
                   mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"
                 }
                 onClick={() => setMobileMenuOpen((open) => !open)}
-                className="md:hidden w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white text-[#133522] flex items-center justify-center shadow-[0_6px_18px_rgba(0,0,0,0.16)] hover:brightness-95 transition cursor-pointer shrink-0"
+                className="md:hidden w-11 h-11 text-[#C49A3A] drop-shadow-[0_2px_6px_rgba(0,0,0,0.45)] flex items-center justify-center hover:scale-105 transition-transform cursor-pointer shrink-0"
               >
                 {mobileMenuOpen ? (
                   <svg
                     viewBox="0 0 24 24"
-                    className="w-[18px] h-[18px]"
+                    className="w-[25px] h-[25px]"
                     fill="none"
                     stroke="currentColor"
-                    strokeWidth="2.3"
+                    strokeWidth="2.6"
                     strokeLinecap="round"
                     aria-hidden="true"
                   >
@@ -187,16 +187,13 @@ export default function HeroSection() {
                 ) : (
                   <svg
                     viewBox="0 0 24 24"
-                    className="w-[18px] h-[18px]"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.3"
-                    strokeLinecap="round"
+                    className="w-[28px] h-[28px]"
+                    fill="currentColor"
                     aria-hidden="true"
                   >
-                    <path d="M4 7h16" />
-                    <path d="M4 12h16" />
-                    <path d="M4 17h16" />
+                    <circle cx="12" cy="5.5" r="2.5" />
+                    <circle cx="12" cy="12" r="2.5" />
+                    <circle cx="12" cy="18.5" r="2.5" />
                   </svg>
                 )}
               </button>
@@ -228,7 +225,7 @@ export default function HeroSection() {
                   href={`#${item.id}`}
                   tabIndex={mobileMenuOpen ? 0 : -1}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="flex items-center justify-between rounded-[16px] px-4 py-3 font-display text-[13px] font-bold tracking-[0.04em] uppercase text-[#8A6820] hover:bg-[#FBF5E6] hover:text-[#6B4E13] active:bg-[#F5E9CE] transition-colors"
+                  className="flex items-center justify-between rounded-[16px] px-4 py-3 font-display text-[13px] font-bold tracking-[0.04em] uppercase text-[#8A6820] hover:bg-[#f6e6bb] hover:text-[#6B4E13] active:bg-[#F5E9CE] transition-colors"
                 >
                   <span>{item.label}</span>
                   <span className="text-[#A67F2E]">
@@ -252,47 +249,63 @@ export default function HeroSection() {
 
               <div className="w-[clamp(230px,min(76vw,26vh),340px)] md:w-[clamp(270px,min(44vw,60vh),560px)]">
                 <Image
-                  src="/logos/PNG.png"
-                  alt="OHRA — Curating Places, Creating Stories"
+                  src="/logos/logo-hero.png"
+                  alt="OHRA"
                   width={737}
-                  height={270}
+                  height={209}
                   preload={true}
                   className="w-full h-auto object-contain select-none drop-shadow-[0_10px_28px_rgba(0,0,0,0.45)]"
                 />
               </div>
 
-              <p className="hidden md:block mt-[clamp(12px,2.2vh,24px)] max-w-[480px] text-[clamp(13px,min(1.15vw,2vh),17px)] leading-[1.42] tracking-[0.01em] text-white/92 font-normal">
-                Property Management | Hospitality | Real Estate | Experiences
-              </p>
+              <div
+                aria-label="Service highlights"
+                className="mt-3 md:mt-[clamp(14px,2.2vh,24px)] flex flex-wrap items-center justify-center md:justify-start gap-x-3.5 sm:gap-x-4 md:gap-x-5 gap-y-1.5 max-w-full md:max-w-[600px]"
+              >
+                {[
+                  "Property Management",
+                  "Hospitality",
+                  "Real Estate",
+                  "Experiences",
+                ].map((label) => (
+                  <a
+                    key={label}
+                    href="#services"
+                    className="group/svc inline-flex items-center gap-1 pb-[2px] border-b border-[#D6B35F]/50 hover:border-[#F3EBA0] font-serif-editorial font-semibold text-[clamp(14.5px,min(3.8vw,2.1vh),17.5px)] md:text-[clamp(16px,min(1.38vw,2.25vh),21px)] leading-[1.22] tracking-[0.03em] text-[#E6CD82] hover:text-[#F5ECA3] drop-shadow-[0_2px_10px_rgba(0,0,0,0.68)] transition-all duration-200 hover:-translate-y-[1px] whitespace-nowrap"
+                  >
+                    <span>{label}</span>
+                    <svg
+                      aria-hidden="true"
+                      viewBox="0 0 12 12"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="w-[10px] h-[10px] md:w-[11px] md:h-[11px] text-[#D6B35F] group-hover/svc:text-[#F5ECA3] group-hover/svc:translate-x-[1.5px] group-hover/svc:-translate-y-[1.5px] transition-transform shrink-0"
+                    >
+                      <path d="M2.5 9.5 9.5 2.5M4 2.5h5.5V8" />
+                    </svg>
+                  </a>
+                ))}
+              </div>
 
-              <div className="mt-5 md:mt-[clamp(14px,2.8vh,30px)] flex flex-wrap items-center justify-center md:justify-start gap-2.5 sm:gap-3.5">
+              <div className="mt-5 md:mt-[clamp(14px,2.8vh,30px)]">
                 <button
                   type="button"
                   onClick={() => {
                     setSubmitted(false);
                     setModalOpen(true);
                   }}
-                  className="group inline-flex items-center gap-3 sm:gap-4 rounded-full bg-[#133522] hover:bg-[#0D2719] transition-colors pl-5 sm:pl-7 pr-1.5 sm:pr-2 py-1.5 sm:py-2 text-white shadow-[0_12px_28px_rgba(12,50,20,0.38)] cursor-pointer"
+                  className="group inline-flex items-center gap-3 sm:gap-4 rounded-full border border-[#F6EBB5]/60 bg-[linear-gradient(135deg,#C49A3A_0%,#DBB85E_46%,#EEDB8F_80%,#FBF5DF_100%)] hover:brightness-[1.04] active:scale-[0.99] transition-all pl-5 sm:pl-7 pr-1.5 sm:pr-2 py-1.5 sm:py-2 text-[#133522] shadow-[0_12px_30px_rgba(0,0,0,0.32),0_4px_18px_rgba(219,184,94,0.3)] cursor-pointer"
                 >
-                  <span className="text-[clamp(12.5px,min(3.2vw,1.9vh),15px)] md:text-[clamp(13.5px,min(1.05vw,1.9vh),16px)] font-medium tracking-[-0.01em] whitespace-nowrap">
+                  <span className="text-[clamp(12.5px,min(3.2vw,1.9vh),15px)] md:text-[clamp(13.5px,min(1.05vw,1.9vh),16px)] font-semibold tracking-[-0.01em] whitespace-nowrap">
                     Get in Touch
                   </span>
-                  <span className="w-8 h-8 sm:w-9 sm:h-9 lg:w-10 lg:h-10 rounded-full bg-white text-[#133522] flex items-center justify-center transition-transform group-hover:translate-x-0.5 shrink-0">
+                  <span className="w-8 h-8 sm:w-9 sm:h-9 lg:w-10 lg:h-10 rounded-full bg-[#133522] text-[#F6EBB5] flex items-center justify-center transition-transform group-hover:translate-x-0.5 shrink-0">
                     <ChevronRightIcon />
                   </span>
                 </button>
-
-                <a
-                  href="#services"
-                  className="group inline-flex items-center gap-3 sm:gap-4 rounded-full bg-white/95 hover:bg-white transition-colors pl-5 sm:pl-6 pr-1.5 sm:pr-2 py-1.5 sm:py-2 text-[#133522] shadow-[0_12px_28px_rgba(12,50,20,0.28)]"
-                >
-                  <span className="text-[clamp(12.5px,min(3.2vw,1.9vh),15px)] md:text-[clamp(13.5px,min(1.05vw,1.9vh),16px)] font-medium tracking-[-0.01em] whitespace-nowrap">
-                    Our Services
-                  </span>
-                  <span className="w-8 h-8 sm:w-9 sm:h-9 lg:w-10 lg:h-10 rounded-full bg-[#133522] text-white flex items-center justify-center transition-transform group-hover:translate-x-0.5 shrink-0">
-                    <ChevronRightIcon />
-                  </span>
-                </a>
               </div>
             </div>
 
@@ -329,13 +342,13 @@ export default function HeroSection() {
           </svg>
         </div>
 
-        {/* Floating garden sculpture */}
+        {/* Floating modern villa */}
         <div className="absolute z-20 pointer-events-none inset-x-4 bottom-2 h-[var(--mobile-villa-height)] md:left-auto md:right-[1.2%] lg:right-[2%] md:bottom-[calc(-1*clamp(48px,8.6vh,98px))] md:h-[clamp(280px,62vh,680px)] md:max-w-[43vw] flex items-end justify-center md:justify-end">
           <Image
-            src="/images/ohra-floating-sculpture.webp"
-            alt="Brass ring sculpture on a floating stone garden terrace"
-            width={1217}
-            height={1293}
+            src="/images/ohra-modern-hero-villa.webp"
+            alt="Modern tropical villa with an infinity pool on a floating terrace"
+            width={1254}
+            height={1254}
             preload={true}
             className="h-full w-auto object-contain select-none drop-shadow-[0_12px_16px_rgba(16,24,12,0.42)] md:drop-shadow-[0_22px_28px_rgba(16,24,12,0.42)]"
           />
@@ -348,7 +361,7 @@ export default function HeroSection() {
       <div className="relative shrink-0 rounded-[20px] sm:rounded-full overflow-hidden min-h-[54px] sm:min-h-[68px] lg:min-h-[clamp(68px,9vh,94px)] px-4 sm:px-8 lg:px-12 py-2.5 sm:py-3.5 flex items-center shadow-[0_12px_32px_rgba(25,38,16,0.12)]">
         <div className="absolute inset-0 pointer-events-none select-none">
           <Image
-            src="/images/ohra-heritage-garden-hero.webp"
+            src="/images/ohra-modern-hero-scene.webp"
             alt=""
             fill
             sizes="100vw"
@@ -422,7 +435,7 @@ export default function HeroSection() {
                 type="button"
                 onClick={() => setModalOpen(false)}
                 aria-label="Close dialog"
-                className="w-8 h-8 rounded-full bg-[#F2F4F1] text-[#3B423C] flex items-center justify-center hover:bg-[#E5E9E3] cursor-pointer"
+                className="w-8 h-8 rounded-full bg-[#f2e1b3] text-[#3B423C] flex items-center justify-center hover:bg-[#E5D3AB] cursor-pointer"
               >
                 ×
               </button>
@@ -449,7 +462,7 @@ export default function HeroSection() {
                     min="100"
                     required
                     placeholder="e.g. 5000"
-                    className="w-full rounded-xl border border-[#DCE1DB] px-3.5 py-2.5 text-[14px] outline-none focus:border-[#133522]"
+                    className="w-full rounded-xl border border-[#D9C499] px-3.5 py-2.5 text-[14px] outline-none focus:border-[#133522]"
                   />
                 </div>
                 <div>
@@ -460,7 +473,7 @@ export default function HeroSection() {
                     type="tel"
                     required
                     placeholder="+91 8590128185"
-                    className="w-full rounded-xl border border-[#DCE1DB] px-3.5 py-2.5 text-[14px] outline-none focus:border-[#133522]"
+                    className="w-full rounded-xl border border-[#D9C499] px-3.5 py-2.5 text-[14px] outline-none focus:border-[#133522]"
                   />
                 </div>
                 <button

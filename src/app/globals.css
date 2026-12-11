@@ -5,6 +5,10 @@
   --foreground: #133522;
 }
 
+@theme {
+  --color-white: #f8e9bf;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -148,7 +152,7 @@ body {
 
 .hero-plane, .hero-hills, .hero-pin {
   position: absolute;
-  color: #fff9e8;
+  color: #f8e7b4;
   opacity: .8;
 }
 .hero-plane {
@@ -181,7 +185,7 @@ body {
   color: #526644;
   transform-origin: 22% 85%;
 }
-#services button:has(.service-sketch) { background: #f9f8f1; }
+#services button:has(.service-sketch) { background: #f6e7bf; }
 #services h2, #our-properties h2 {
   font-family: var(--font-serif-editorial);
   font-weight: 400;
@@ -202,11 +206,11 @@ body {
 .sejour-signature small { display: block; margin: .35rem .2em 0 0; font: 600 clamp(11px, 1vw, 16px)/1.2 var(--font-sans); letter-spacing: .12em; }
 .sejour-intro { border-left: 1px solid #aa925a80; padding-left: 9%; }
 .sejour-intro h2 { font: 400 clamp(25px, 2.75vw, 46px)/1.02 var(--font-serif-editorial); letter-spacing: -.035em; }
-.sejour-intro p { margin: .65rem 0 .9rem; max-width: 32ch; font-size: clamp(12px, 1vw, 16px); line-height: 1.45; color: #f2ebd9; }
+.sejour-intro p { margin: .65rem 0 .9rem; max-width: 32ch; font-size: clamp(12px, 1vw, 16px); line-height: 1.45; color: #f4e4b6; }
 .sejour-intro a { display: inline-flex; gap: 1em; align-items: center; background: #e8c87d; color: #233423; padding: .55em 1.15em; border-radius: 2em; font-weight: 600; font-size: 14px; }
 .sejour-shore { position: absolute; bottom: 1%; left: 0; width: 26%; z-index: -1; color: #c9a95f; }
 .sejour-prints { position: relative; aspect-ratio: 1.98; }
-.sejour-print { position: absolute; width: 63%; height: 91%; top: 1%; left: 1%; border: clamp(4px, .5vw, 8px) solid #faf3df; transform: rotate(-7deg); box-shadow: 0 5px 12px #00190c70; }
+.sejour-print { position: absolute; width: 63%; height: 91%; top: 1%; left: 1%; border: clamp(4px, .5vw, 8px) solid #f6e4b0; transform: rotate(-7deg); box-shadow: 0 5px 12px #00190c70; }
 .sejour-print:last-child { width: 49%; height: 80%; top: 26%; left: 51%; transform: rotate(9deg); }
 .sejour-print img { object-fit: cover; }
 .sejour-route, .sejour-sun { position: absolute; width: 24%; }
@@ -218,7 +222,7 @@ body {
   .sejour-shore { width: 36%; }
   .sejour-signature { font-size: clamp(38px, 10vw, 60px); }
 }
-#pricing [data-scroll-reveal].min-w-0 { background: #faf2e3; }
+#pricing [data-scroll-reveal].min-w-0 { background: #f7e7bc; }
 #pricing .min-w-0 .w-11 { color: #713e28; background: #ead6b8; }
 #pricing .min-w-0 button { background: #623e30; }
 #pricing .min-w-0 button span:last-child { background: #edd6b4; color: #563824; }

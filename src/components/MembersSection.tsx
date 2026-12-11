@@ -83,7 +83,7 @@ export default function MembersSection() {
           {members.map(({ name, portrait, title, description, prop, artwork, accent }) => (
             <li
               key={name}
-              className="group flex w-[calc(50%-5px)] max-w-[212px] flex-col overflow-hidden rounded-2xl border border-[#DDE3D8] bg-[#FFFEFB] shadow-[0_4px_12px_rgba(25,48,31,0.05)] sm:w-[calc((100%-2rem)/3)] lg:w-[calc((100%-3rem)/4)]"
+              className="group flex w-[calc(50%-5px)] max-w-[212px] flex-col overflow-hidden rounded-2xl border border-[#DDE3D8] bg-[#f8e9bf] shadow-[0_4px_12px_rgba(25,48,31,0.05)] sm:w-[calc((100%-2rem)/3)] lg:w-[calc((100%-3rem)/4)]"
             >
               <div className="grid aspect-[2/1] grid-cols-[1.08fr_1fr] overflow-hidden border-b border-[#E7E9DF]">
                 <div className="relative overflow-hidden bg-[#DCE3D8]">

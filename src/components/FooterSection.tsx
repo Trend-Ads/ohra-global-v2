@@ -94,13 +94,13 @@ export default function FooterSection() {
           </ol>
         </section>
 
-        <div data-scroll-reveal className="mt-6 overflow-hidden rounded-[20px] bg-[#0c291d] text-[#f7efd9] shadow-[0_18px_45px_rgba(16,38,18,0.16)] sm:mt-8 sm:rounded-[24px]">
+        <div data-scroll-reveal className="mt-6 overflow-hidden rounded-[20px] bg-[#0c291d] text-[#f5e4b2] shadow-[0_18px_45px_rgba(16,38,18,0.16)] sm:mt-8 sm:rounded-[24px]">
           <div className="grid grid-cols-[.7fr_1fr] items-center gap-3 p-4 sm:grid-cols-[23%_minmax(0,29%)] sm:gap-6 sm:p-6">
             <Image src="/doodles/footer-gold-tree.png" alt="" width={640} height={486} className="h-auto w-full self-end" />
             <div>
               <h2 className="font-serif-editorial text-[clamp(25px,3vw,52px)] leading-none text-[#e4c579]">The People<br />Behind OHRA</h2>
               <div aria-hidden="true" className="my-2.5 md:my-3 h-px w-12 bg-[#d6ba76]" />
-              <p className="md:hidden font-serif-editorial italic text-[15px] leading-snug text-[#f7efd9]/90">&ldquo;Curating places, creating stories.&rdquo;</p>
+              <p className="md:hidden font-serif-editorial italic text-[15px] leading-snug text-[#f5e4b2]/90">&ldquo;Curating places, creating stories.&rdquo;</p>
               <p className="hidden md:block max-w-[29ch] text-sm leading-relaxed">A passionate team of hospitality, real estate and experience professionals curating exceptional spaces and outcomes.</p>
             </div>
 
@@ -223,7 +223,7 @@ export default function FooterSection() {
                 type="button"
                 onClick={() => setQuoteOpen(false)}
                 aria-label="Close dialog"
-                className="w-8 h-8 rounded-full bg-[#F2F4F1] text-[#3B423C] flex items-center justify-center hover:bg-[#E5E9E3] cursor-pointer"
+                className="w-8 h-8 rounded-full bg-[#f2e1b3] text-[#3B423C] flex items-center justify-center hover:bg-[#E5D3AB] cursor-pointer"
               >
                 ×
               </button>
@@ -250,7 +250,7 @@ export default function FooterSection() {
                     min="100"
                     required
                     placeholder="e.g. 6000"
-                    className="w-full rounded-xl border border-[#DCE1DB] px-3.5 py-2.5 text-[14px] outline-none focus:border-[#133522]"
+                    className="w-full rounded-xl border border-[#D9C499] px-3.5 py-2.5 text-[14px] outline-none focus:border-[#133522]"
                   />
                 </div>
                 <div>
@@ -261,7 +261,7 @@ export default function FooterSection() {
                     type="tel"
                     required
                     placeholder="+91 8590128185"
-                    className="w-full rounded-xl border border-[#DCE1DB] px-3.5 py-2.5 text-[14px] outline-none focus:border-[#133522]"
+                    className="w-full rounded-xl border border-[#D9C499] px-3.5 py-2.5 text-[14px] outline-none focus:border-[#133522]"
                   />
                 </div>
                 <button

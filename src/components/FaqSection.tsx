@@ -63,7 +63,7 @@ export default function FaqSection() {
           data-scroll-reveal
           className="lg:col-span-5 flex flex-col items-start lg:sticky lg:top-24"
         >
-          <span className="inline-flex items-center rounded-full bg-white border border-[#E4E7E1] px-5 py-2 text-[13px] sm:text-[13.5px] font-medium text-[#2A302B] shadow-[0_2px_10px_rgba(0,0,0,0.03)]">
+          <span className="inline-flex items-center rounded-full bg-white border border-[#DECBA2] px-5 py-2 text-[13px] sm:text-[13.5px] font-medium text-[#2A302B] shadow-[0_2px_10px_rgba(0,0,0,0.03)]">
             FAQs
           </span>
 
@@ -111,7 +111,7 @@ export default function FaqSection() {
               <div
                 key={item.number}
                 data-scroll-reveal
-                className="rounded-[20px] sm:rounded-[24px] bg-white border border-[#E5E9E1] shadow-[0_10px_28px_rgba(20,30,15,0.04)] overflow-hidden transition-colors"
+                className="rounded-[20px] sm:rounded-[24px] bg-white border border-[#E5D3AB] shadow-[0_10px_28px_rgba(20,30,15,0.04)] overflow-hidden transition-colors"
               >
                 <button
                   id={buttonId}

@@ -78,7 +78,7 @@ export default function FloatingNavbar() {
             toggleRef.current?.focus();
           }
         }}
-        className="flex items-center justify-between gap-2 lg:gap-4 rounded-full bg-white/92 backdrop-blur-md border border-[#E2E6DE] px-2.5 sm:px-3.5 py-1.5 shadow-[0_14px_38px_rgba(20,30,15,0.12)]"
+        className="flex items-center justify-between gap-2 lg:gap-4 rounded-full bg-white/92 backdrop-blur-md border border-[#DECAA2] px-2.5 sm:px-3.5 py-1.5 shadow-[0_14px_38px_rgba(20,30,15,0.12)]"
       >
         {/* Left: OHRA Logo + Quick Messengers (lg+) */}
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
@@ -104,7 +104,7 @@ export default function FloatingNavbar() {
             rel="noopener noreferrer"
             aria-label="Contact us on WhatsApp"
             tabIndex={visible ? 0 : -1}
-            className="hidden lg:flex w-8 h-8 rounded-full bg-[#F3F6F0] hover:bg-[#E5ECE0] text-[#133522] items-center justify-center transition-colors shrink-0"
+            className="hidden lg:flex w-8 h-8 rounded-full bg-[#f4e5b9] hover:bg-[#E5ECE0] text-[#133522] items-center justify-center transition-colors shrink-0"
           >
             <WhatsAppIcon />
           </a>
@@ -114,7 +114,7 @@ export default function FloatingNavbar() {
             rel="noopener noreferrer"
             aria-label="Email OHRA"
             tabIndex={visible ? 0 : -1}
-            className="hidden lg:flex w-8 h-8 rounded-full bg-[#F3F6F0] hover:bg-[#E5ECE0] text-[#133522] items-center justify-center transition-colors shrink-0"
+            className="hidden lg:flex w-8 h-8 rounded-full bg-[#f4e5b9] hover:bg-[#E5ECE0] text-[#133522] items-center justify-center transition-colors shrink-0"
           >
             <TelegramIcon />
           </a>
@@ -130,7 +130,7 @@ export default function FloatingNavbar() {
           }
           tabIndex={visible ? 0 : -1}
           onClick={() => setMobileMenuOpen((open) => !open)}
-          className="order-last flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#F3F6F0] text-[#133522] transition-colors hover:bg-[#E5ECE0] md:hidden"
+          className="order-last flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#f4e5b9] text-[#133522] transition-colors hover:bg-[#E5ECE0] md:hidden"
         >
           <svg
             viewBox="0 0 24 24"
@@ -169,7 +169,7 @@ export default function FloatingNavbar() {
                 className={`font-display text-[13px] md:text-[11.5px] lg:text-[12.5px] font-bold tracking-[0.04em] uppercase whitespace-nowrap rounded-[16px] md:rounded-full px-4 md:px-2.5 lg:px-3.5 py-3 md:py-1.5 transition-colors ${
                   isActive
                     ? "bg-[#F7EBD1] text-[#6B4E13] md:bg-[#E6F4DD] md:text-[#133522]"
-                    : "text-[#8A6820] hover:bg-[#FBF5E6] hover:text-[#6B4E13] md:text-[#133522] md:hover:bg-transparent md:hover:text-[#1E5436]"
+                    : "text-[#8A6820] hover:bg-[#f6e6bb] hover:text-[#6B4E13] md:text-[#133522] md:hover:bg-transparent md:hover:text-[#1E5436]"
                 }`}
               >
                 {link.label}
