@@ -200,31 +200,28 @@ export default function BotanicalTeamSection() {
   return (
     <section className="relative w-full py-14 sm:py-20 lg:py-24 overflow-x-clip">
       <div className="relative w-full pl-4 sm:pl-8 lg:pl-[17%] pr-4 sm:pr-8 lg:pr-[6%]">
-        {/* Editorial 2-Line Headline */}
         <h2
           data-scroll-reveal
           className="font-display font-normal text-[clamp(28px,3.8vw,56px)] leading-[1.16] tracking-[-0.025em] text-[#133522]"
         >
-          Words of Trust.
-          <br />
-          <span className="inline-block rounded-full bg-[#D1ECC2] px-4 sm:px-6 py-0.5 mr-2 sm:mr-3">
-            Client
-          </span>
-          Testimonials.
+          Testimonials
         </h2>
-
-        <svg aria-hidden="true" viewBox="0 0 138 136" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="pointer-events-none absolute right-4 top-[5.5rem] z-10 w-20 text-[#4a6048] sm:right-8 sm:top-0 sm:w-32 lg:w-44">
-          <path d="M40 24l-1-10q2-6 7-3l2 12m-6 20 2 14m6-15 1 13m-6 22 6 53m2-54 6 53M14 30l54-9 15 7-13 11-54 8Zm55 24L17 61 6 73l15 8 53-7-3-8Z" />
-          <path d="m19 34 15-3m22 0 15-3M16 72l18-3m24 0 10-2M48 132q-7-16-17-21m43 21q-1-14-8-20m15 20q-6-23-1-34m5 34q4-31 17-44-8 16-10 42m5 0q13-25 31-33-13 12-24 33m4 0q11-13 24-14m-18 16q11-6 23-4" />
-        </svg>
 
         {/* Centerpiece Row */}
         <div
           data-scroll-reveal="photo"
-          className="relative mt-20 sm:mt-24 lg:mt-28"
+          className="relative mt-6 sm:mt-8"
         >
-          {/* Warm Taupe Rounded Pill */}
-          <div className="relative rounded-[32px] sm:rounded-full bg-[#C3BBB0] h-[155px] sm:h-[205px] lg:h-[240px] flex items-center justify-between px-6 sm:px-10 lg:px-12">
+          {/* Guestbook banner */}
+          <div className="relative overflow-hidden rounded-[32px] sm:rounded-full bg-[#234031] h-[155px] sm:h-[205px] lg:h-[240px] flex items-center justify-between px-6 sm:px-10 lg:px-12">
+            <Image
+              src="/images/ohra-testimonials-guestbook.webp"
+              alt="An open guestbook and fountain pen on a Kerala veranda"
+              fill
+              sizes="(min-width: 1024px) 77vw, 100vw"
+              className="object-cover object-center"
+            />
+            <div aria-hidden="true" className="absolute inset-0 bg-linear-to-r from-[#09281c]/80 via-transparent to-[#09281c]/80" />
             {/* Left Pill Tags */}
             <div className="hidden md:flex items-center gap-2.5 relative z-20">
               {PILL_LEFT.map((tag) => (
@@ -251,16 +248,6 @@ export default function BotanicalTeamSection() {
               ))}
             </div>
 
-            {/* Overlapping Botanical Moss & Orchid Tray */}
-            <div className="pointer-events-none select-none absolute left-1/2 -translate-x-1/2 bottom-[-10px] sm:bottom-[-12px] z-10 w-[265px] sm:w-[355px] lg:w-[425px] xl:w-[465px]">
-              <Image
-                src="/images/botanical-tray.png"
-                alt="Sculpted green moss, driftwood, and white orchids arranged on a slate tray"
-                width={950}
-                height={733}
-                className="w-full h-auto object-contain drop-shadow-[0_14px_22px_rgba(30,25,18,0.16)]"
-              />
-            </div>
           </div>
 
           {/* Mobile Tag Row */}

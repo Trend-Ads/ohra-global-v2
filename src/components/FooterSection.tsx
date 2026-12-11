@@ -95,7 +95,10 @@ export default function FooterSection() {
         </section>
 
         <div data-scroll-reveal className="mt-6 overflow-hidden rounded-[20px] bg-[#0c291d] text-[#f5e4b2] shadow-[0_18px_45px_rgba(16,38,18,0.16)] sm:mt-8 sm:rounded-[24px]">
-          <div className="grid grid-cols-[.7fr_1fr] items-center gap-3 p-4 sm:grid-cols-[23%_minmax(0,29%)] sm:gap-6 sm:p-6">
+          <div className="flex justify-center p-4 md:hidden">
+            <Image src="/logos/PNG.png" alt="OHRA" width={737} height={270} className="h-auto w-[182px] sm:w-[200px]" />
+          </div>
+          <div className="hidden items-center md:grid md:grid-cols-[23%_minmax(0,29%)] md:gap-6 md:p-6">
             <Image src="/doodles/footer-gold-tree.png" alt="" width={640} height={486} className="h-auto w-full self-end" />
             <div>
               <h2 className="font-serif-editorial text-[clamp(25px,3vw,52px)] leading-none text-[#e4c579]">The People<br />Behind OHRA</h2>
@@ -109,11 +112,11 @@ export default function FooterSection() {
           <div className="relative grid grid-cols-2 gap-x-4 gap-y-6 border-t border-[#d6ba76]/65 px-5 py-7 sm:gap-x-8 sm:px-10 md:grid-cols-3 lg:grid-cols-[23%_19%_21%_1fr] lg:gap-x-0 lg:px-12">
           <Image src="/doodles/footer-gold-backwaters.png" alt="" width={640} height={375} className="pointer-events-none absolute bottom-0 right-0 h-auto w-32 opacity-65 sm:w-44 lg:w-52" />
 
-          <div className="relative col-span-2 md:col-span-1">
+          <div className="relative hidden md:block">
             <Image src="/logos/PNG.png" alt="OHRA" width={737} height={270} className="h-auto w-full max-w-[170px] sm:max-w-[190px]" />
           </div>
 
-          <div className="relative space-y-1.5 text-[12px] sm:text-[13px] lg:border-l lg:border-[#d6ba76]/35 lg:pl-5">
+          <div className="relative space-y-1.5 pt-[81px] text-[12px] sm:text-[13px] md:pt-0 lg:border-l lg:border-[#d6ba76]/35 lg:pl-5">
             <h3 className="font-serif-editorial text-lg text-[#e4c579]">Get in Touch</h3>
             <a className="block hover:underline" href="tel:+918590128185">+91 85901 28185</a>
             <a className="block break-all sm:break-words hover:underline" href="mailto:admin@ohraglobal.com">admin@ohraglobal.com</a>
@@ -131,8 +134,9 @@ export default function FooterSection() {
           </nav>
 
           <div className="relative text-[13px] lg:border-l lg:border-[#d6ba76]/35 lg:pl-5">
+            <Image src="/doodles/footer-gold-tree.png" alt="" width={640} height={486} className="mb-1.5 h-auto w-[88px] max-w-full -translate-x-2 -scale-x-100 md:hidden" />
             <h3 className="font-serif-editorial text-lg text-[#e4c579]">Follow Us</h3>
-            <div className="mt-2.5 flex items-center gap-2.5 text-[#e4c579]">
+            <div className="mt-2.5 flex items-center gap-2.5 text-[#e4c579] max-md:[&_svg]:size-4 max-md:[&>a]:relative max-md:[&>a]:before:absolute max-md:[&>a]:before:-inset-1 max-md:[&>a]:size-8 max-md:[&>span]:size-8">
               <a
                 href="https://wa.me/918590128185"
                 target="_blank"
