@@ -103,24 +103,26 @@ const SERVICES: Record<string, ServiceItem> = {
 function ServiceCard({
   item,
   onSelect,
+  className = "",
 }: {
   item: ServiceItem;
   onSelect: (item: ServiceItem) => void;
+  className?: string;
 }) {
   return (
     <button
       data-scroll-reveal
       type="button"
       onClick={() => onSelect(item)}
-      className="group text-left rounded-[22px] sm:rounded-[26px] bg-linear-to-br from-[#f4dea2] to-[#e7c575] p-5 sm:p-6 flex flex-col justify-between shadow-[0_12px_32px_rgba(0,0,0,0.12)] hover:-translate-y-0.5 transition-transform cursor-pointer"
+      className={`group text-left rounded-[18px] sm:rounded-[26px] bg-linear-to-br from-[#f4dea2] to-[#e7c575] p-3.5 sm:p-6 flex flex-col justify-between shadow-[0_12px_32px_rgba(0,0,0,0.12)] hover:-translate-y-0.5 transition-transform cursor-pointer ${className}`}
     >
-      <h3 className="font-display font-bold text-[19px] sm:text-[21px] leading-[1.15] tracking-[-0.015em] text-[#133522]">
+      <h3 className="font-display font-bold text-[15px] sm:text-[21px] leading-[1.15] tracking-[-0.015em] text-[#133522]">
         {item.title}
       </h3>
 
-      <div className="mt-7 sm:mt-8 flex items-end justify-between gap-3">
+      <div className="mt-4 sm:mt-8 flex items-end justify-between gap-2 sm:gap-3">
         <div className="min-w-0">
-          <p className="text-[12.5px] sm:text-[13.5px] leading-[1.36] text-[#353C36]">
+          <p className="text-[11px] sm:text-[13.5px] leading-[1.32] sm:leading-[1.36] text-[#353C36]">
             <span className="text-[#1E5436] font-medium">{item.highlight}</span>{" "}
             {item.rest}
           </p>
@@ -132,13 +134,13 @@ function ServiceCard({
             strokeWidth="1.55"
             strokeLinecap="round"
             strokeLinejoin="round"
-            className="pointer-events-none mt-2 h-auto w-20 text-[#536744] sm:w-24"
+            className="pointer-events-none mt-1.5 sm:mt-2 h-auto w-14 text-[#536744] sm:w-24"
           >
             <path d={item.doodle} />
           </svg>
         </div>
 
-        <span className="w-10 h-10 rounded-full bg-[#133522] group-hover:bg-[#0D2719] text-white flex items-center justify-center shrink-0 transition-transform group-hover:scale-105">
+        <span className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-[#133522] group-hover:bg-[#0D2719] text-white flex items-center justify-center shrink-0 transition-transform group-hover:scale-105">
           <ArrowUpRightIcon />
         </span>
       </div>
@@ -156,7 +158,7 @@ export default function ServicesSection() {
       id="services"
       className="w-full px-3 sm:px-5 lg:px-6 pb-12 sm:pb-16 lg:pb-24"
     >
-      <div className="relative rounded-[24px] sm:rounded-[30px] lg:rounded-[34px] overflow-hidden bg-[#133522] p-5 sm:p-8 lg:p-10 xl:p-12 shadow-[0_24px_60px_rgba(20,30,15,0.12)]">
+      <div className="relative rounded-[24px] sm:rounded-[30px] lg:rounded-[34px] overflow-hidden bg-[#133522] p-3.5 sm:p-8 lg:p-10 xl:p-12 shadow-[0_24px_60px_rgba(20,30,15,0.12)]">
         {/* Blurred forest house background */}
         <div className="absolute inset-0 pointer-events-none select-none">
           <Image
@@ -191,7 +193,7 @@ export default function ServicesSection() {
         </div>
 
         {/* Asymmetric Bento Grid */}
-        <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1fr_1.04fr_0.74fr_1fr] gap-3.5 sm:gap-4 lg:auto-rows-[minmax(195px,1fr)]">
+        <div className="relative z-10 grid grid-cols-2 lg:grid-cols-[1fr_1.04fr_0.74fr_1fr] gap-2.5 sm:gap-4 lg:auto-rows-[minmax(195px,1fr)]">
           {/* Residential property management */}
           <ServiceCard item={SERVICES.residential} onSelect={setSelectedService} />
 
@@ -233,6 +235,7 @@ export default function ServicesSection() {
           <ServiceCard
             item={SERVICES.potential}
             onSelect={setSelectedService}
+            className="col-span-2 md:col-span-1"
           />
         </div>
       </div>
