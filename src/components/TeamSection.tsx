@@ -111,6 +111,53 @@ export default function TeamSection() {
             ))}
           </div>
 
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 select-none">
+            <div className="text-[#986508] opacity-25">
+              {[
+                ["sunrise", "left-[4%] top-[4%]", "M3 35q19-2 42 0M12 32a12 12 0 0 1 24 0M24 14V6m-9 11-5-6m23 6 5-7M8 25l-6-2m38 1 5-3M12 40l18 1"],
+                ["seabirds", "left-[42%] top-[16%]", "M3 17q8-3 15 6 4-11 15-12M23 30q6-3 10 3 4-8 12-8"],
+                ["pin", "right-[6%] top-[26%] rotate-12", "M25 37Q5 18 15 8q9-9 18 0 10 11-8 29ZM29 16a5 5 0 1 1-10 0 5 5 0 1 1 10 0M16 37q-13 4 8 5t9-5"],
+                ["leaf", "left-[14%] top-[39%] -rotate-12", "M8 45Q20 23 38 8M13 36Q1 9 43 4q-1 33-30 32ZM20 27l-2-10m4 8 11-2"],
+                ["sparkles", "left-[46%] top-[53%]", "M17 12q2 14 14 15-12 1-14 16-2-14-14-16 12-2 14-15ZM36 3q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9Z"],
+              ].map(([name, position, path]) => (
+                <svg
+                  key={name}
+                  className={`absolute w-9 sm:w-12 ${position}`}
+                  viewBox="0 0 48 48"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d={path} />
+                </svg>
+              ))}
+            </div>
+            {[
+              ["flight", "right-[3%] top-[6%] w-20 rotate-6 sm:w-28"],
+              ["keys", "left-[2%] top-[21%] w-16 -rotate-12 sm:w-20"],
+              ["waves", "left-[48%] top-[33%] w-14 rotate-6 sm:w-20"],
+              ["villa", "right-[2%] top-[46%] w-20 -rotate-6 sm:w-24"],
+              ["flight", "left-[5%] top-[58%] w-16 -rotate-12 sm:w-24"],
+              ["waves", "left-[14%] bottom-[17%] w-20 -rotate-6 sm:w-24"],
+            ].map(([drawing, position]) => (
+              <span
+                key={position}
+                className={`absolute aspect-[11/6] bg-[#986508] opacity-25 mask-contain mask-center mask-no-repeat ${position}`}
+                style={{ maskImage: `url('/doodles/${drawing}.svg')` }}
+              />
+            ))}
+            <Image
+              src="/doodles/founder-gold-dhow.png"
+              alt=""
+              width={1100}
+              height={367}
+              sizes="(max-width: 640px) 60vw, 260px"
+              className="absolute bottom-[9rem] right-3 h-auto w-3/5 max-w-[260px] opacity-30 sm:bottom-24"
+            />
+          </div>
+
           <div className="relative z-10 mt-6 flex flex-col gap-4 border-t border-[#7A5A1B]/30 pt-5 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p className="font-montserrat text-[13px] font-medium text-[#1D422C] sm:text-[13.5px]">

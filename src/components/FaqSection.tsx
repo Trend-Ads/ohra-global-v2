@@ -162,23 +162,27 @@ export default function FaqSection() {
 
           <div
             data-scroll-reveal
-            className="flex flex-col items-start justify-between gap-4 rounded-[22px] sm:rounded-[24px] bg-[#D1ECC2] p-5 sm:p-6 text-[#133522] sm:flex-row sm:items-center"
+            className="relative flex flex-col items-start justify-between gap-4 overflow-hidden rounded-[22px] sm:rounded-[24px] border border-[#F6EBB5]/85 bg-[linear-gradient(132deg,#C99F3D_0%,#E7C873_26%,#FBF0BD_50%,#D9B356_76%,#F3E098_100%)] p-5 sm:p-6 text-[#133522] shadow-[0_14px_34px_rgba(166,127,46,0.24),inset_0_1px_0_rgba(255,252,235,0.85)] sm:flex-row sm:items-center"
           >
-            <div>
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_16%_18%,rgba(255,253,240,0.55)_0%,transparent_48%),linear-gradient(112deg,transparent_34%,rgba(255,255,255,0.3)_48%,transparent_64%)]"
+            />
+            <div className="relative z-10">
               <p className="font-display text-[15.5px] sm:text-[16.5px] font-bold">
                 Still have questions?
               </p>
-              <p className="mt-1 font-montserrat font-normal tracking-[0.02em] text-[13px] leading-[1.5] text-[#1E5436]">
+              <p className="mt-1 font-montserrat font-medium tracking-[0.02em] text-[13px] leading-[1.5] text-[#173624]">
                 Speak directly with our Kochi team for tailored property advice.
               </p>
             </div>
             <a
               href="#contact"
-              className="group relative inline-flex shrink-0 items-center gap-3 overflow-hidden rounded-full border border-[#F6EBB5]/80 bg-[linear-gradient(132deg,#C49A3A_0%,#E7C873_30%,#FBF0BD_56%,#D8B154_78%,#F3E098_100%)] pl-5 pr-1.5 py-1.5 text-[13px] font-semibold text-[#133522] shadow-[0_10px_24px_rgba(166,127,46,0.28),inset_0_1px_0_rgba(255,252,235,0.85)] transition-all hover:brightness-[1.04] active:scale-[0.99]"
+              className="group relative z-10 inline-flex shrink-0 items-center gap-3 overflow-hidden rounded-full border border-[#FFF6D6]/90 ring-1 ring-[#133522]/20 bg-[linear-gradient(132deg,#C49A3A_0%,#E7C873_30%,#FBF0BD_56%,#D8B154_78%,#F3E098_100%)] pl-5 pr-1.5 py-1.5 text-[13px] font-semibold text-[#133522] shadow-[0_10px_24px_rgba(110,78,18,0.28),inset_0_1px_0_rgba(255,253,240,0.9)] transition-all hover:brightness-[1.04] active:scale-[0.99]"
             >
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_24%_20%,rgba(255,253,242,0.55)_0%,transparent_52%)]"
+                className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_24%_20%,rgba(255,253,242,0.58)_0%,transparent_52%)]"
               />
               <span className="relative z-10">Ask Our Team</span>
               <span className="relative z-10 w-7 h-7 rounded-full bg-[#133522] text-[#F6EBB5] flex items-center justify-center transition-transform group-hover:translate-x-0.5">

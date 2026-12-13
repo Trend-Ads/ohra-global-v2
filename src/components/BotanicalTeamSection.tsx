@@ -3,24 +3,6 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 
-const PILL_LEFT = ["Property", "Hospitality"];
-const PILL_RIGHT = ["Real Estate", "Experiences"];
-
-const CLIENT_GROUPS = [
-  {
-    name: "Residential Homeowners",
-    avatar: "/images/team-1.jpg",
-  },
-  {
-    name: "NRI & Holiday Villa Owners",
-    avatar: "/images/team-2.jpg",
-  },
-  {
-    name: "Commercial & Hospitality",
-    avatar: "/images/team-3.jpg",
-  },
-];
-
 interface ClientReview {
   name: string;
   initials: string;
@@ -131,19 +113,7 @@ const REVIEWS_ROW_TWO: ClientReview[] = [
   },
 ];
 
-function BrandCrescentMark() {
-  return (
-    <svg
-      viewBox="0 0 40 40"
-      className="w-9 h-9 text-[#133522]"
-      fill="currentColor"
-      aria-hidden="true"
-    >
-      <path d="M20 4a16 16 0 1 0 14.32 23.16 10.5 10.5 0 0 1-14.48-14.48A16 16 0 0 0 20 4Z" />
-      <circle cx="28" cy="24" r="5" />
-    </svg>
-  );
-}
+const reviews = [...REVIEWS_ROW_ONE, ...REVIEWS_ROW_TWO];
 
 function ReviewCard({ review }: { review: ClientReview }) {
   return (
@@ -156,7 +126,7 @@ function ReviewCard({ review }: { review: ClientReview }) {
           >
             ★★★★★
           </span>
-          <span className="rounded-full bg-[#D1ECC2] px-2.5 py-0.5 text-[10.5px] font-bold text-[#133522]">
+          <span className="rounded-full bg-[#ead08b] px-2.5 py-0.5 text-[10.5px] font-bold text-[#133522]">
             {review.tag}
           </span>
         </div>
@@ -186,7 +156,25 @@ function ReviewCard({ review }: { review: ClientReview }) {
 export default function BotanicalTeamSection() {
   const [modalMode, setModalMode] = useState<"team" | "work" | null>(null);
   const [sent, setSent] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [rotationPaused, setRotationPaused] = useState(false);
   const [reviewsPaused, setReviewsPaused] = useState(false);
+
+  useEffect(() => {
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const updateRotation = () => setRotationPaused(motion.matches);
+    updateRotation();
+    motion.addEventListener("change", updateRotation);
+    return () => motion.removeEventListener("change", updateRotation);
+  }, []);
+
+  useEffect(() => {
+    if (rotationPaused || modalMode) return;
+    const timer = window.setTimeout(() => {
+      setActiveIndex((activeIndex + 1) % reviews.length);
+    }, 8000);
+    return () => window.clearTimeout(timer);
+  }, [activeIndex, rotationPaused, modalMode]);
 
   useEffect(() => {
     if (!modalMode) return;
@@ -198,161 +186,133 @@ export default function BotanicalTeamSection() {
   }, [modalMode]);
 
   return (
-    <section className="relative w-full py-14 sm:py-20 lg:py-24 overflow-x-clip">
-      <div className="relative w-full pl-4 sm:pl-8 lg:pl-[17%] pr-4 sm:pr-8 lg:pr-[6%]">
-        <h2
-          data-scroll-reveal
-          className="font-display font-normal text-[clamp(28px,3.8vw,56px)] leading-[1.16] tracking-[-0.025em] text-[#133522]"
-        >
-          Testimonials
-        </h2>
-
-        {/* Centerpiece Row */}
-        <div
-          data-scroll-reveal="photo"
-          className="relative mt-6 sm:mt-8"
-        >
-          {/* Guestbook banner */}
-          <div className="relative overflow-hidden rounded-[32px] sm:rounded-full bg-[#234031] h-[155px] sm:h-[205px] lg:h-[240px] flex items-center justify-between px-6 sm:px-10 lg:px-12">
-            <Image
-              src="/images/ohra-testimonials-guestbook.webp"
-              alt="An open guestbook and fountain pen on a Kerala veranda"
-              fill
-              sizes="(min-width: 1024px) 77vw, 100vw"
-              className="object-cover object-center"
-            />
-            <div aria-hidden="true" className="absolute inset-0 bg-linear-to-r from-[#09281c]/80 via-transparent to-[#09281c]/80" />
-            {/* Left Pill Tags */}
-            <div className="hidden md:flex items-center gap-2.5 relative z-20">
-              {PILL_LEFT.map((tag) => (
-                <span
-                  key={tag}
-                  data-scroll-reveal
-                  className="rounded-full border border-white/75 bg-white/10 px-4 lg:px-5 py-1.5 text-[12px] lg:text-[13.5px] text-white font-normal"
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
-
-            {/* Right Pill Tags */}
-            <div className="hidden md:flex items-center gap-2.5 relative z-20">
-              {PILL_RIGHT.map((tag) => (
-                <span
-                  key={tag}
-                  data-scroll-reveal
-                  className="rounded-full border border-white/75 bg-white/10 px-4 lg:px-5 py-1.5 text-[12px] lg:text-[13.5px] text-white font-normal"
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
-
-          </div>
-
-          {/* Mobile Tag Row */}
-          <div className="md:hidden mt-6 flex flex-wrap items-center justify-center gap-2">
-            {[...PILL_LEFT, ...PILL_RIGHT].map((tag) => (
-              <span
-                key={tag}
-                data-scroll-reveal
-                className="rounded-full border border-[#C3BBB0] px-4 py-1 text-[12px] text-[#5B554D]"
-              >
-                {tag}
-              </span>
-            ))}
-          </div>
-        </div>
-
-        {/* Bottom-Right Action Row */}
-        <div className="mt-8 sm:mt-10 flex flex-wrap items-center justify-between lg:justify-end gap-4 sm:gap-7">
-          {/* Mobile/Tablet Client Reviews Trigger */}
+    <section aria-labelledby="testimonials-heading" className="px-3 pb-12 sm:px-5 sm:pb-16 lg:px-6 lg:pb-24">
+      <div
+        data-scroll-reveal
+        className="mx-auto grid max-w-[1240px] overflow-hidden rounded-[24px] bg-[#eed091] shadow-[0_16px_42px_rgba(12,40,28,.16)] sm:rounded-[32px] lg:grid-cols-[44%_1fr]"
+      >
+        <div className="relative min-h-[clamp(225px,64vw,360px)] lg:min-h-[480px]">
+          <Image
+            src="/images/ohra-veranda-conversation.webp"
+            alt="Two women chatting over tea on a sunlit Kerala veranda"
+            fill
+            sizes="(min-width: 1280px) 546px, (min-width: 1024px) 44vw, 100vw"
+            className="object-cover object-[center_44%]"
+          />
+          <div aria-hidden="true" className="absolute inset-0 bg-linear-to-t from-[#071f16]/65 via-transparent to-transparent" />
           <button
             type="button"
+            aria-haspopup="dialog"
             onClick={() => {
               setReviewsPaused(false);
               setModalMode("team");
             }}
-            className="lg:hidden inline-flex items-center gap-3 rounded-full bg-[#D1ECC2] px-4 py-2 text-[13px] font-medium text-[#133522] cursor-pointer"
+            className="client-gold-button absolute bottom-5 left-5 inline-flex cursor-pointer items-center gap-5 rounded-full border border-[#fff0ae] px-5 py-3 text-sm font-semibold text-[#102e21] transition hover:brightness-110 sm:bottom-8 sm:left-8"
           >
-            <span className="flex -space-x-2">
-              {CLIENT_GROUPS.map((m) => (
-                <span
-                  key={m.name}
-                  data-scroll-reveal
-                  className="relative w-7 h-7 rounded-full overflow-hidden border border-[#D1ECC2]"
-                >
-                  <Image
-                    src={m.avatar}
-                    alt=""
-                    fill
-                    sizes="28px"
-                    className="object-cover"
-                  />
-                </span>
-              ))}
-            </span>
-            <span>Our Clients</span>
+            Our Clients
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M3 13 13 3M4 3h9v9" />
+            </svg>
           </button>
+        </div>
 
-          <div className="flex items-center gap-5 sm:gap-7 ml-auto">
-            <a
-              href="#services"
-              className="text-[13.5px] sm:text-[14px] font-medium text-[#133522] hover:text-[#1E5436] transition-colors"
-            >
-              Explore more
-            </a>
-
-            <button
-              type="button"
-              onClick={() => {
-                setSent(false);
-                setModalMode("work");
-              }}
-              className="relative overflow-hidden rounded-full border border-[#F6EBB5]/80 bg-[linear-gradient(132deg,#C49A3A_0%,#E7C873_30%,#FBF0BD_56%,#D8B154_78%,#F3E098_100%)] px-6 py-2.5 text-[13.5px] font-semibold text-[#133522] shadow-[0_12px_28px_rgba(166,127,46,0.28),inset_0_1px_0_rgba(255,252,235,0.85)] transition-all hover:brightness-[1.04] active:scale-[0.99] cursor-pointer"
-            >
+        <div className="testimonial-panel relative isolate flex flex-col justify-center px-5 py-7 text-[#103525] sm:px-10 sm:py-10 xl:px-16 xl:py-14">
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden text-[#986508] opacity-25">
+            <svg className="absolute right-[5%] top-[4%] w-12 -rotate-6 sm:w-16" viewBox="0 0 64 52" stroke="currentColor" strokeWidth="1.8" fill="none" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M17 38Q3 34 4 21C5 1 57-4 59 20Q61 40 29 39L14 48Z" />
+              <path d="M31 32C8 19 25 10 31 20C40 8 54 21 31 32Z" />
+            </svg>
+            {[
+              ["flight", "left-[43%] top-[18%] w-16 sm:w-24"],
+              ["keys", "left-[2%] top-[34%] w-16 -rotate-12 sm:w-20"],
+              ["waves", "right-[4%] top-[40%] w-16 rotate-6 sm:w-24"],
+              ["villa", "right-[8%] top-[55%] w-20 -rotate-6 sm:w-28"],
+            ].map(([drawing, position]) => (
               <span
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_24%_20%,rgba(255,253,242,0.55)_0%,transparent_52%)]"
+                key={drawing}
+                className={`absolute aspect-[11/6] bg-current mask-contain mask-center mask-no-repeat ${position}`}
+                style={{ maskImage: `url('/doodles/${drawing}.svg')` }}
               />
-              <span className="relative z-10">Work with Us</span>
-            </button>
+            ))}
+            <svg className="absolute left-[39%] top-[48%] w-8 sm:w-11" viewBox="0 0 48 48" stroke="currentColor" strokeWidth="1.6" fill="none" strokeLinejoin="round">
+              <path d="M17 12q2 14 14 15-12 1-14 16-2-14-14-16 12-2 14-15ZM36 3q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9Z" />
+            </svg>
+          </div>
+          <h2 id="testimonials-heading" className="flex items-center gap-4 font-serif-editorial text-[clamp(36px,4.3vw,60px)] leading-none">
+            Testimonials
+            <span aria-hidden="true" className="h-px flex-1 bg-linear-to-r from-[#85601d] to-transparent" />
+          </h2>
+          <div className="my-6 sm:my-8">
+            <div className="flex items-center justify-between">
+              <span aria-label="5 out of 5 stars" role="img" className="text-sm tracking-[.24em] text-[#79500e]">
+                &#9733;&#9733;&#9733;&#9733;&#9733;
+              </span>
+              <button
+                type="button"
+                aria-label={rotationPaused ? "Play testimonials" : "Pause testimonials"}
+                onClick={() => setRotationPaused((paused) => !paused)}
+                className="grid size-10 cursor-pointer place-items-center rounded-full hover:bg-[#133522]/10"
+              >
+                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                  <path d={rotationPaused ? "M3 1v14l12-7Z" : "M3 2h3v12H3zm7 0h3v12h-3z"} />
+                </svg>
+              </button>
+            </div>
+            <div className="grid" aria-live={rotationPaused ? "polite" : "off"}>
+              {reviews.map((review, index) => (
+                <figure
+                  key={review.name}
+                  aria-hidden={index !== activeIndex}
+                  className="col-start-1 row-start-1 flex flex-col justify-between aria-hidden:invisible aria-hidden:opacity-0 motion-safe:transition-opacity motion-safe:duration-500"
+                >
+                  <blockquote className="mt-3 min-h-[5.2em] font-serif-editorial text-[clamp(23px,2.2vw,32px)] font-medium italic leading-[1.3]">
+                    &ldquo;{review.quote}&rdquo;
+                  </blockquote>
+                  <figcaption className="mt-5 flex items-center gap-3">
+                    <span aria-hidden="true" className="grid size-11 shrink-0 place-items-center rounded-full border border-[#996f26] bg-[#153f2d] font-serif-editorial text-lg text-[#ffe4a0]">
+                      {review.initials}
+                    </span>
+                    <div>
+                      <p className="text-sm font-semibold">{review.name}</p>
+                      <p className="mt-1 text-xs text-[#395039]">{review.location}</p>
+                    </div>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+          <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#815919]/35 pt-5">
+            <div className="flex gap-2">
+              {[-1, 1].map((step) => (
+                <button
+                  key={step}
+                  type="button"
+                  aria-label={step === 1 ? "Next testimonial" : "Previous testimonial"}
+                  onClick={() => setActiveIndex((index) => (index + step + reviews.length) % reviews.length)}
+                  className="grid size-11 cursor-pointer place-items-center rounded-full border border-[#173e2b]/50 transition-colors hover:bg-[#133522] hover:text-[#ffe49b]"
+                >
+                  <svg aria-hidden="true" className={step === -1 ? "rotate-180" : ""} width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M2 10h16m-6-6 6 6-6 6" />
+                  </svg>
+                </button>
+              ))}
+            </div>
+            <div className="flex w-full gap-2 text-xs sm:w-auto sm:gap-3 sm:text-sm">
+              <a href="#services" className="client-gold-button testimonial-action">Explore more</a>
+              <button
+                type="button"
+                className="client-gold-button testimonial-action"
+                onClick={() => {
+                  setSent(false);
+                  setModalMode("work");
+                }}
+              >
+                Work with Us
+              </button>
+            </div>
           </div>
         </div>
       </div>
-
-      {/* Desktop Left Edge Floating "Our Clients" Mint Tab */}
-      <button
-        type="button"
-        onClick={() => {
-          setReviewsPaused(false);
-          setModalMode("team");
-        }}
-        className="hidden lg:flex flex-col items-center gap-3 absolute left-0 top-[59%] -translate-y-1/2 z-20 rounded-r-[32px] bg-[#D1ECC2] hover:bg-[#C6E6B5] transition-colors pl-4 pr-5 py-6 shadow-[0_10px_28px_rgba(20,50,20,0.08)] cursor-pointer"
-      >
-        <div className="flex -space-x-2.5">
-          {CLIENT_GROUPS.map((member) => (
-            <span
-              key={member.name}
-              className="relative w-9 h-9 rounded-full overflow-hidden border-2 border-[#D1ECC2] bg-[#9BBF8A]"
-            >
-              <Image
-                src={member.avatar}
-                alt=""
-                fill
-                sizes="36px"
-                className="object-cover"
-              />
-            </span>
-          ))}
-        </div>
-
-        <span className="text-[13px] font-medium text-[#133522] whitespace-nowrap">
-          Our Clients
-        </span>
-
-        <BrandCrescentMark />
-      </button>
 
       {/* Our Clients Reviews Modal or Work With Us Modal */}
       {modalMode && (
@@ -395,7 +355,7 @@ export default function BotanicalTeamSection() {
                   <button
                     type="button"
                     onClick={() => setReviewsPaused((p) => !p)}
-                    className="h-8 rounded-full bg-[#EDF7E7] hover:bg-[#D1ECC2] px-3 text-[12px] font-bold text-[#133522] transition-colors cursor-pointer motion-reduce:hidden"
+                    className="h-8 rounded-full bg-[#f2e1b3] hover:bg-[#ead08b] px-3 text-[12px] font-bold text-[#133522] transition-colors cursor-pointer motion-reduce:hidden"
                   >
                     {reviewsPaused ? "Resume" : "Pause"}
                   </button>

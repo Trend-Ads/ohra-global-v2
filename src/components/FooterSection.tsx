@@ -110,20 +110,21 @@ export default function FooterSection() {
           </div>
 
           <div className="relative grid grid-cols-2 gap-x-4 gap-y-6 border-t border-[#d6ba76]/65 px-5 py-7 sm:gap-x-8 sm:px-10 md:grid-cols-3 lg:grid-cols-[23%_19%_21%_1fr] lg:gap-x-0 lg:px-12">
-          <Image src="/doodles/footer-gold-backwaters.png" alt="" width={640} height={375} className="pointer-events-none absolute bottom-0 right-0 h-auto w-32 opacity-65 sm:w-44 lg:w-52" />
+          <Image src="/doodles/footer-gold-backwaters.png" alt="" width={640} height={375} className="hidden md:block pointer-events-none absolute bottom-0 right-0 z-0 h-auto w-32 opacity-65 sm:w-44 lg:w-52" />
+          <Image src="/doodles/footer-gold-tree.png" alt="" width={640} height={486} className="pointer-events-none absolute bottom-0 right-0 z-0 h-auto w-40 opacity-35 -scale-x-100 md:hidden" />
 
-          <div className="relative hidden md:block">
+          <div className="relative z-10 hidden md:block">
             <Image src="/logos/PNG.png" alt="OHRA" width={737} height={270} className="h-auto w-full max-w-[170px] sm:max-w-[190px]" />
           </div>
 
-          <div className="relative space-y-1.5 pt-[81px] text-[12px] sm:text-[13px] md:pt-0 lg:border-l lg:border-[#d6ba76]/35 lg:pl-5">
+          <div className="relative z-10 space-y-1.5 text-[12px] sm:text-[13px] lg:border-l lg:border-[#d6ba76]/35 lg:pl-5">
             <h3 className="font-serif-editorial text-lg text-[#e4c579]">Get in Touch</h3>
             <a className="block hover:underline" href="tel:+918590128185">+91 85901 28185</a>
             <a className="block break-all sm:break-words hover:underline" href="mailto:admin@ohraglobal.com">admin@ohraglobal.com</a>
             <p>Kochi, Kerala, India</p>
           </div>
 
-          <nav aria-label="Footer links" className="relative hidden text-[13px] lg:block lg:border-l lg:border-[#d6ba76]/35 lg:pl-5">
+          <nav aria-label="Footer links" className="relative z-10 hidden text-[13px] lg:block lg:border-l lg:border-[#d6ba76]/35 lg:pl-5">
             <h3 className="font-serif-editorial text-lg text-[#e4c579]">Quick Links</h3>
             <ul className="mt-1.5 grid max-w-[230px] grid-cols-2 gap-x-3 gap-y-1.5">
               {NAV_LINKS.map(({ id, label }) => (
@@ -133,8 +134,7 @@ export default function FooterSection() {
             </ul>
           </nav>
 
-          <div className="relative text-[13px] lg:border-l lg:border-[#d6ba76]/35 lg:pl-5">
-            <Image src="/doodles/footer-gold-tree.png" alt="" width={640} height={486} className="mb-1.5 h-auto w-[88px] max-w-full -translate-x-2 -scale-x-100 md:hidden" />
+          <div className="relative z-10 text-[13px] lg:border-l lg:border-[#d6ba76]/35 lg:pl-5">
             <h3 className="font-serif-editorial text-lg text-[#e4c579]">Follow Us</h3>
             <div className="mt-2.5 flex items-center gap-2.5 text-[#e4c579] max-md:[&_svg]:size-4 max-md:[&>a]:relative max-md:[&>a]:before:absolute max-md:[&>a]:before:-inset-1 max-md:[&>a]:size-8 max-md:[&>span]:size-8">
               <a

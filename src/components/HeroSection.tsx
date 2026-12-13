@@ -6,6 +6,8 @@ import {
   ChevronRightIcon,
   ContractIcon,
   PhoneIcon,
+  ShinyGoldMenuIcon,
+  ShinyGoldWhatsAppIcon,
   TelegramIcon,
   WhatsAppIcon,
 } from "./Icons";
@@ -138,15 +140,15 @@ export default function HeroSection() {
             </div>
 
             {/* Right: Mobile WhatsApp Icon + Hamburger / Desktop Phone Pill */}
-            <div className="pointer-events-auto flex items-center gap-2">
+            <div className="pointer-events-auto flex items-center gap-1.5">
               <a
                 href="https://wa.me/918590128185"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Contact us on WhatsApp"
-                className="md:hidden w-11 h-11 text-[#C49A3A] drop-shadow-[0_2px_6px_rgba(0,0,0,0.45)] flex items-center justify-center hover:scale-105 transition-transform shrink-0"
+                className="md:hidden w-11 h-11 drop-shadow-[0_2px_6px_rgba(0,0,0,0.45)] flex items-center justify-center hover:scale-105 transition-transform shrink-0"
               >
-                <WhatsAppIcon className="w-[28px] h-[28px]" />
+                <ShinyGoldWhatsAppIcon id="hero-whatsapp-gold" />
               </a>
 
               <a
@@ -169,33 +171,9 @@ export default function HeroSection() {
                   mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"
                 }
                 onClick={() => setMobileMenuOpen((open) => !open)}
-                className="md:hidden w-11 h-11 text-[#C49A3A] drop-shadow-[0_2px_6px_rgba(0,0,0,0.45)] flex items-center justify-center hover:scale-105 transition-transform cursor-pointer shrink-0"
+                className="md:hidden w-11 h-11 drop-shadow-[0_2px_6px_rgba(0,0,0,0.45)] flex items-center justify-center hover:scale-105 transition-transform cursor-pointer shrink-0"
               >
-                {mobileMenuOpen ? (
-                  <svg
-                    viewBox="0 0 24 24"
-                    className="w-[25px] h-[25px]"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.6"
-                    strokeLinecap="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M6 6l12 12" />
-                    <path d="M18 6 6 18" />
-                  </svg>
-                ) : (
-                  <svg
-                    viewBox="0 0 24 24"
-                    className="w-[28px] h-[28px]"
-                    fill="currentColor"
-                    aria-hidden="true"
-                  >
-                    <circle cx="12" cy="5.5" r="2.5" />
-                    <circle cx="12" cy="12" r="2.5" />
-                    <circle cx="12" cy="18.5" r="2.5" />
-                  </svg>
-                )}
+                <ShinyGoldMenuIcon open={mobileMenuOpen} idPrefix="hero" />
               </button>
             </div>
           </header>

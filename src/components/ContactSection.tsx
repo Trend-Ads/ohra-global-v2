@@ -191,31 +191,38 @@ export default function ContactSection() {
             </a>
           </div>
 
-          {/* Right Column: White Inquiry Card */}
+          {/* Right Column: Shiny Gold Inquiry Card */}
           <div
             data-scroll-reveal
-            className="lg:col-span-7 rounded-[22px] sm:rounded-[26px] bg-white p-5 sm:p-8 lg:p-9 shadow-[0_20px_50px_rgba(0,0,0,0.22)]"
+            className="relative lg:col-span-7 rounded-[22px] sm:rounded-[26px] border border-[#F6EBB5]/85 bg-[linear-gradient(132deg,#C99F3D_0%,#E7C873_26%,#FBF0BD_50%,#D9B356_76%,#F3E098_100%)] p-5 sm:p-8 lg:p-9 shadow-[0_20px_50px_rgba(0,0,0,0.28),inset_0_1px_0_rgba(255,252,235,0.85)]"
           >
-            <div className="flex items-center justify-between">
-              <div className="w-9 h-9 rounded-[10px] bg-[#133522] text-white flex items-center justify-center shadow-sm">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 overflow-hidden rounded-[22px] sm:rounded-[26px]"
+            >
+              <div className="absolute inset-0 bg-[radial-gradient(circle_at_16%_14%,rgba(255,253,240,0.52)_0%,transparent_48%),linear-gradient(112deg,transparent_34%,rgba(255,255,255,0.28)_48%,transparent_64%)]" />
+            </div>
+
+            <div className="relative z-10 flex items-center justify-between">
+              <div className="w-9 h-9 rounded-[10px] bg-[#133522] text-[#F6EBB5] flex items-center justify-center shadow-sm">
                 <ContractIcon />
               </div>
-              <span className="font-display text-[13px] font-medium text-[#9EA69E] uppercase tracking-[0.04em]">
+              <span className="font-display text-[13px] font-semibold text-[#5C4514] uppercase tracking-[0.04em]">
                 Direct Inquiry
               </span>
             </div>
 
-            <h3 className="mt-4 font-display font-bold text-[20px] sm:text-[23px] leading-[1.2] tracking-[-0.015em] text-[#133522]">
+            <h3 className="relative z-10 mt-4 font-display font-bold text-[20px] sm:text-[23px] leading-[1.2] tracking-[-0.015em] text-[#133522]">
               Tell Us About Your Property
             </h3>
-            <p className="mt-1.5 font-montserrat font-normal tracking-[0.02em] text-[13px] sm:text-[14px] leading-[1.5] text-[#5B635C]">
+            <p className="relative z-10 mt-1.5 font-montserrat font-medium tracking-[0.02em] text-[13px] sm:text-[14px] leading-[1.5] text-[#173624]">
               Share any details optionally, or go straight to WhatsApp to start
               chatting.
             </p>
 
             <form
               noValidate
-              className="mt-5 space-y-4"
+              className="relative z-10 mt-5 space-y-4"
               onSubmit={(e) => {
                 e.preventDefault();
                 const fields = new FormData(e.currentTarget);
@@ -237,7 +244,7 @@ export default function ContactSection() {
                 <div>
                   <label
                     htmlFor="contact-name"
-                    className="block text-[12.5px] font-medium text-[#3B423C] mb-1.5"
+                    className="block text-[12.5px] font-semibold text-[#133522] mb-1.5"
                   >
                     Full Name
                   </label>
@@ -246,13 +253,13 @@ export default function ContactSection() {
                     id="contact-name"
                     type="text"
                     placeholder="Your name (optional)"
-                    className="w-full rounded-[14px] border border-[#D9C499] bg-[#fbecca] px-3.5 py-2.5 text-[14px] text-[#133522] outline-none focus:border-[#133522] focus:bg-white transition-colors"
+                    className="w-full rounded-[14px] border border-[#9A7420]/45 bg-[#FFF9E6]/92 px-3.5 py-2.5 text-[14px] text-[#133522] placeholder:text-[#6B6550] outline-none focus:border-[#133522] focus:bg-[#FFFDF5] transition-colors"
                   />
                 </div>
                 <div>
                   <label
                     htmlFor="contact-phone"
-                    className="block text-[12.5px] font-medium text-[#3B423C] mb-1.5"
+                    className="block text-[12.5px] font-semibold text-[#133522] mb-1.5"
                   >
                     Phone / WhatsApp
                   </label>
@@ -261,7 +268,7 @@ export default function ContactSection() {
                     id="contact-phone"
                     type="tel"
                     placeholder="+91 8590128185 (optional)"
-                    className="w-full rounded-[14px] border border-[#D9C499] bg-[#fbecca] px-3.5 py-2.5 text-[14px] text-[#133522] outline-none focus:border-[#133522] focus:bg-white transition-colors"
+                    className="w-full rounded-[14px] border border-[#9A7420]/45 bg-[#FFF9E6]/92 px-3.5 py-2.5 text-[14px] text-[#133522] placeholder:text-[#6B6550] outline-none focus:border-[#133522] focus:bg-[#FFFDF5] transition-colors"
                   />
                 </div>
               </div>
@@ -270,7 +277,7 @@ export default function ContactSection() {
                 <div>
                   <label
                     htmlFor="contact-email"
-                    className="block text-[12.5px] font-medium text-[#3B423C] mb-1.5"
+                    className="block text-[12.5px] font-semibold text-[#133522] mb-1.5"
                   >
                     Email Address
                   </label>
@@ -279,7 +286,7 @@ export default function ContactSection() {
                     id="contact-email"
                     type="email"
                     placeholder="you@example.com (optional)"
-                    className="w-full rounded-[14px] border border-[#D9C499] bg-[#fbecca] px-3.5 py-2.5 text-[14px] text-[#133522] outline-none focus:border-[#133522] focus:bg-white transition-colors"
+                    className="w-full rounded-[14px] border border-[#9A7420]/45 bg-[#FFF9E6]/92 px-3.5 py-2.5 text-[14px] text-[#133522] placeholder:text-[#6B6550] outline-none focus:border-[#133522] focus:bg-[#FFFDF5] transition-colors"
                   />
                 </div>
 
@@ -287,7 +294,7 @@ export default function ContactSection() {
                 <div ref={dropdownRef} className="relative">
                   <span
                     id="contact-type-label"
-                    className="block text-[12.5px] font-medium text-[#3B423C] mb-1.5"
+                    className="block text-[12.5px] font-semibold text-[#133522] mb-1.5"
                   >
                     Service Interest
                   </span>
@@ -301,8 +308,8 @@ export default function ContactSection() {
                     onClick={() => setDropdownOpen((open) => !open)}
                     className={`w-full rounded-[14px] border px-3.5 py-2.5 text-left text-[14px] flex items-center justify-between gap-2 transition-all cursor-pointer ${
                       dropdownOpen
-                        ? "border-[#133522] bg-white shadow-[0_6px_18px_rgba(19,53,34,0.08)]"
-                        : "border-[#D9C499] bg-[#fbecca] hover:border-[#133522]/45 hover:bg-white"
+                        ? "border-[#133522] bg-[#FFFDF5] shadow-[0_6px_18px_rgba(19,53,34,0.1)]"
+                        : "border-[#9A7420]/45 bg-[#FFF9E6]/92 hover:border-[#133522]/60 hover:bg-[#FFFDF5]"
                     }`}
                   >
                     <span className="flex items-center gap-2.5 min-w-0">
@@ -380,7 +387,7 @@ export default function ContactSection() {
               <div>
                 <label
                   htmlFor="contact-message"
-                  className="block text-[12.5px] font-medium text-[#3B423C] mb-1.5"
+                  className="block text-[12.5px] font-semibold text-[#133522] mb-1.5"
                 >
                   Message
                 </label>
@@ -389,18 +396,18 @@ export default function ContactSection() {
                   id="contact-message"
                   rows={3}
                   placeholder="Share property location, size, or how we can help (optional)..."
-                  className="w-full rounded-[14px] border border-[#D9C499] bg-[#fbecca] px-3.5 py-2.5 text-[14px] text-[#133522] outline-none focus:border-[#133522] focus:bg-white transition-colors resize-none"
+                  className="w-full rounded-[14px] border border-[#9A7420]/45 bg-[#FFF9E6]/92 px-3.5 py-2.5 text-[14px] text-[#133522] placeholder:text-[#6B6550] outline-none focus:border-[#133522] focus:bg-[#FFFDF5] transition-colors resize-none"
                 />
               </div>
 
               <div className="pt-1 flex flex-wrap items-center justify-between gap-4">
-                <span className="text-[12px] text-[#6D766E]">
+                <span className="text-[12px] font-medium text-[#1D422C]">
                   Own with confidence. Partner with purpose.
                 </span>
 
                 <button
                   type="submit"
-                  className="group relative inline-flex items-center gap-4 overflow-hidden rounded-full border border-[#F6EBB5]/80 bg-[linear-gradient(132deg,#C49A3A_0%,#E7C873_30%,#FBF0BD_56%,#D8B154_78%,#F3E098_100%)] pl-6 pr-2 py-2 text-[#133522] shadow-[0_12px_28px_rgba(166,127,46,0.28),inset_0_1px_0_rgba(255,252,235,0.85)] transition-all hover:brightness-[1.04] active:scale-[0.99] cursor-pointer"
+                  className="group relative inline-flex items-center gap-4 overflow-hidden rounded-full border border-[#FFF6D6]/90 ring-1 ring-[#133522]/20 bg-[linear-gradient(132deg,#C49A3A_0%,#E7C873_30%,#FBF0BD_56%,#D8B154_78%,#F3E098_100%)] pl-6 pr-2 py-2 text-[#133522] shadow-[0_12px_28px_rgba(110,78,18,0.28),inset_0_1px_0_rgba(255,253,240,0.9)] transition-all hover:brightness-[1.04] active:scale-[0.99] cursor-pointer"
                 >
                   <span
                     aria-hidden="true"

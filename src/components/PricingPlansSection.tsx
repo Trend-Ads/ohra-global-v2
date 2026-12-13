@@ -215,7 +215,7 @@ export default function PricingPlansSection() {
               <div
                 key={plan.id}
                 data-scroll-reveal
-                className="sejour-experience-card relative isolate min-w-0 overflow-hidden rounded-[18px] sm:rounded-[24px] p-2 sm:p-5 lg:p-7 flex flex-col justify-between shadow-[0_20px_50px_rgba(12,24,12,0.18)]"
+                className="gold-card relative isolate min-w-0 overflow-hidden rounded-[18px] sm:rounded-[24px] p-2 sm:p-5 lg:p-7 flex flex-col justify-between shadow-[0_20px_50px_rgba(12,24,12,0.18)]"
               >
                 <svg aria-hidden="true" viewBox="0 0 96 56" className="sejour-card-doodle" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
                   {plan.scene}

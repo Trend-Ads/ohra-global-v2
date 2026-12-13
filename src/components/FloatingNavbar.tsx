@@ -2,7 +2,13 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { PhoneIcon, TelegramIcon, WhatsAppIcon } from "./Icons";
+import {
+  PhoneIcon,
+  ShinyGoldMenuIcon,
+  ShinyGoldWhatsAppIcon,
+  TelegramIcon,
+  WhatsAppIcon,
+} from "./Icons";
 import { NAV_LINKS } from "./navigation";
 
 export default function FloatingNavbar() {
@@ -78,7 +84,7 @@ export default function FloatingNavbar() {
             toggleRef.current?.focus();
           }
         }}
-        className="flex items-center justify-between gap-2 lg:gap-4 rounded-full bg-white/92 backdrop-blur-md border border-[#DECAA2] px-2.5 sm:px-3.5 py-1.5 shadow-[0_14px_38px_rgba(20,30,15,0.12)]"
+        className="flex items-center justify-between gap-2 lg:gap-4 rounded-full bg-white/72 backdrop-blur-lg border border-[#DECAA2]/80 px-2.5 sm:px-3.5 py-1.5 shadow-[0_14px_38px_rgba(20,30,15,0.12)]"
       >
         {/* Left: OHRA Logo + Quick Messengers (lg+) */}
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
@@ -121,16 +127,16 @@ export default function FloatingNavbar() {
         </div>
 
         {/* Mobile Right: WhatsApp Icon + 3-Dot Menu (matches hero static header) */}
-        <div className="flex items-center gap-1 md:hidden">
+        <div className="flex items-center gap-1.5 md:hidden">
           <a
             href="https://wa.me/918590128185"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Contact us on WhatsApp"
             tabIndex={visible ? 0 : -1}
-            className="flex size-10 sm:size-11 shrink-0 items-center justify-center text-[#A67F2E] transition-transform hover:scale-105"
+            className="flex size-11 shrink-0 items-center justify-center [filter:drop-shadow(0_1px_1.5px_rgba(19,53,34,0.82))_drop-shadow(0_2px_6px_rgba(0,0,0,0.34))] transition-transform hover:scale-105"
           >
-            <WhatsAppIcon className="w-[26px] h-[26px] sm:w-[28px] sm:h-[28px]" />
+            <ShinyGoldWhatsAppIcon id="floating-whatsapp-gold" />
           </a>
 
           <button
@@ -143,33 +149,9 @@ export default function FloatingNavbar() {
             }
             tabIndex={visible ? 0 : -1}
             onClick={() => setMobileMenuOpen((open) => !open)}
-            className="flex size-10 sm:size-11 shrink-0 cursor-pointer items-center justify-center text-[#A67F2E] transition-transform hover:scale-105"
+            className="flex size-11 shrink-0 cursor-pointer items-center justify-center [filter:drop-shadow(0_1px_1.5px_rgba(19,53,34,0.82))_drop-shadow(0_2px_6px_rgba(0,0,0,0.34))] transition-transform hover:scale-105"
           >
-            {mobileMenuOpen ? (
-              <svg
-                viewBox="0 0 24 24"
-                className="w-[24px] h-[24px] sm:w-[25px] sm:h-[25px]"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.6"
-                strokeLinecap="round"
-                aria-hidden="true"
-              >
-                <path d="M6 6l12 12" />
-                <path d="M18 6 6 18" />
-              </svg>
-            ) : (
-              <svg
-                viewBox="0 0 24 24"
-                className="w-[26px] h-[26px] sm:w-[28px] sm:h-[28px]"
-                fill="currentColor"
-                aria-hidden="true"
-              >
-                <circle cx="12" cy="5.5" r="2.5" />
-                <circle cx="12" cy="12" r="2.5" />
-                <circle cx="12" cy="18.5" r="2.5" />
-              </svg>
-            )}
+            <ShinyGoldMenuIcon open={mobileMenuOpen} idPrefix="floating" />
           </button>
         </div>
 
@@ -177,7 +159,7 @@ export default function FloatingNavbar() {
           id="floating-section-links"
           className={`${
             mobileMenuOpen ? "flex" : "hidden"
-          } absolute inset-x-0 top-[calc(100%+0.5rem)] flex-col gap-1 rounded-[22px] border border-[#E8DEC8] bg-white p-2 shadow-[0_14px_38px_rgba(20,30,15,0.12)] md:static md:flex md:min-w-0 md:flex-row md:items-center md:gap-1 md:rounded-none md:border-0 md:bg-transparent md:p-0 md:shadow-none lg:gap-2 xl:gap-4`}
+          } absolute inset-x-0 top-[calc(100%+0.5rem)] flex-col gap-1 rounded-[22px] border border-[#E8DEC8]/90 bg-white/92 backdrop-blur-md p-2 shadow-[0_14px_38px_rgba(20,30,15,0.12)] md:static md:flex md:min-w-0 md:flex-row md:items-center md:gap-1 md:rounded-none md:border-0 md:bg-transparent md:backdrop-blur-none md:p-0 md:shadow-none lg:gap-2 xl:gap-4`}
         >
           {NAV_LINKS.map((link) => {
             const isActive = activeId === link.id;

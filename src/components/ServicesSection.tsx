@@ -114,7 +114,7 @@ function ServiceCard({
       data-scroll-reveal
       type="button"
       onClick={() => onSelect(item)}
-      className={`group text-left rounded-[18px] sm:rounded-[26px] bg-linear-to-br from-[#f4dea2] to-[#e7c575] p-3.5 sm:p-6 flex flex-col justify-between shadow-[0_12px_32px_rgba(0,0,0,0.12)] hover:-translate-y-0.5 transition-transform cursor-pointer ${className}`}
+      className={`group text-left rounded-[18px] sm:rounded-[26px] gold-card relative isolate p-3.5 sm:p-6 flex flex-col justify-between shadow-[0_12px_32px_rgba(0,0,0,0.12)] hover:-translate-y-0.5 transition-transform cursor-pointer ${className}`}
     >
       <h3 className="font-display font-bold text-[15px] sm:text-[21px] leading-[1.15] tracking-[-0.015em] text-[#133522]">
         {item.title}
