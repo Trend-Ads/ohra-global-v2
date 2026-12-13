@@ -84,7 +84,7 @@ export default function FloatingNavbar() {
             toggleRef.current?.focus();
           }
         }}
-        className="flex items-center justify-between gap-2 lg:gap-4 rounded-full bg-white/72 backdrop-blur-lg border border-[#DECAA2]/80 px-2.5 sm:px-3.5 py-1.5 shadow-[0_14px_38px_rgba(20,30,15,0.12)]"
+        className="flex items-center justify-between gap-2 lg:gap-4 rounded-full bg-white/52 backdrop-blur-lg border border-[#DECAA2]/65 px-2.5 sm:px-3.5 py-1.5 shadow-[0_14px_38px_rgba(20,30,15,0.12)]"
       >
         {/* Left: OHRA Logo + Quick Messengers (lg+) */}
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
