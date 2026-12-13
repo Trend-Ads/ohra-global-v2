@@ -34,7 +34,7 @@ export default function ScrollReveals() {
 
     document.querySelectorAll("main > :is(section, footer)").forEach((section) => {
       section.querySelectorAll(revealTargets).forEach((element) => {
-        if (!element.closest("[role='dialog'], .hero-ticker-track")) observer.observe(element);
+        if (!element.closest("[role='dialog'], .hero-ticker-track, [data-founder-ink]")) observer.observe(element);
       });
     });
 
