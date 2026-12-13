@@ -63,8 +63,12 @@ export default function FaqSection() {
           data-scroll-reveal
           className="lg:col-span-5 flex flex-col items-start lg:sticky lg:top-24"
         >
-          <span className="inline-flex items-center rounded-full bg-white border border-[#DECBA2] px-5 py-2 text-[13px] sm:text-[13.5px] font-medium text-[#2A302B] shadow-[0_2px_10px_rgba(0,0,0,0.03)]">
-            FAQs
+          <span className="relative inline-flex items-center overflow-hidden rounded-full border border-[#F6EBB5]/80 bg-[linear-gradient(132deg,#C49A3A_0%,#E7C873_30%,#FBF0BD_56%,#D8B154_78%,#F3E098_100%)] px-5 py-2 text-[13px] sm:text-[13.5px] font-semibold text-[#133522] shadow-[0_8px_20px_rgba(166,127,46,0.22),inset_0_1px_0_rgba(255,252,235,0.85)]">
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_24%_20%,rgba(255,253,242,0.55)_0%,transparent_52%)]"
+            />
+            <span className="relative z-10">FAQs</span>
           </span>
 
           <h2
@@ -93,18 +97,22 @@ export default function FaqSection() {
               <div
                 key={item.number}
                 data-scroll-reveal
-                className="rounded-[20px] sm:rounded-[24px] bg-white border border-[#E5D3AB] shadow-[0_10px_28px_rgba(20,30,15,0.04)] overflow-hidden transition-colors"
+                className="relative rounded-[20px] sm:rounded-[24px] border border-[#F6EBB5]/85 bg-[linear-gradient(132deg,#C99F3D_0%,#E7C873_26%,#FBF0BD_50%,#D9B356_76%,#F3E098_100%)] shadow-[0_12px_30px_rgba(166,127,46,0.2),inset_0_1px_0_rgba(255,252,235,0.85)] overflow-hidden transition-colors"
               >
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_16%_18%,rgba(255,253,240,0.52)_0%,transparent_48%),linear-gradient(112deg,transparent_34%,rgba(255,255,255,0.28)_48%,transparent_64%)]"
+                />
                 <button
                   id={buttonId}
                   type="button"
                   aria-expanded={isOpen}
                   aria-controls={panelId}
                   onClick={() => setOpenIndex(isOpen ? null : idx)}
-                  className="w-full px-5 sm:px-7 py-4 sm:py-5 flex items-center justify-between gap-4 text-left cursor-pointer"
+                  className="relative z-10 w-full px-5 sm:px-7 py-4 sm:py-5 flex items-center justify-between gap-4 text-left cursor-pointer"
                 >
                   <div className="flex items-start sm:items-center gap-3.5 sm:gap-4">
-                    <span className="font-display text-[13px] sm:text-[14px] font-medium text-[#9EA69E] tabular-nums pt-0.5 sm:pt-0">
+                    <span className="font-display text-[13px] sm:text-[14px] font-semibold text-[#5C4514] tabular-nums pt-0.5 sm:pt-0">
                       {item.number}
                     </span>
                     <span className="font-display font-bold text-[15.5px] sm:text-[17px] leading-[1.3] text-[#133522]">
@@ -116,8 +124,8 @@ export default function FaqSection() {
                     aria-hidden="true"
                     className={`w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center shrink-0 transition-colors ${
                       isOpen
-                        ? "bg-[#133522] text-white"
-                        : "bg-[#EDF7E7] text-[#133522]"
+                        ? "bg-[#133522] text-[#F6EBB5]"
+                        : "border border-[#7A5A1B]/25 bg-[#133522]/12 text-[#133522]"
                     }`}
                   >
                     <svg
@@ -141,9 +149,9 @@ export default function FaqSection() {
                     id={panelId}
                     role="region"
                     aria-labelledby={buttonId}
-                    className="px-5 sm:px-7 pb-5 sm:pb-6 pl-[50px] sm:pl-[62px]"
+                    className="relative z-10 px-5 sm:px-7 pb-5 sm:pb-6 pl-[50px] sm:pl-[62px]"
                   >
-                    <p className="font-montserrat font-normal tracking-[0.02em] text-[13.5px] sm:text-[14.5px] leading-[1.6] text-[#404741]">
+                    <p className="font-montserrat font-medium tracking-[0.02em] text-[13.5px] sm:text-[14.5px] leading-[1.6] text-[#173624]">
                       {item.answer}
                     </p>
                   </div>
