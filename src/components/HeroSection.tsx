@@ -271,21 +271,9 @@ export default function HeroSection() {
                   <a
                     key={label}
                     href="#services"
-                    className="group/svc inline-flex items-center gap-1 pb-[2px] border-b border-[#D6B35F]/50 hover:border-[#F3EBA0] font-serif-editorial font-semibold text-[clamp(14.5px,min(3.8vw,2.1vh),17.5px)] md:text-[clamp(16px,min(1.38vw,2.25vh),21px)] leading-[1.22] tracking-[0.03em] text-[#E6CD82] hover:text-[#F5ECA3] drop-shadow-[0_2px_10px_rgba(0,0,0,0.68)] transition-all duration-200 hover:-translate-y-[1px] whitespace-nowrap"
+                    className="inline-block pb-[2px] border-b border-[#D6B35F]/50 hover:border-[#F3EBA0] font-serif-editorial font-semibold text-[clamp(14.5px,min(3.8vw,2.1vh),17.5px)] md:text-[clamp(16px,min(1.38vw,2.25vh),21px)] leading-[1.22] tracking-[0.03em] text-[#E6CD82] hover:text-[#F5ECA3] drop-shadow-[0_2px_10px_rgba(0,0,0,0.68)] transition-all duration-200 hover:-translate-y-[1px] whitespace-nowrap"
                   >
-                    <span>{label}</span>
-                    <svg
-                      aria-hidden="true"
-                      viewBox="0 0 12 12"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      className="w-[10px] h-[10px] md:w-[11px] md:h-[11px] text-[#D6B35F] group-hover/svc:text-[#F5ECA3] group-hover/svc:translate-x-[1.5px] group-hover/svc:-translate-y-[1.5px] transition-transform shrink-0"
-                    >
-                      <path d="M2.5 9.5 9.5 2.5M4 2.5h5.5V8" />
-                    </svg>
+                    {label}
                   </a>
                 ))}
               </div>

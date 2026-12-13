@@ -143,7 +143,7 @@ body {
 #faq::before, #team::before { background-image: url('/doodles/little-house.svg'); }
 #team::before { left: 6%; top: 12px; }
 #pricing::after { top: 12px; right: 10%; background-image: url('/doodles/flight.svg'); }
-.hero-sketch::after { right: 6%; top: 14%; background-image: url('/doodles/waves.svg'); }
+.hero-sketch::after { right: 6%; top: 14%; background-image: url('/doodles/waves.svg'); opacity: .88; }
 .property-photo-track li:first-child::after {
   left: 5%; bottom: 6%; width: 95px; opacity: 1;
   background-image: url('/doodles/postcard.svg');
@@ -152,8 +152,8 @@ body {
 
 .hero-plane, .hero-hills, .hero-pin {
   position: absolute;
-  color: #f8e7b4;
-  opacity: .8;
+  color: #e5c26b;
+  opacity: .88;
 }
 .hero-plane {
   left: 42%;
@@ -362,7 +362,7 @@ body {
 .hero-flower, .hero-leaves {
   position: absolute;
   bottom: 0;
-  color: #e3c17a;
+  color: #e5c26b;
   stroke-width: 1.35;
   pointer-events: none;
 }
