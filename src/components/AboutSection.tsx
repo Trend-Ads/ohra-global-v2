@@ -64,8 +64,12 @@ export default function AboutSection() {
               <path d="M180 254l9-7 10 7m-16-2v8h13v-8m103 18 14-7-6 15-2-7-6-1Zm-4 8-5 4M89 282l3-6 3 6 6 2-6 3-3 6-3-6-6-3Zm133 21q7-6 13 0t13 0m-20 6q7-4 14 0M139 328q5-9 14-10-1 9-14 10Zm0 0 11-7m146 5 8 5 9-6" />
             </svg>
           </div>
-          <span className="inline-flex items-center rounded-full bg-white border border-[#DECBA2] px-5 py-2 text-[13px] sm:text-[13.5px] font-medium text-[#2A302B] shadow-[0_2px_10px_rgba(0,0,0,0.03)]">
-            About OHRA
+          <span className="relative inline-flex items-center overflow-hidden rounded-full border border-[#F6EBB5]/80 bg-[linear-gradient(132deg,#C49A3A_0%,#E7C873_30%,#FBF0BD_56%,#D8B154_78%,#F3E098_100%)] px-5 py-2 text-[13px] sm:text-[13.5px] font-semibold text-[#133522] shadow-[0_8px_20px_rgba(166,127,46,0.22),inset_0_1px_0_rgba(255,252,235,0.85)]">
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_24%_20%,rgba(255,253,242,0.55)_0%,transparent_52%)]"
+            />
+            <span className="relative z-10">About OHRA</span>
           </span>
 
           <div className="mt-5 sm:mt-6 flex w-full items-center justify-between gap-3">
