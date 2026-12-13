@@ -137,7 +137,11 @@ body {
   opacity: .78;
 }
 #about::after, #services::after { bottom: 4px; right: 7%; }
-#about::after { background-image: url('/doodles/villa.svg'); }
+#about::after {
+  background: linear-gradient(135deg, #9E751E, #D8B154);
+  -webkit-mask: url('/doodles/villa.svg') center / contain no-repeat;
+  mask: url('/doodles/villa.svg') center / contain no-repeat;
+}
 #services::after, #contact::before { background-image: url('/doodles/keys.svg'); }
 #faq::before, #contact::before { right: 9%; top: 1px; width: clamp(46px, 5vw, 78px); }
 #faq::before, #team::before { background-image: url('/doodles/little-house.svg'); }

@@ -13,10 +13,58 @@ export default function AboutSection() {
       className="w-full px-3 sm:px-5 lg:px-6 pt-8 sm:pt-12 lg:pt-14 pb-12 sm:pb-16 lg:pb-24"
     >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-        <Image src="/doodles/villa.svg" alt="" width={110} height={60} className="absolute -left-3 top-1 w-20 -rotate-12 opacity-15 sm:left-[8%] sm:w-28" />
-        <Image src="/doodles/about-palm-canoe.svg" alt="" width={130} height={268} className="absolute -right-6 top-[22%] w-20 rotate-12 opacity-10 sm:right-1 sm:w-28" />
-        <Image src="/doodles/keys.svg" alt="" width={110} height={60} className="absolute bottom-3 left-[16%] w-20 -rotate-12 opacity-15 sm:bottom-5 sm:w-28" />
-        <Image src="/doodles/little-house.svg" alt="" width={110} height={60} className="absolute bottom-[8%] right-[24%] w-16 rotate-12 opacity-10 sm:w-24" />
+        <div
+          className="absolute -left-3 top-1 aspect-[11/6] w-20 -rotate-12 bg-[linear-gradient(135deg,#9E751E_0%,#C99E3C_48%,#E2BE66_82%,#A87F24_100%)] opacity-28 sm:left-[8%] sm:w-28"
+          style={{
+            maskImage: "url('/doodles/villa.svg')",
+            WebkitMaskImage: "url('/doodles/villa.svg')",
+            maskSize: "contain",
+            WebkitMaskSize: "contain",
+            maskRepeat: "no-repeat",
+            WebkitMaskRepeat: "no-repeat",
+            maskPosition: "center",
+            WebkitMaskPosition: "center",
+          }}
+        />
+        <div
+          className="absolute -right-6 top-[22%] aspect-[130/268] w-20 rotate-12 bg-[linear-gradient(135deg,#9E751E_0%,#C99E3C_48%,#E2BE66_82%,#A87F24_100%)] opacity-22 sm:right-1 sm:w-28"
+          style={{
+            maskImage: "url('/doodles/about-palm-canoe.svg')",
+            WebkitMaskImage: "url('/doodles/about-palm-canoe.svg')",
+            maskSize: "contain",
+            WebkitMaskSize: "contain",
+            maskRepeat: "no-repeat",
+            WebkitMaskRepeat: "no-repeat",
+            maskPosition: "center",
+            WebkitMaskPosition: "center",
+          }}
+        />
+        <div
+          className="absolute bottom-3 left-[16%] aspect-[11/6] w-20 -rotate-12 bg-[linear-gradient(135deg,#9E751E_0%,#C99E3C_48%,#E2BE66_82%,#A87F24_100%)] opacity-28 sm:bottom-5 sm:w-28"
+          style={{
+            maskImage: "url('/doodles/keys.svg')",
+            WebkitMaskImage: "url('/doodles/keys.svg')",
+            maskSize: "contain",
+            WebkitMaskSize: "contain",
+            maskRepeat: "no-repeat",
+            WebkitMaskRepeat: "no-repeat",
+            maskPosition: "center",
+            WebkitMaskPosition: "center",
+          }}
+        />
+        <div
+          className="absolute bottom-[8%] right-[24%] aspect-[11/6] w-16 rotate-12 bg-[linear-gradient(135deg,#9E751E_0%,#C99E3C_48%,#E2BE66_82%,#A87F24_100%)] opacity-22 sm:w-24"
+          style={{
+            maskImage: "url('/doodles/little-house.svg')",
+            WebkitMaskImage: "url('/doodles/little-house.svg')",
+            maskSize: "contain",
+            WebkitMaskSize: "contain",
+            maskRepeat: "no-repeat",
+            WebkitMaskRepeat: "no-repeat",
+            maskPosition: "center",
+            WebkitMaskPosition: "center",
+          }}
+        />
       </div>
       <div className="relative w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 xl:gap-16 items-center">
         {/* Left Photo Collage (1 tall left + 2 stacked right) */}
@@ -56,7 +104,7 @@ export default function AboutSection() {
 
         {/* Right Text & CTA Column */}
         <div data-scroll-reveal className="relative isolate lg:col-span-6 lg:pl-2 xl:pl-6 flex flex-col items-start">
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 text-[#6c643e]/30">
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 text-[#B88B2A]/55">
             <svg viewBox="0 0 360 360" preserveAspectRatio="none" className="h-full w-full" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round">
               <path d="M119 16q8-7 16 0 8-7 16 0m59 8 3-7 3 7 7 3-7 3-3 7-3-7-7-3Zm81 6 17-9-8 18-3-8-6-1Zm-4 7-6 4m-6 3-5 2M182 67q7-13 18-11-4 10-18 11Zm0 0 15-8m-6 25 4 3m-18-3 3 4" />
               <path d="M235 102q9-6 18 0m-16 5q7-4 13 0M151 130l10-8 11 8m-18-2v8h15v-8m-9 8v-5h3v5M55 148l3-6 2 6 6 2-6 2-2 6-3-6-6-2ZM325 150q7-7 15-4-4 8-15 4Z" />
@@ -80,8 +128,41 @@ export default function AboutSection() {
             <br />
             Managed.
           </h2>
-            <Image src="/doodles/about-heritage-home.svg" alt="" width={150} height={210}
-              className="mr-[4%] h-[clamp(126px,13.8vw,196px)] w-auto shrink-0" />
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 150 210"
+              fill="none"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="mr-[4%] h-[clamp(126px,13.8vw,196px)] w-auto shrink-0 drop-shadow-[0_1px_0_rgba(122,84,18,0.34)]"
+            >
+              <defs>
+                <linearGradient
+                  id="about-heritage-house-gold"
+                  x1="12"
+                  y1="20"
+                  x2="138"
+                  y2="195"
+                  gradientUnits="userSpaceOnUse"
+                >
+                  <stop offset="0" stopColor="#B5821D" />
+                  <stop offset=".32" stopColor="#E7C25D" />
+                  <stop offset=".52" stopColor="#FBF0B2" />
+                  <stop offset=".72" stopColor="#C7942A" />
+                  <stop offset="1" stopColor="#EED074" />
+                </linearGradient>
+              </defs>
+              <g stroke="url(#about-heritage-house-gold)" strokeWidth="1.95">
+                <path d="M13 162q40-3 122 0M21 157v-41m106 41v-41M9 116l20-20 18-2 27-29 27 29 20 3 20 19q-61 5-132 0Z" />
+                <path d="M16 114l17-15 18-2 23-25 24 25 19 3 17 14M53 99l21-15 22 15M63 99l11-9 12 9M10 120q62 5 130 0M74 65v-5" />
+                <path d="M31 122v33m10-33v33m17-32v34m32-34v34m19-35v33m10-33v33M63 157v-22q11-15 22 0v22m-11-26v26M24 158h102l8 5H16Zm31 5-7 6h53l-7-6m-39 5-10 7h59l-12-7" />
+                <path d="M50 153v-20m48 20v-20M33 132q3-6 6 0m72 0q3-6 6 0M22 154q-5-14-12-15 3 10 12 15m105 0q7-16 15-17-4 13-15 17M9 172q11-2 24 0m86 0q11-3 22 0M20 180h35m35 0h33M10 188q57-3 127 0" />
+              </g>
+              <g stroke="url(#about-heritage-house-gold)" strokeWidth="1.45">
+                <path d="M55 52a20 20 0 0 1 39 0M74 24v-9m-14 13-5-7m32 7 5-7m-40 17-8-4m51 4 8-4" />
+                <path d="M20 72q6-5 12 0 4-5 9-3m65-5q5-5 10 0 5-4 10-2M34 107l9-8m-1 13 12-11m43 0 11 11m-1-13 10 11M58 196h35" />
+              </g>
+            </svg>
           </div>
 
           <p className="mt-4 sm:mt-5 max-w-[540px] font-montserrat font-normal tracking-[0.02em] text-[14px] sm:text-[15.5px] leading-[1.58] text-[#404741]">

@@ -34,28 +34,28 @@ export default function HeroSection() {
       <div className="relative flex-auto md:flex-1 md:min-h-0 flex flex-col [--mobile-villa-height:min(64vw,30svh,260px)]">
         {/* Main Hero Card (clipped background + content) */}
         <div className="relative flex-auto md:flex-1 md:min-h-0 flex flex-col justify-between rounded-[22px] sm:rounded-[28px] lg:rounded-[34px] overflow-hidden bg-[#133522] shadow-[0_24px_60px_rgba(20,30,15,0.12)]">
-          {/* Modern villa background */}
+          {/* Lakeside retreat at sunrise */}
           <div className="hero-sketch absolute inset-0 pointer-events-none select-none">
             <Image
-              src="/images/ohra-modern-hero-scene.webp"
+              src="/images/ohra-hero-misty-lake.webp"
               alt=""
               fill
               preload={true}
               sizes="100vw"
-              className="object-cover object-center scale-[1.06] blur-[2px] brightness-[0.68] contrast-[1.04]"
+              className="object-cover object-[59%_center] md:object-[70%_center]"
             />
             <div
               className="absolute inset-0"
               style={{
                 background:
-                  "linear-gradient(95deg, rgba(13, 39, 25, 0.72) 0%, rgba(19, 53, 34, 0.42) 48%, rgba(19, 53, 34, 0.35) 100%)",
+                  "linear-gradient(95deg, rgba(7, 32, 22, 0.78) 0%, rgba(9, 36, 24, 0.54) 39%, rgba(15, 43, 29, 0.12) 76%)",
               }}
             />
             <div
               className="absolute inset-0"
               style={{
                 background:
-                  "linear-gradient(180deg, rgba(13, 39, 25, 0.35) 0%, rgba(13, 39, 25, 0.05) 35%, rgba(13, 39, 25, 0.42) 100%)",
+                  "linear-gradient(180deg, rgba(8, 30, 20, 0.65) 0%, rgba(13, 39, 25, 0.06) 35%, rgba(13, 39, 25, 0.42) 100%)",
               }}
             />
             <span aria-hidden="true" className="hero-plane" />
@@ -330,11 +330,12 @@ export default function HeroSection() {
           </svg>
         </div>
 
-        {/* Floating adventure island */}
+        {/* Floating garden pavilion */}
         <div className="absolute z-20 pointer-events-none inset-x-4 bottom-2 h-[var(--mobile-villa-height)] md:left-auto md:right-[1.2%] lg:right-[2%] md:bottom-[calc(-1*clamp(48px,8.6vh,98px))] md:h-[clamp(280px,62vh,680px)] md:max-w-[43vw] flex items-end justify-center md:justify-end">
           <Image
-            src="/images/ohra-hero-adventure-island.webp"
-            alt="Floating island with a modern villa and poolside resort above a rock climber and a mud-racing 4×4"
+            src="/images/ohra-hero-pavilion-island.webp"
+            alt="Floating garden retreat with a curved timber pavilion and an infinity pool cascading over a rocky ledge"
+            sizes="(max-width: 767px) 260px, (max-width: 1580px) 43vw, 680px"
             width={1254}
             height={1254}
             preload={true}
@@ -349,7 +350,7 @@ export default function HeroSection() {
       <div className="relative shrink-0 rounded-[20px] sm:rounded-full overflow-hidden min-h-[54px] sm:min-h-[68px] lg:min-h-[clamp(68px,9vh,94px)] px-4 sm:px-8 lg:px-12 py-2.5 sm:py-3.5 flex items-center shadow-[0_12px_32px_rgba(25,38,16,0.12)]">
         <div className="absolute inset-0 pointer-events-none select-none">
           <Image
-            src="/images/ohra-modern-hero-scene.webp"
+            src="/images/ohra-hero-misty-lake.webp"
             alt=""
             fill
             sizes="100vw"
