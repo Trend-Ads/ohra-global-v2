@@ -4,7 +4,6 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import {
   ChevronRightIcon,
-  ContractIcon,
   PhoneIcon,
   ShinyGoldMenuIcon,
   ShinyGoldWhatsAppIcon,
@@ -32,8 +31,8 @@ export default function HeroSection() {
 
   return (
     <section className="w-full min-h-dvh md:h-dvh overflow-hidden p-3 sm:p-5 lg:p-6 flex flex-col gap-2.5 sm:gap-3.5 lg:gap-4">
-      {/* Upper Hero Card + Overlapping 3D Island Wrapper */}
-      <div className="relative flex-auto md:flex-1 md:min-h-0 flex flex-col [--mobile-villa-height:min(64vw,30svh,260px)]">
+      {/* Upper Hero Card */}
+      <div className="relative flex-auto md:flex-1 md:min-h-0 flex flex-col">
         {/* Main Hero Card (clipped background + content) */}
         <div className="relative flex-auto md:flex-1 md:min-h-0 flex flex-col justify-between rounded-[22px] sm:rounded-[28px] lg:rounded-[34px] overflow-hidden bg-[#133522] shadow-[0_24px_60px_rgba(20,30,15,0.12)]">
           {/* Lakeside retreat at sunrise */}
@@ -215,17 +214,17 @@ export default function HeroSection() {
           </nav>
 
           {/* Main Hero Content Area */}
-          <div className="relative flex-auto md:flex-1 md:min-h-0 px-4 sm:px-8 lg:px-12 pb-6 md:pb-7 lg:pb-10 pt-2 sm:pt-4 flex flex-col md:flex-row md:items-start md:justify-between gap-3 md:gap-6">
-            {/* Left Brand Logo + Subtitle + CTA */}
+          <div className="relative flex-auto md:flex-1 md:min-h-0 px-4 sm:px-8 lg:px-12 pb-6 sm:pb-8 lg:pb-10 pt-2 sm:pt-4 flex flex-col items-center justify-center">
+            {/* Centered Brand Logo + Service Links + CTA */}
             <div
               data-scroll-reveal
-              className="relative z-[26] my-auto flex flex-col items-center text-center md:items-start md:text-left max-w-full md:max-w-[54%] lg:max-w-[52%]"
+              className="relative z-[26] my-auto flex flex-col items-center text-center max-w-full md:max-w-[760px]"
             >
               <h1 className="sr-only">
                 OHRA Global Ventures — Curating Places, Creating Stories
               </h1>
 
-              <div className="w-[clamp(230px,min(76vw,26vh),340px)] md:w-[clamp(270px,min(44vw,60vh),560px)]">
+              <div className="w-[clamp(240px,min(76vw,26vh),340px)] md:w-[clamp(360px,min(50vw,46vh),620px)]">
                 <Image
                   src="/logos/logo-hero.png"
                   alt="OHRA"
@@ -238,7 +237,7 @@ export default function HeroSection() {
 
               <div
                 aria-label="Service highlights"
-                className="mt-3 md:mt-[clamp(14px,2.2vh,24px)] flex flex-wrap items-center justify-center md:justify-start gap-x-3.5 sm:gap-x-4 md:gap-x-5 gap-y-1.5 max-w-full md:max-w-[600px]"
+                className="mt-3 md:mt-[clamp(14px,2.4vh,26px)] flex flex-wrap items-center justify-center gap-x-3.5 sm:gap-x-5 md:gap-x-6 gap-y-1.5 max-w-full"
               >
                 {[
                   "Property Management",
@@ -249,14 +248,14 @@ export default function HeroSection() {
                   <a
                     key={label}
                     href="#services"
-                    className="inline-block pb-[2px] border-b border-[#D6B35F]/50 hover:border-[#F3EBA0] font-serif-editorial font-semibold text-[clamp(14.5px,min(3.8vw,2.1vh),17.5px)] md:text-[clamp(16px,min(1.38vw,2.25vh),21px)] leading-[1.22] tracking-[0.03em] text-[#E6CD82] hover:text-[#F5ECA3] drop-shadow-[0_2px_10px_rgba(0,0,0,0.68)] transition-all duration-200 hover:-translate-y-[1px] whitespace-nowrap"
+                    className="inline-block pb-[2px] border-b border-[#D6B35F]/50 hover:border-[#F3EBA0] font-serif-editorial font-semibold text-[clamp(14.5px,min(3.8vw,2.1vh),17.5px)] md:text-[clamp(16px,min(1.45vw,2.3vh),22px)] leading-[1.22] tracking-[0.03em] text-[#E6CD82] hover:text-[#F5ECA3] drop-shadow-[0_2px_10px_rgba(0,0,0,0.68)] transition-all duration-200 hover:-translate-y-[1px] whitespace-nowrap"
                   >
                     {label}
                   </a>
                 ))}
               </div>
 
-              <div className="mt-5 md:mt-[clamp(14px,2.8vh,30px)]">
+              <div className="mt-5 md:mt-[clamp(18px,3vh,32px)]">
                 <button
                   type="button"
                   onClick={() => {
@@ -274,25 +273,6 @@ export default function HeroSection() {
                 </button>
               </div>
             </div>
-
-            {/* Right Column: Floating Guarantee Card "01" (tablet & desktop only) */}
-            <div className="hidden md:block relative z-10 self-start md:mt-[clamp(8px,2.2vh,32px)] md:w-[clamp(270px,31vw,440px)] rounded-[22px] lg:rounded-[26px] bg-white px-6 lg:px-7 pt-5 lg:pt-6 pb-7 lg:pb-10 shadow-[0_18px_45px_rgba(0,0,0,0.22)]">
-              <div className="flex items-center justify-between">
-                <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-[8px] sm:rounded-[10px] bg-[#133522] text-white flex items-center justify-center shadow-sm">
-                  <ContractIcon />
-                </div>
-                <span className="font-display text-[12px] sm:text-[14px] font-medium text-[#9EA69E] tabular-nums">
-                  01
-                </span>
-              </div>
-
-              <p className="mt-2.5 sm:mt-4 text-[clamp(11px,min(2.6vw,1.65vh),13px)] md:text-[clamp(12.5px,min(1.1vw,1.95vh),17px)] leading-[1.36] font-medium text-[#2A2F2B]">
-                <span className="text-[#1E5436] font-bold">
-                  One Accountable Management Partner
-                </span>{" "}
-                Integrated property operations and transparent communication.
-              </p>
-            </div>
           </div>
 
         </div>
@@ -306,19 +286,6 @@ export default function HeroSection() {
           <svg className="hero-leaves" aria-hidden="true" viewBox="0 0 95 105" stroke="currentColor" fill="none" strokeLinecap="round">
             <path d="M94 102Q72 64 41 28M74 72Q42 53 18 66q29 14 56 6Zm-4-2-44-3M61 52Q34 51 7 30q35-3 54 22Zm-3-2L17 34M47 35Q24 19 24 2q22 7 23 33Zm-3-5L28 8M67 59q-3-29 11-43 7 24-11 43Zm2-7 8-29M84 84q-1-25 10-39 4 25-10 39Z" />
           </svg>
-        </div>
-
-        {/* Floating garden pavilion */}
-        <div className="hidden md:flex absolute z-20 pointer-events-none inset-x-4 bottom-2 h-[var(--mobile-villa-height)] md:left-auto md:right-[1.2%] lg:right-[2%] md:bottom-[calc(-1*clamp(48px,8.6vh,98px))] md:h-[clamp(280px,62vh,680px)] md:max-w-[43vw] items-end justify-center md:justify-end">
-          <Image
-            src="/images/ohra-hero-pavilion-island.webp"
-            alt="Floating garden retreat with a curved timber pavilion and an infinity pool cascading over a rocky ledge"
-            sizes="(max-width: 767px) 260px, (max-width: 1580px) 43vw, 680px"
-            width={1254}
-            height={1254}
-            preload={true}
-            className="h-full w-auto object-contain select-none drop-shadow-[0_12px_16px_rgba(16,24,12,0.42)] md:drop-shadow-[0_22px_28px_rgba(16,24,12,0.42)]"
-          />
         </div>
       </div>
 

@@ -178,64 +178,47 @@ export default function ServicesSection() {
         </div>
 
         {/* Top Header Row */}
-        <div data-scroll-reveal className="relative z-10 flex flex-col md:flex-row items-center justify-center md:justify-between gap-3 md:gap-4 mb-6 sm:mb-8 lg:mb-10">
-          <span className="hidden md:inline-flex items-center justify-center rounded-full bg-white/14 backdrop-blur-md border border-white/20 px-6 py-2.5 text-[12.5px] sm:text-[13.5px] font-medium text-white/95">
-            One Ecosystem.
-          </span>
-
+        <div data-scroll-reveal className="relative z-10 flex items-center justify-center mb-6 sm:mb-8 lg:mb-10">
           <h2 className="font-display font-bold text-[clamp(26px,3vw,42px)] leading-tight tracking-[-0.02em] text-white text-center">
             Our Services
           </h2>
-
-          <span className="hidden md:inline-flex items-center justify-center rounded-full bg-white/14 backdrop-blur-md border border-white/20 px-6 py-2.5 text-[12.5px] sm:text-[13.5px] font-medium text-white/95">
-            Multiple Possibilities.
-          </span>
         </div>
 
-        {/* Asymmetric Bento Grid */}
-        <div className="relative z-10 grid grid-cols-2 lg:grid-cols-[1fr_1.04fr_0.74fr_1fr] gap-2.5 sm:gap-4 lg:auto-rows-[minmax(195px,1fr)]">
+        {/* Service Cards Grid (2-up mobile + balanced 3/2 desktop) */}
+        <div className="relative z-10 grid grid-cols-2 md:grid-cols-6 gap-2.5 sm:gap-4 lg:gap-5">
           {/* Residential property management */}
-          <ServiceCard item={SERVICES.residential} onSelect={setSelectedService} />
-
-          {/* Row 1 Center (spans 2 middle tracks): Heritage Veranda Photo */}
-          <div data-scroll-reveal="photo" className="hidden md:block md:col-span-2 lg:col-span-2 relative min-h-[200px] rounded-[22px] sm:rounded-[26px] overflow-hidden border border-white/55 shadow-[0_12px_32px_rgba(0,0,0,0.2)]">
-            <Image
-              src="/images/ohra-heritage-veranda.webp"
-              alt="Heritage-style veranda opening onto a tropical courtyard pool"
-              fill
-              sizes="(max-width: 1024px) 100vw, 45vw"
-              className="object-cover object-center"
-            />
-          </div>
+          <ServiceCard
+            item={SERVICES.residential}
+            onSelect={setSelectedService}
+            className="md:col-span-2"
+          />
 
           {/* NRI property care */}
           <ServiceCard
             item={SERVICES.nri}
             onSelect={setSelectedService}
+            className="md:col-span-2"
           />
 
           {/* Boutique hospitality management */}
-          <ServiceCard item={SERVICES.hospitality} onSelect={setSelectedService} />
+          <ServiceCard
+            item={SERVICES.hospitality}
+            onSelect={setSelectedService}
+            className="md:col-span-2"
+          />
 
           {/* Commercial property management */}
-          <ServiceCard item={SERVICES.commercial} onSelect={setSelectedService} />
-
-          {/* Row 2 Center-Right: Commercial Property Photo */}
-          <div data-scroll-reveal="photo" className="hidden md:block relative min-h-[200px] rounded-[22px] sm:rounded-[26px] overflow-hidden border border-white/55 shadow-[0_12px_32px_rgba(0,0,0,0.2)]">
-            <Image
-              src="/images/ohra-commercial.webp"
-              alt="Glass-fronted commercial property with a landscaped entrance"
-              fill
-              sizes="(max-width: 1024px) 50vw, 20vw"
-              className="object-cover object-top"
-            />
-          </div>
+          <ServiceCard
+            item={SERVICES.commercial}
+            onSelect={setSelectedService}
+            className="md:col-span-3"
+          />
 
           {/* Unlocking potential */}
           <ServiceCard
             item={SERVICES.potential}
             onSelect={setSelectedService}
-            className="col-span-2 md:col-span-1"
+            className="col-span-2 md:col-span-3"
           />
         </div>
       </div>
