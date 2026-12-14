@@ -215,7 +215,7 @@ export default function HeroSection() {
           </nav>
 
           {/* Main Hero Content Area */}
-          <div className="relative flex-auto md:flex-1 md:min-h-0 px-4 sm:px-8 lg:px-12 pb-[calc(var(--mobile-villa-height)+1rem)] md:pb-7 lg:pb-10 pt-2 sm:pt-4 flex flex-col md:flex-row md:items-start md:justify-between gap-3 md:gap-6">
+          <div className="relative flex-auto md:flex-1 md:min-h-0 px-4 sm:px-8 lg:px-12 pb-6 md:pb-7 lg:pb-10 pt-2 sm:pt-4 flex flex-col md:flex-row md:items-start md:justify-between gap-3 md:gap-6">
             {/* Left Brand Logo + Subtitle + CTA */}
             <div
               data-scroll-reveal
@@ -309,7 +309,7 @@ export default function HeroSection() {
         </div>
 
         {/* Floating garden pavilion */}
-        <div className="absolute z-20 pointer-events-none inset-x-4 bottom-2 h-[var(--mobile-villa-height)] md:left-auto md:right-[1.2%] lg:right-[2%] md:bottom-[calc(-1*clamp(48px,8.6vh,98px))] md:h-[clamp(280px,62vh,680px)] md:max-w-[43vw] flex items-end justify-center md:justify-end">
+        <div className="hidden md:flex absolute z-20 pointer-events-none inset-x-4 bottom-2 h-[var(--mobile-villa-height)] md:left-auto md:right-[1.2%] lg:right-[2%] md:bottom-[calc(-1*clamp(48px,8.6vh,98px))] md:h-[clamp(280px,62vh,680px)] md:max-w-[43vw] items-end justify-center md:justify-end">
           <Image
             src="/images/ohra-hero-pavilion-island.webp"
             alt="Floating garden retreat with a curved timber pavilion and an infinity pool cascading over a rocky ledge"

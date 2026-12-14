@@ -179,7 +179,7 @@ body {
 }
 
 @media (max-width: 767px) {
-  .hero-plane { top: auto; left: 4%; bottom: calc(var(--mobile-villa-height) - 24px); width: 48px; }
+  .hero-plane { top: auto; left: 4%; bottom: 18%; width: 48px; }
   .hero-pin { left: auto; right: 3%; bottom: 5%; }
 }
 

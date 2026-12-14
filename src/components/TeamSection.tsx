@@ -93,14 +93,28 @@ export default function TeamSection() {
       </h2>
 
       <div className="mx-auto mt-6 max-w-[740px] px-4 sm:mt-8 sm:px-6">
-        <div className="relative overflow-hidden rounded-[24px] rounded-br-[6px] border border-[#F6EBB5]/80 bg-[linear-gradient(132deg,#C99F3D_0%,#E7C873_26%,#FBF0BD_50%,#D9B356_76%,#F3E098_100%)] px-6 py-6 text-left shadow-[0_18px_46px_rgba(166,127,46,0.28),inset_0_1px_0_rgba(255,252,235,0.85)] sm:px-10 sm:py-8">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_18%_16%,rgba(255,253,240,0.62)_0%,transparent_48%),linear-gradient(112deg,transparent_32%,rgba(255,255,255,0.34)_48%,transparent_64%)]"
-          />
+        <div className="relative overflow-hidden rounded-[24px] rounded-br-[6px] border border-white/25 bg-[#133522] px-6 py-6 text-left shadow-[0_24px_60px_rgba(13,39,25,0.28),inset_0_1px_0_rgba(255,255,255,0.22)] sm:px-10 sm:py-8">
+          {/* Greenish glassy forest backdrop (matches Our Services) */}
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 select-none">
+            <Image
+              src="/images/ohra-backwaters.webp"
+              alt=""
+              fill
+              sizes="(max-width: 780px) 94vw, 740px"
+              className="object-cover object-center scale-[1.06] blur-[6px] brightness-[0.62] contrast-[1.04]"
+            />
+            <div
+              className="absolute inset-0"
+              style={{
+                background:
+                  "linear-gradient(180deg, rgba(13, 39, 25, 0.6) 0%, rgba(19, 53, 34, 0.44) 50%, rgba(13, 39, 25, 0.62) 100%)",
+              }}
+            />
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_14%,rgba(255,255,255,0.14)_0%,transparent_48%),linear-gradient(112deg,transparent_32%,rgba(255,255,255,0.08)_48%,transparent_64%)]" />
+          </div>
 
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 select-none">
-            <div className="text-[#986508] opacity-25">
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-[1] select-none">
+            <div className="text-[#E6C775] opacity-22">
               {[
                 ["sunrise", "left-[4%] top-[4%]", "M3 35q19-2 42 0M12 32a12 12 0 0 1 24 0M24 14V6m-9 11-5-6m23 6 5-7M8 25l-6-2m38 1 5-3M12 40l18 1"],
                 ["seabirds", "left-[42%] top-[16%]", "M3 17q8-3 15 6 4-11 15-12M23 30q6-3 10 3 4-8 12-8"],
@@ -132,7 +146,7 @@ export default function TeamSection() {
             ].map(([drawing, position]) => (
               <span
                 key={position}
-                className={`absolute aspect-[11/6] bg-[#986508] opacity-25 mask-contain mask-center mask-no-repeat ${position}`}
+                className={`absolute aspect-[11/6] bg-[#E6C775] opacity-20 mask-contain mask-center mask-no-repeat ${position}`}
                 style={{ maskImage: `url('/doodles/${drawing}.svg')` }}
               />
             ))}
@@ -142,22 +156,22 @@ export default function TeamSection() {
               width={1100}
               height={367}
               sizes="(max-width: 640px) 60vw, 260px"
-              className="absolute bottom-[9rem] right-3 h-auto w-3/5 max-w-[260px] opacity-30 sm:bottom-24"
+              className="absolute bottom-[9rem] right-3 h-auto w-3/5 max-w-[260px] opacity-25 sm:bottom-24"
             />
           </div>
 
           <FounderInk>
-            <blockquote className="text-center font-serif-editorial text-[clamp(21px,2.6vw,29px)] font-medium italic leading-[1.3] text-[#133522]">
+            <blockquote className="text-center font-serif-editorial text-[clamp(21px,2.6vw,29px)] font-medium italic leading-[1.3] text-[#F6EBB5]">
               {`“${founder.quote}”`}
             </blockquote>
-            <div className="mt-5 space-y-3.5 font-serif-editorial text-[18px] font-medium italic leading-[1.45] text-[#173624] sm:text-[20px]">
+            <div className="mt-5 space-y-3.5 font-serif-editorial text-[18px] font-medium italic leading-[1.45] text-[#F5E9C9]/95 sm:text-[20px]">
               {founder.paragraphs.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
             </div>
-            <div className="mt-6 border-t border-[#7A5A1B]/30 pt-5 font-serif-editorial italic text-[#133522]">
-              <p className="text-[18px] font-medium">{founder.closing}</p>
-              <p className="mt-1 text-[20px] font-semibold">{founder.tagline}</p>
+            <div className="mt-6 border-t border-[#E4C579]/35 pt-5 font-serif-editorial italic text-[#F6EBB5]">
+              <p className="text-[18px] font-medium text-[#E9CF86]">{founder.closing}</p>
+              <p className="mt-1 text-[20px] font-semibold text-[#F7EDB9]">{founder.tagline}</p>
             </div>
           </FounderInk>
         </div>
