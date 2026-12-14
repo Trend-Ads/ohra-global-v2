@@ -49,7 +49,7 @@ const SERVICES: Record<string, ServiceItem> = {
     ],
   },
   hospitality: {
-    doodle: "M2 21h47M24 21l5-5-1-3 7-6 1-3 7-2 6 3M39 5l3 3-2 4 5 3-2 5M33 15l4 2m7-7 4 2M19 7a2 2 0 1 0-4 0 2 2 0 1 0 4 0Zm-2 4 2 5m-2-5 6-1 4-4m-10 5-5 3-2-2m9 4 5-1 4-3m-9 4-3 4h-4M27 6q-4 4-3 9t-4 6M5 6l2-2m0 6 3-1",
+    doodle: "M2 21h48M4 21 13 7l9 14M11 7l2 3 2-3M10 21v-6q3-3 6 0v6M21 21 32 5l11 16M29 10l3 2 3-2M32 5V2l4 1.4-4 1.4M38 14l4.5-6 6.5 13M19 6q2-2 4 0 2-2 4 0M44 8a3 3 0 1 1 5-2",
     title: "Boutique Hospitality Management",
     highlight: "Extraordinary Places.",
     rest: "Exceptional Hospitality.",
