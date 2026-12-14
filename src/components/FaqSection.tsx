@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import { ChevronRightIcon } from "./Icons";
 
@@ -57,13 +58,33 @@ export default function FaqSection() {
       aria-labelledby="faq-heading"
       className="w-full px-3 sm:px-5 lg:px-6 pt-8 sm:pt-12 lg:pt-16 pb-2 sm:pb-4"
     >
-      <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+      <div className="relative overflow-clip rounded-[24px] sm:rounded-[30px] lg:rounded-[34px] bg-[#133522] p-5 sm:p-8 lg:p-10 xl:p-12 shadow-[0_24px_60px_rgba(20,30,15,0.12)]">
+        {/* Greenish glassy Kerala backwaters backdrop (matches Our Services) */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden rounded-[24px] sm:rounded-[30px] lg:rounded-[34px] select-none">
+          <Image
+            src="/images/ohra-backwaters.webp"
+            alt=""
+            fill
+            sizes="100vw"
+            className="object-cover object-center scale-[1.06] blur-[6px] brightness-[0.62] contrast-[1.04]"
+          />
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(180deg, rgba(13, 39, 25, 0.56) 0%, rgba(19, 53, 34, 0.42) 50%, rgba(13, 39, 25, 0.58) 100%)",
+            }}
+          />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_14%,rgba(255,255,255,0.12)_0%,transparent_48%)]" />
+        </div>
+
+        <div className="relative z-10 w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
         {/* Left Intro Column */}
         <div
           data-scroll-reveal
           className="lg:col-span-5 flex flex-col items-start lg:sticky lg:top-24"
         >
-          <span className="relative inline-flex items-center overflow-hidden rounded-full border border-[#F6EBB5]/80 bg-[linear-gradient(132deg,#C49A3A_0%,#E7C873_30%,#FBF0BD_56%,#D8B154_78%,#F3E098_100%)] px-5 py-2 text-[13px] sm:text-[13.5px] font-semibold text-[#133522] shadow-[0_8px_20px_rgba(166,127,46,0.22),inset_0_1px_0_rgba(255,252,235,0.85)]">
+          <span className="relative inline-flex items-center overflow-hidden rounded-full border border-[#F6EBB5]/80 bg-[linear-gradient(132deg,#C49A3A_0%,#E7C873_30%,#FBF0BD_56%,#D8B154_78%,#F3E098_100%)] px-5 py-2 text-[13px] sm:text-[13.5px] font-semibold text-[#133522] shadow-[0_8px_20px_rgba(0,0,0,0.22),inset_0_1px_0_rgba(255,252,235,0.85)]">
             <span
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_24%_20%,rgba(255,253,242,0.55)_0%,transparent_52%)]"
@@ -73,14 +94,14 @@ export default function FaqSection() {
 
           <h2
             id="faq-heading"
-            className="mt-5 font-serif-editorial font-normal italic text-[clamp(30px,3.2vw,48px)] leading-[1.08] tracking-[-0.01em] text-[#133522]"
+            className="mt-5 font-serif-editorial font-normal italic text-[clamp(30px,3.2vw,48px)] leading-[1.08] tracking-[-0.01em] text-white"
           >
             Answers to Common
             <br />
             Questions.
           </h2>
 
-          <p className="mt-4 max-w-[440px] font-montserrat font-normal tracking-[0.02em] text-[14px] sm:text-[15px] leading-[1.58] text-[#404741]">
+          <p className="mt-4 max-w-[440px] font-montserrat font-normal tracking-[0.02em] text-[14px] sm:text-[15px] leading-[1.58] text-white/88">
             Everything you need to know about how OHRA cares for residential
             homes, commercial spaces, boutique retreats, and curated stays.
           </p>
@@ -190,6 +211,7 @@ export default function FaqSection() {
               </span>
             </a>
           </div>
+        </div>
         </div>
       </div>
     </section>
