@@ -216,12 +216,11 @@ export default function ContactSection() {
               Tell Us About Your Property
             </h3>
             <p className="relative z-10 mt-1.5 font-montserrat font-medium tracking-[0.02em] text-[13px] sm:text-[14px] leading-[1.5] text-[#173624]">
-              Share any details optionally, or go straight to WhatsApp to start
-              chatting.
+              Enter your name and email to continue directly to WhatsApp with our
+              team.
             </p>
 
             <form
-              noValidate
               className="relative z-10 mt-5 space-y-4"
               onSubmit={(e) => {
                 e.preventDefault();
@@ -246,13 +245,14 @@ export default function ContactSection() {
                     htmlFor="contact-name"
                     className="block text-[12.5px] font-semibold text-[#133522] mb-1.5"
                   >
-                    Full Name
+                    Full Name <span aria-hidden="true" className="text-[#7A2E1A]">*</span>
                   </label>
                   <input
                     name="name"
                     id="contact-name"
                     type="text"
-                    placeholder="Your name (optional)"
+                    required
+                    placeholder="Your name"
                     className="w-full rounded-[14px] border border-[#9A7420]/45 bg-[#FFF9E6]/92 px-3.5 py-2.5 text-[14px] text-[#133522] placeholder:text-[#6B6550] outline-none focus:border-[#133522] focus:bg-[#FFFDF5] transition-colors"
                   />
                 </div>
@@ -279,13 +279,14 @@ export default function ContactSection() {
                     htmlFor="contact-email"
                     className="block text-[12.5px] font-semibold text-[#133522] mb-1.5"
                   >
-                    Email Address
+                    Email Address <span aria-hidden="true" className="text-[#7A2E1A]">*</span>
                   </label>
                   <input
                     name="email"
                     id="contact-email"
                     type="email"
-                    placeholder="you@example.com (optional)"
+                    required
+                    placeholder="you@example.com"
                     className="w-full rounded-[14px] border border-[#9A7420]/45 bg-[#FFF9E6]/92 px-3.5 py-2.5 text-[14px] text-[#133522] placeholder:text-[#6B6550] outline-none focus:border-[#133522] focus:bg-[#FFFDF5] transition-colors"
                   />
                 </div>
